@@ -15,3 +15,28 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+---
+
+## Excel Abrasives — public site rules (project)
+
+Read the root [`../AGENTS.md`](../AGENTS.md), then [`../docs/apps/public-site.md`](../docs/apps/public-site.md), [`../docs/api-contract.md`](../docs/api-contract.md) and [`../docs/design-system.md`](../docs/design-system.md). The Next.js blocks above are generated — keep them; this section is ours.
+
+- **You own**: the public website — pages, SEO, enquiry form, the API data layer (`lib/api.ts` server fetchers), and the `app/api/enquiry` route handler. Do not edit `../backend/`, `../web-portal/`, `../android-app/`, or `../docs/` (report doc changes needed).
+- **No database access, no Prisma, no MySQL.** All content comes from the backend public API (`/api/v1/public/*`) with `next: { revalidate: 300, tags: [...] }`. `lib/products.ts` is the migration source for the backend seed only — delete it after the API data layer is verified.
+- **Only `on_site = true` products are public.** Hidden products are absent from listing, filters, detail (404), related, search and sitemap. Check `/public/redirects?path=` before rendering a 404; a redirected path must 301 to the new path.
+- **Enquiry form**: real submission via `POST /api/enquiry` (Next route handler) → backend `POST /api/v1/public/enquiries`; keep the honeypot `website` field; show honest loading/error/success states; no fake submit, no silent mailto fallback as the primary path.
+- **Design**: keep the existing prototype's visual identity and tokens (`app/globals.css` `@theme`) — dark ink + signal yellow, Archivo + JetBrains Mono, `.shell` layout. Do not redesign without direction. Mobile-first; no horizontal overflow at 360 px.
+- **SEO**: server-rendered HTML, per-page metadata/canonical, JSON-LD (`Organization`/`LocalBusiness`, `Product`, `BreadcrumbList`), sitemap from the API, robots disallow `/api`, OG/Twitter, `next/image` with alt text.
+- **Next 16**: read `node_modules/next/dist/docs/` before writing Next code; `cacheComponents` is on — Suspense boundaries around pages awaiting `searchParams`/`cookies`/fetch at the root; check the dev/build log for errors, not just HTTP 200.
+- **Ponytail**: smallest complete change; reuse existing components; no new UI libraries; no speculative abstraction.
+
+### Verify before reporting
+
+```bash
+npm ci --include=dev
+npx tsc --noEmit && npm run lint && npm run build
+# npm run dev on :3000 with the backend on :4000 (API_URL)
+```
+
+Check rendered HTML (metadata, JSON-LD, canonical), hidden-product 404 + absence from listing/sitemap, redirect 301, real enquiry submission stored in the backend, and the API-down state. Report files changed, commands + results, what you exercised, doc changes needed, risks.
