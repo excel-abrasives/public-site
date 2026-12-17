@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
 
-import { ApiErrorState } from "@/components/api-error";
+import { ApiErrorState, ApiLoading } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import { ProductCard } from "@/components/product-card";
@@ -66,8 +67,10 @@ export async function generateMetadata(
   };
 }
 
-export default async function ProductPage(props: PageProps<"/products/[slug]">) {
-  const { slug } = await props.params;
+async function ProductContent({
+  params,
+}: Pick<PageProps<"/products/[slug]">, "params">) {
+  const { slug } = await params;
   const result = await getProduct(slug);
 
   if (!result.ok) {
@@ -528,6 +531,22 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
         primary={{ label: "Request a quote", href: enquiryHref }}
       />
     </>
+  );
+}
+
+export default function ProductPage(props: PageProps<"/products/[slug]">) {
+  return (
+    <Suspense
+      fallback={
+        <section className="relative isolate border-b border-line bg-ink pt-[72px] md:pt-[84px]">
+          <div className="shell py-16 md:py-24">
+            <ApiLoading label="Loading product…" />
+          </div>
+        </section>
+      }
+    >
+      <ProductContent params={props.params} />
+    </Suspense>
   );
 }
 
