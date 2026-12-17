@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { ApiErrorState } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight, Check } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { PartnerStrip } from "@/components/partner-strip";
-import { categories, products } from "@/lib/products";
-import { company, testimonials, values } from "@/lib/site";
+import { getAllProducts, getCategories, getSite } from "@/lib/api";
+import { address, testimonials, values } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -35,7 +36,17 @@ const capabilities = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [site, categoriesResult, productsResult] = await Promise.all([
+    getSite(),
+    getCategories(),
+    getAllProducts(),
+  ]);
+  const company = site.ok ? site.data.company : null;
+  const categories = categoriesResult.ok ? categoriesResult.data : [];
+  const products = productsResult.ok ? productsResult.data : [];
+  const catalogueError = !categoriesResult.ok || !productsResult.ok;
+
   return (
     <>
       <PageHero
@@ -50,7 +61,10 @@ export default function AboutPage() {
         meta={[
           { label: "Founded", value: "1997" },
           { label: "Plant", value: "IMT Faridabad, Haryana" },
-          { label: "Product families", value: "13" },
+          {
+            label: "Product families",
+            value: productsResult.ok ? String(products.length) : "—",
+          },
           { label: "OEM & tier-1 partners", value: "21" },
         ]}
       />
@@ -191,25 +205,41 @@ export default function AboutPage() {
                 ))}
               </ul>
 
-              <div className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-3">
-                {categories.map((category) => (
-                  <div key={category.id} className="border-t border-line pt-4">
-                    <p className="font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
-                      {String(
-                        products.filter((product) => product.category === category.id).length,
-                      ).padStart(2, "0")}{" "}
-                      families
-                    </p>
-                    <Link
-                      href={`/products#${category.id}`}
-                      className="mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] text-chalk transition-colors hover:text-signal"
-                    >
-                      {category.name}
-                      <ArrowUpRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                ))}
-              </div>
+              {catalogueError ? (
+                <ApiErrorState
+                  tone="paper"
+                  className="mt-8"
+                  message={
+                    !categoriesResult.ok
+                      ? categoriesResult.message
+                      : productsResult.ok
+                        ? undefined
+                        : productsResult.message
+                  }
+                />
+              ) : (
+                <div className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-3">
+                  {categories.map((category) => (
+                    <div key={category.id} className="border-t border-line pt-4">
+                      <p className="font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
+                        {String(
+                          products.filter(
+                            (product) => product.category.slug === category.slug,
+                          ).length,
+                        ).padStart(2, "0")}{" "}
+                        families
+                      </p>
+                      <Link
+                        href={`/products?category=${category.slug}`}
+                        className="mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] text-chalk transition-colors hover:text-signal"
+                      >
+                        {category.name}
+                        <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -287,7 +317,9 @@ export default function AboutPage() {
           </div>
 
           <p className="mt-8 max-w-2xl text-[12.5px] leading-relaxed text-mute-paper">
-            {company.legalName} · {company.address.full} · {company.hours}
+            {company
+              ? `${company.legalName} · ${company.address} · ${company.hours}`
+              : address.full}
           </p>
         </div>
       </section>

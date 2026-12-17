@@ -1,59 +1,100 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
 
-import { categories, products, type CategoryId } from "@/lib/products";
+import type { Category, ProductCard as ProductCardData } from "@/lib/api";
 
 import { ProductCard } from "./product-card";
 
-type Filter = CategoryId | "all";
+type Props = {
+  categories: Category[];
+  products: ProductCardData[];
+  totalCount: number;
+  categoryCounts: Record<string, number>;
+  activeCategory: string;
+  query: string;
+};
 
-const filters: { id: Filter; label: string; count: number }[] = [
-  { id: "all", label: "All families", count: products.length },
-  ...categories.map((category) => ({
-    id: category.id as Filter,
-    label: category.short,
-    count: products.filter((product) => product.category === category.id).length,
-  })),
-];
+export function ProductFilters({
+  categories,
+  products,
+  totalCount,
+  categoryCounts,
+  activeCategory,
+  query: propQuery,
+}: Props) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(propQuery);
+  const [lastPropQuery, setLastPropQuery] = useState(propQuery);
+  const [isPending, startTransition] = useTransition();
+  const suppressSearch = useRef(false);
 
-export function ProductFilters() {
-  const [active, setActive] = useState<Filter>("all");
-  const [query, setQuery] = useState("");
+  if (lastPropQuery !== propQuery) {
+    setLastPropQuery(propQuery);
+    setQuery(propQuery);
+  }
 
-  // Links elsewhere in the site point at /products#precision and friends, so
-  // treat the hash as a category selection instead of a dead anchor.
+  // Debounced URL sync for the search box.
   useEffect(() => {
-    const applyHash = () => {
-      const id = window.location.hash.replace("#", "");
-      if (id && filters.some((filter) => filter.id === id)) {
-        setActive(id as Filter);
+    if (suppressSearch.current) {
+      suppressSearch.current = false;
+      return;
+    }
+    if (query === propQuery) return;
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams(searchParams.toString());
+      const trimmed = query.trim();
+      if (trimmed) {
+        // Searching covers the whole catalogue, matching the original UX.
+        params.delete("category");
+        params.set("q", trimmed);
+      } else {
+        params.delete("q");
       }
-    };
-    applyHash();
-    window.addEventListener("hashchange", applyHash);
-    return () => window.removeEventListener("hashchange", applyHash);
-  }, []);
+      const qs = params.toString();
+      startTransition(() => {
+        router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      });
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [query, propQuery, searchParams, pathname, router]);
 
-  const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return products.filter((product) => {
-      const inCategory = active === "all" || product.category === active;
-      if (!inCategory) return false;
-      if (!needle) return true;
-      return [product.name, product.tagline, product.summary, ...product.applications]
-        .join(" ")
-        .toLowerCase()
-        .includes(needle);
+  function selectCategory(slug: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (slug === "all") params.delete("category");
+    else params.set("category", slug);
+    const qs = params.toString();
+    startTransition(() => {
+      router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     });
-  }, [active, query]);
+  }
+
+  function resetFilters() {
+    suppressSearch.current = true;
+    setQuery("");
+    startTransition(() => {
+      router.push(pathname, { scroll: false });
+    });
+  }
+
+  const filters = [
+    { id: "all", label: "All families", count: totalCount },
+    ...categories.map((category) => ({
+      id: category.slug,
+      label: category.short,
+      count: categoryCounts[category.slug] ?? 0,
+    })),
+  ];
 
   return (
     <div>
       {categories.map((category) => (
         <span
           key={category.id}
-          id={category.id}
+          id={category.slug}
           aria-hidden
           className="block h-0 scroll-mt-28"
         />
@@ -61,12 +102,13 @@ export function ProductFilters() {
       <div className="flex flex-col gap-5 border-y border-line py-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
           {filters.map((filter) => {
-            const isActive = active === filter.id;
+            const isActive =
+              filter.id === "all" ? activeCategory === "all" : activeCategory === filter.id;
             return (
               <button
                 key={filter.id}
                 type="button"
-                onClick={() => setActive(filter.id)}
+                onClick={() => selectCategory(filter.id)}
                 aria-pressed={isActive}
                 className={`flex h-10 shrink-0 items-center gap-2 border px-4 font-mono text-[10.5px] tracking-[0.16em] uppercase transition-colors duration-300 ${
                   isActive
@@ -75,9 +117,7 @@ export function ProductFilters() {
                 }`}
               >
                 {filter.label}
-                <span
-                  className={`text-[9px] ${isActive ? "text-ink/60" : "text-mute-2"}`}
-                >
+                <span className={`text-[9px] ${isActive ? "text-ink/60" : "text-mute-2"}`}>
                   {String(filter.count).padStart(2, "0")}
                 </span>
               </button>
@@ -93,43 +133,32 @@ export function ProductFilters() {
             id="product-search"
             type="search"
             value={query}
-            onChange={(event) => {
-              // Typing searches the whole catalogue: a leftover category chip
-              // would otherwise silently hide the match.
-              if (event.target.value && active !== "all") setActive("all");
-              setQuery(event.target.value);
-            }}
-            placeholder="Search applications…"
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search families…"
             className="h-10 w-full border border-line bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-chalk placeholder:text-mute-2 focus:border-signal focus:outline-none"
           />
         </div>
       </div>
 
       <p className="mt-4 font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase">
-        Showing {String(visible.length).padStart(2, "0")} of {products.length} families
+        Showing {String(products.length).padStart(2, "0")} of {totalCount} families
+        {isPending ? " · updating" : ""}
       </p>
 
-      {visible.length === 0 ? (
+      {products.length === 0 ? (
         <div className="mt-10 border border-line bg-panel/40 px-6 py-16 text-center">
           <p className="text-[15px] text-chalk">No family matches that search.</p>
           <p className="mt-2 text-[13px] text-mute">
-            Try &ldquo;honing&rdquo;, &ldquo;stainless&rdquo; or &ldquo;granite&rdquo; — or tell us
+            Try &ldquo;honing&rdquo;, &ldquo;diamond&rdquo; or &ldquo;wheel&rdquo; — or tell us
             what you are grinding and we will specify it.
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setActive("all");
-            }}
-            className="btn btn--ghost mt-6 h-11"
-          >
+          <button type="button" onClick={resetFilters} className="btn btn--ghost mt-6 h-11">
             Reset filters
           </button>
         </div>
       ) : (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((product, index) => (
+          {products.map((product, index) => (
             <ProductCard key={product.slug} product={product} priority={index < 3} />
           ))}
         </div>

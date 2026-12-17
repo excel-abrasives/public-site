@@ -1,4 +1,4 @@
-import type { SpecTable as SpecTableData } from "@/lib/products";
+import type { SpecTableData } from "@/lib/api";
 
 type Props = {
   table: SpecTableData;

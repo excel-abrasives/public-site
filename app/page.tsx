@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ApiErrorState } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import {
   ArrowRight,
@@ -13,15 +14,8 @@ import {
 import { Marquee } from "@/components/marquee";
 import { PartnerStrip } from "@/components/partner-strip";
 import { SectionHeading } from "@/components/section-heading";
-import { categories, products } from "@/lib/products";
-import {
-  company,
-  differentiators,
-  heroStats,
-  industries,
-  processSteps,
-  testimonials,
-} from "@/lib/site";
+import { getAllProducts, getCategories, getIndustries, getSite } from "@/lib/api";
+import { differentiators, heroStats, processSteps, telHref, testimonials } from "@/lib/site";
 
 const categoryImages: Record<string, string> = {
   precision: "/images/products/single-pass-honing-tools-alt.jpg",
@@ -42,41 +36,22 @@ const ticker = [
   "Finish stones",
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: company.name,
-  url: company.url,
-  description: company.description,
-  foundingDate: "1997",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.address.line1,
-    addressLocality: "Faridabad",
-    addressRegion: "Haryana",
-    postalCode: "121004",
-    addressCountry: "IN",
-  },
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: "+91-999-034-5695",
-      email: "sales@excelabrasive.com",
-      contactType: "sales",
-      areaServed: "IN",
-      availableLanguage: ["en", "hi"],
-    },
-  ],
-};
+export default async function HomePage() {
+  const [site, categoriesResult, productsResult, industriesResult] = await Promise.all([
+    getSite(),
+    getCategories(),
+    getAllProducts(),
+    getIndustries(),
+  ]);
+  const company = site.ok ? site.data.company : null;
+  const categories = categoriesResult.ok ? categoriesResult.data : [];
+  const products = productsResult.ok ? productsResult.data : [];
+  const industries = industriesResult.ok ? industriesResult.data : [];
+  const catalogueError = !categoriesResult.ok || !productsResult.ok;
+  const productBySlug = new Map(products.map((product) => [product.slug, product]));
 
-export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
       {/* ---------------------------------------------------------------- Hero */}
       <section className="relative isolate overflow-hidden pt-[72px] md:pt-[84px]">
         <div className="absolute inset-0 -z-10">
@@ -281,7 +256,9 @@ export default function HomePage() {
                 The range
               </p>
               <h2 className="h2 display mt-4 max-w-[22ch] text-ink-paper">
-                Thirteen families. One specification desk.
+                {productsResult.ok
+                  ? `${products.length} families. One specification desk.`
+                  : "One specification desk."}
               </h2>
             </div>
             <div className="md:text-right">
@@ -319,7 +296,7 @@ export default function HomePage() {
               href="/products"
               className="link-swipe shrink-0 font-mono text-[10.5px] tracking-[0.18em] text-ink-paper uppercase"
             >
-              Browse all 13 families
+              {productsResult.ok ? `Browse all ${products.length} families` : "Browse the range"}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -336,59 +313,79 @@ export default function HomePage() {
           <SectionHeading
             index="03"
             label="Product families"
-            title="Three disciplines, thirteen families."
+            title={
+              catalogueError
+                ? "Product families."
+                : `${categories.length} disciplines, ${products.length} families.`
+            }
             body="Each family is a specification system: grain, grit, bond, geometry and mounting chosen for the application."
             link={{ label: "All products", href: "/products" }}
           />
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {categories.map((category) => {
-              const items = products.filter((product) => product.category === category.id);
-              return (
-                <div
-                  key={category.id}
-                  className="group flex flex-col border border-line bg-panel/30 transition-colors duration-500 hover:border-signal/40"
-                >
-                  <div className="plate plate-ticks relative aspect-[16/10] w-full">
-                    <Image
-                      src={categoryImages[category.id]}
-                      alt={category.name}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-contain p-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                    />
-                    <span className="absolute top-3.5 left-4 z-10 font-mono text-[9px] tracking-[0.2em] text-ink-paper/60 uppercase">
-                      {category.index} / {String(items.length).padStart(2, "0")} families
-                    </span>
-                  </div>
+          {catalogueError ? (
+            <ApiErrorState
+              className="mt-12"
+              message={
+                categoriesResult.ok
+                  ? productsResult.ok
+                    ? ""
+                    : productsResult.message
+                  : categoriesResult.message
+              }
+            />
+          ) : (
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {categories.map((category) => {
+                const items = products.filter(
+                  (product) => product.category.slug === category.slug,
+                );
+                return (
+                  <div
+                    key={category.id}
+                    className="group flex flex-col border border-line bg-panel/30 transition-colors duration-500 hover:border-signal/40"
+                  >
+                    <div className="plate plate-ticks relative aspect-[16/10] w-full">
+                      <Image
+                        src={categoryImages[category.slug] ?? "/images/sections/all-products.jpg"}
+                        alt={category.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-contain p-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                      />
+                      <span className="absolute top-3.5 left-4 z-10 font-mono text-[9px] tracking-[0.2em] text-ink-paper/60 uppercase">
+                        {String(category.sortIndex + 1).padStart(2, "0")} /{" "}
+                        {String(items.length).padStart(2, "0")} families
+                      </span>
+                    </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="h3 text-chalk">{category.name}</h3>
-                    <p className="mt-3 text-[13px] leading-relaxed text-mute">{category.blurb}</p>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="h3 text-chalk">{category.name}</h3>
+                      <p className="mt-3 text-[13px] leading-relaxed text-mute">{category.blurb}</p>
 
-                    <ul className="mt-6 flex-1 border-t border-line">
-                      {items.map((product) => (
-                        <li key={product.slug} className="border-b border-line/70">
-                          <Link
-                            href={`/products/${product.slug}`}
-                            className="group/link flex items-center justify-between gap-3 py-2.5 text-[13.5px] text-chalk/75 transition-colors hover:text-signal"
-                          >
-                            <span className="flex items-baseline gap-2.5">
-                              <span className="font-mono text-[9px] text-mute-2">
-                                {product.index}
+                      <ul className="mt-6 flex-1 border-t border-line">
+                        {items.map((product) => (
+                          <li key={product.slug} className="border-b border-line/70">
+                            <Link
+                              href={`/products/${product.slug}`}
+                              className="group/link flex items-center justify-between gap-3 py-2.5 text-[13.5px] text-chalk/75 transition-colors hover:text-signal"
+                            >
+                              <span className="flex items-baseline gap-2.5">
+                                <span className="font-mono text-[9px] text-mute-2">
+                                  {String(product.sortIndex).padStart(2, "0")}
+                                </span>
+                                {product.name}
                               </span>
-                              {product.name}
-                            </span>
-                            <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 text-signal opacity-0 transition-all duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                              <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 text-signal opacity-0 transition-all duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -419,37 +416,41 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-8">
-              <ul className="border-t border-line">
-                {industries.map((industry) => (
-                  <li key={industry.id} className="border-b border-line">
-                    <div className="group grid gap-2 px-1 py-5 transition-colors duration-300 hover:bg-panel/60 sm:grid-cols-[1fr_1.1fr] sm:items-baseline sm:gap-8 sm:px-3">
-                      <h3 className="text-[15px] font-medium text-chalk transition-colors group-hover:text-signal">
-                        {industry.name}
-                      </h3>
-                      <div>
-                        <p className="text-[13px] leading-relaxed text-mute">
-                          {industry.description}
-                        </p>
-                        <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
-                          {industry.products.map((slug) => {
-                            const product = products.find((entry) => entry.slug === slug);
-                            if (!product) return null;
-                            return (
-                              <Link
-                                key={slug}
-                                href={`/products/${slug}`}
-                                className="font-mono text-[9.5px] tracking-[0.12em] text-mute-2 uppercase transition-colors hover:text-chalk"
-                              >
-                                {product.name}
-                              </Link>
-                            );
-                          })}
+              {!industriesResult.ok ? (
+                <ApiErrorState tone="paper" message={industriesResult.message} />
+              ) : (
+                <ul className="border-t border-line">
+                  {industries.map((industry) => (
+                    <li key={industry.slug} className="border-b border-line">
+                      <div className="group grid gap-2 px-1 py-5 transition-colors duration-300 hover:bg-panel/60 sm:grid-cols-[1fr_1.1fr] sm:items-baseline sm:gap-8 sm:px-3">
+                        <h3 className="text-[15px] font-medium text-chalk transition-colors group-hover:text-signal">
+                          {industry.name}
+                        </h3>
+                        <div>
+                          <p className="text-[13px] leading-relaxed text-mute">
+                            {industry.description}
+                          </p>
+                          <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
+                            {industry.productSlugs.map((slug) => {
+                              const product = productBySlug.get(slug);
+                              if (!product) return null;
+                              return (
+                                <Link
+                                  key={slug}
+                                  href={`/products/${slug}`}
+                                  className="font-mono text-[9.5px] tracking-[0.12em] text-mute-2 uppercase transition-colors hover:text-chalk"
+                                >
+                                  {product.name}
+                                </Link>
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>
@@ -591,26 +592,33 @@ export default function HomePage() {
       />
 
       {/* Keep contact affordances in the document flow for mobile users */}
-      <div className="border-t border-line bg-ink-2 md:hidden">
-        <div className="shell grid grid-cols-2 divide-x divide-line">
-          <a
-            href={company.phone.href}
-            className="flex items-center justify-center gap-2 py-5 font-mono text-[10px] tracking-[0.16em] text-chalk uppercase"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            Call
-          </a>
-          <a
-            href={company.whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 py-5 font-mono text-[10px] tracking-[0.16em] text-chalk uppercase"
-          >
-            <WhatsApp className="h-3.5 w-3.5" />
-            WhatsApp
-          </a>
+      {(company?.phone || company?.whatsapp) && (
+        <div className="border-t border-line bg-ink-2 md:hidden">
+          <div className="shell grid grid-cols-2 divide-x divide-line">
+            {company?.phone && (
+              <a
+                href={telHref(company.phone)}
+                className="flex items-center justify-center gap-2 py-5 font-mono text-[10px] tracking-[0.16em] text-chalk uppercase"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                Call
+              </a>
+            )}
+            {company?.whatsapp && (
+              <a
+                href={company.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-5 font-mono text-[10px] tracking-[0.16em] text-chalk uppercase"
+              >
+                <WhatsApp className="h-3.5 w-3.5" />
+                WhatsApp
+              </a>
+            )}
+          </div>
         </div>
-      </div>
+      )}
+
     </>
   );
 }

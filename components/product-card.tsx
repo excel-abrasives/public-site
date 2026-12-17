@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { categoryOf, type Product } from "@/lib/products";
+import type { ProductCard as ProductCardData } from "@/lib/api";
 
 import { ArrowUpRight } from "./icons";
 
 type Props = {
-  product: Product;
+  product: ProductCardData;
   priority?: boolean;
 };
 
@@ -35,14 +35,14 @@ export function ProductCard({ product, priority = false }: Props) {
             dark ? "text-white/45" : "text-ink-paper/55"
           }`}
         >
-          {product.index}
+          {String(product.sortIndex).padStart(2, "0")}
         </span>
         <span
           className={`absolute top-3 right-4 z-10 font-mono text-[9px] tracking-[0.16em] uppercase ${
             dark ? "text-white/35" : "text-ink-paper/45"
           }`}
         >
-          {categoryOf(product).short}
+          {product.category.short}
         </span>
       </div>
 
@@ -60,13 +60,11 @@ export function ProductCard({ product, priority = false }: Props) {
 
         <p className="mt-3 text-[13px] leading-relaxed text-mute">{product.summary}</p>
 
-        <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-4 text-[10px] text-mute-2">
-          {product.facts.slice(0, 2).map((fact) => (
-            <span key={fact.label} className="flex items-baseline gap-1.5">
-              <span className="font-mono tracking-[0.12em] uppercase">{fact.label}</span>
-              <span className="text-chalk/70">{fact.value}</span>
-            </span>
-          ))}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-4 text-[10px] text-mute-2">
+          <span className="font-mono tracking-[0.12em] uppercase">
+            {product.category.name}
+          </span>
+          <span className="font-mono tracking-[0.12em] uppercase">View family</span>
         </div>
       </div>
     </Link>

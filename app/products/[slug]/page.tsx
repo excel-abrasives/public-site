@@ -1,83 +1,174 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
+import { ApiErrorState } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import { ProductCard } from "@/components/product-card";
 import { SpecTable } from "@/components/spec-table";
+import type { SpecGroup } from "@/lib/api";
 import {
-  categoryOf,
+  getAllProducts,
   getProduct,
-  products,
-  relatedProducts,
-  type SpecGroup,
-} from "@/lib/products";
-import { company } from "@/lib/site";
+  getProducts,
+  getRedirect,
+  getSite,
+} from "@/lib/api";
+import { address, shortName } from "@/lib/site";
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+export const ensureStatic = "navigation";
+
+export async function generateStaticParams() {
+  const result = await getAllProducts();
+  if (result.ok && result.data.length > 0) {
+    return result.data.map((product) => ({ slug: product.slug }));
+  }
+  // Cache Components requires at least one param; unknown slugs still render
+  // or 404 at request time.
+  return [{ slug: "single-pass-honing-tools" }];
 }
 
 export async function generateMetadata(
   props: PageProps<"/products/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
-  const product = getProduct(slug);
-  if (!product) return { title: "Product not found" };
+  const result = await getProduct(slug);
+  if (!result.ok) {
+    return {
+      title: result.kind === "not-found" ? "Product not found" : "Product unavailable",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const product = result.data;
+  const description = product.seoDescription || product.summary || product.tagline;
+  const title = product.seoTitle || product.name;
 
   return {
-    title: product.seo.title,
-    description: product.seo.description,
+    title,
+    description,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
-      title: `${product.name} — ${company.shortName}`,
-      description: product.seo.description,
+      type: "website",
+      title: `${product.name} — ${shortName}`,
+      description,
       url: `/products/${product.slug}`,
       images: [{ url: product.image, alt: product.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} — ${shortName}`,
+      description,
+      images: [product.image],
     },
   };
 }
 
 export default async function ProductPage(props: PageProps<"/products/[slug]">) {
   const { slug } = await props.params;
-  const product = getProduct(slug);
-  if (!product) notFound();
+  const result = await getProduct(slug);
 
-  const category = categoryOf(product);
-  const related = relatedProducts(product);
+  if (!result.ok) {
+    if (result.kind === "not-found") {
+      const redirectResult = await getRedirect(`/products/${slug}`);
+      if (redirectResult.ok) {
+        redirect(redirectResult.data.toPath);
+      }
+      notFound();
+    }
+
+    return (
+      <>
+        <section className="relative isolate border-b border-line bg-ink pt-[72px] md:pt-[84px]">
+          <div className="shell py-16 md:py-24">
+            <ApiErrorState
+              title="Product details are unavailable."
+              message={result.message}
+            />
+            <div className="mt-8">
+              <Link href="/products" className="btn btn--ghost">
+                Browse the range
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+        <CtaBand
+          eyebrow="Enquiry"
+          title="Send the drawing. We will send a specification."
+        />
+      </>
+    );
+  }
+
+  const product = result.data;
+  const [relatedResult, site] = await Promise.all([
+    getProducts({ category: product.category.slug }),
+    getSite(),
+  ]);
+  const company = site.ok ? site.data.company : null;
+  const related = relatedResult.ok
+    ? relatedResult.data.filter((item) => item.slug !== product.slug).slice(0, 3)
+    : [];
+  const category = product.category;
   const hasVariants = product.variants.length > 0;
+  const displayIndex = String(product.sortIndex).padStart(2, "0");
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    company?.url ||
+    "https://www.excelabrasive.com"
+  ).replace(/\/+$/, "");
+  const absoluteUrl = (url: string) =>
+    url.startsWith("http") ? url : `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
+  const description = product.seoDescription || product.summary || product.tagline;
+  const enquiryHref = `/contact?product=${product.slug}#enquiry`;
 
-  const jsonLd = {
+  const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: product.seo.description,
-    image: `${company.url}${product.image}`,
+    description,
+    image: absoluteUrl(product.image),
+    url: absoluteUrl(`/products/${product.slug}`),
     category: category.name,
-    brand: { "@type": "Brand", name: company.shortName },
+    brand: { "@type": "Brand", name: shortName },
     manufacturer: {
       "@type": "Organization",
-      name: company.name,
-      address: company.address.full,
+      name: company?.name ?? "Excel Abrasives Pvt. Ltd.",
+      address: company?.address ?? address.full,
     },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "INR",
-      price: "0",
-      priceValidUntil: "2027-12-31",
-      url: `${company.url}/products/${product.slug}`,
-      seller: { "@type": "Organization", name: company.name },
-    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${baseUrl}/products` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.name,
+        item: absoluteUrl(`/products/${product.slug}`),
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
       {/* ---------------------------------------------------------------- Hero */}
@@ -107,7 +198,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-14 lg:gap-y-6">
             <div className="order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1">
               <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="text-signal">Family {product.index}</span>
+                <span className="text-signal">Family {displayIndex}</span>
                 <span className="h-px w-6 bg-line" aria-hidden />
                 {category.name}
               </p>
@@ -138,7 +229,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                     product.imageTone === "dark" ? "text-chalk/40" : "text-ink-paper/50"
                   }`}
                 >
-                  Fig. {product.index}
+                  Fig. {displayIndex}
                 </span>
               </div>
               <div className="mt-4 flex items-center justify-between font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
@@ -151,10 +242,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
               <p className="lede max-w-xl">{product.summary}</p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/contact#enquiry"
-                  className="btn btn--signal"
-                >
+                <Link href={enquiryHref} className="btn btn--signal">
                   Request a quote
                   <ArrowRight className="btn__arrow h-4 w-4" />
                 </Link>
@@ -180,18 +268,20 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
       </section>
 
       {/* ---------------------------------------------------------- Highlights */}
-      <section className="border-b border-line bg-ink-2">
-        <div className="shell grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {product.highlights.map((highlight, index) => (
-            <div key={highlight} className="flex items-start gap-3 bg-ink px-5 py-6">
-              <span className="mt-0.5 font-mono text-[9px] text-signal">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p className="text-[13px] leading-relaxed text-chalk/85">{highlight}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {product.highlights.length > 0 && (
+        <section className="border-b border-line bg-ink-2">
+          <div className="shell grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {product.highlights.map((highlight, index) => (
+              <div key={highlight} className="flex items-start gap-3 bg-ink px-5 py-6">
+                <span className="mt-0.5 font-mono text-[9px] text-signal">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="text-[13px] leading-relaxed text-chalk/85">{highlight}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ---------------------------------------------------------- Overview */}
       <section className="band-paper relative border-b border-line">
@@ -204,8 +294,8 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                 What it does
               </p>
               <div className="prose-copy mt-6 max-w-xl text-[15px] leading-[1.8] text-mute">
-                {product.intro.map((paragraph) => (
-                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                {product.intro.map((paragraph, index) => (
+                  <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
                 ))}
               </div>
 
@@ -282,7 +372,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                 {product.variants.map((variant, index) => (
                   <a
                     key={variant.id}
-                    href={`#${variant.id}`}
+                    href={`#${variant.variantKey}`}
                     className="inline-flex min-h-9 items-center gap-2 border border-line px-3 py-1.5 font-mono text-[9.5px] tracking-[0.14em] text-chalk/75 uppercase transition-colors hover:border-ink/45 hover:text-chalk"
                   >
                     <span className="text-signal">{String(index + 1).padStart(2, "0")}</span>
@@ -296,7 +386,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
               {product.variants.map((variant, index) => (
                 <article
                   key={variant.id}
-                  id={variant.id}
+                  id={variant.variantKey}
                   className="scroll-mt-28 border-b border-line py-10 last:border-0 md:py-12"
                 >
                   <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
@@ -329,7 +419,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                         </div>
                       )}
 
-                      {variant.features && (
+                      {variant.features.length > 0 && (
                         <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-1">
                           {variant.features.map((feature) => (
                             <li
@@ -345,14 +435,18 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                     </div>
 
                     <div className="min-w-0 lg:col-span-7">
-                      {variant.specs && (
-                        <SpecGroupList group={variant.specs} />
-                      )}
+                      {variant.specGroups.map((group, groupIndex) => (
+                        <div key={`${group.title}-${groupIndex}`} className={groupIndex > 0 ? "mt-6" : ""}>
+                          <SpecGroupList group={group} />
+                        </div>
+                      ))}
 
-                      {variant.tables?.map((table, tableIndex) => (
+                      {variant.specTables.map((table, tableIndex) => (
                         <div
                           key={table.title ?? tableIndex}
-                          className={variant.specs || tableIndex > 0 ? "mt-6" : ""}
+                          className={
+                            variant.specGroups.length > 0 || tableIndex > 0 ? "mt-6" : ""
+                          }
                         >
                           <div className="bg-paper p-4 md:p-5">
                             <SpecTable table={table} index={tableIndex + 1} />
@@ -382,7 +476,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
               <p className="max-w-2xl text-[15px] leading-relaxed text-chalk/90">
                 {product.closeNote}
               </p>
-              <Link href="/contact" className="btn btn--signal shrink-0">
+              <Link href={enquiryHref} className="btn btn--signal shrink-0">
                 Send the details
                 <ArrowRight className="btn__arrow h-4 w-4" />
               </Link>
@@ -412,18 +506,26 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <ProductCard key={item.slug} product={item} />
-            ))}
-          </div>
+          {!relatedResult.ok ? (
+            <ApiErrorState className="mt-10" message={relatedResult.message} />
+          ) : related.length > 0 ? (
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <ProductCard key={item.slug} product={item} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-10 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
+              More families in the full catalogue.
+            </p>
+          )}
         </div>
       </section>
 
       <CtaBand
         eyebrow={`Enquiry — ${product.name}`}
         title="Send the drawing. We will send a specification."
-        primary={{ label: "Request a quote", href: "/contact" }}
+        primary={{ label: "Request a quote", href: enquiryHref }}
       />
     </>
   );

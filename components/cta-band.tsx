@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { company } from "@/lib/site";
+import { getSite } from "@/lib/api";
+import { telHref } from "@/lib/site";
 
 import { ArrowRight, Phone, WhatsApp } from "./icons";
 
@@ -11,12 +12,15 @@ type Props = {
   primary?: { label: string; href: string };
 };
 
-export function CtaBand({
+export async function CtaBand({
   eyebrow = "Next step",
   title,
   body = "Send a drawing, a sample or a description of the problem. Our application engineers reply with a specification and a trial plan — usually within one working day.",
   primary = { label: "Start an enquiry", href: "/contact" },
 }: Props) {
+  const site = await getSite();
+  const company = site.ok ? site.data.company : null;
+
   return (
     <section className="relative overflow-hidden border-t border-ink/10 bg-signal-bright text-ink">
       <div className="absolute inset-0 grid-bg--paper opacity-60" aria-hidden />
@@ -41,23 +45,27 @@ export function CtaBand({
                 {primary.label}
                 <ArrowRight className="btn__arrow h-4 w-4" />
               </Link>
-              <a
-                href={company.phone.href}
-                className="btn border border-ink/25 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-signal-bright"
-              >
-                <Phone className="h-4 w-4" />
-                {company.phone.display}
-              </a>
+              {company?.phone && (
+                <a
+                  href={telHref(company.phone)}
+                  className="btn border border-ink/25 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-signal-bright"
+                >
+                  <Phone className="h-4 w-4" />
+                  {company.phone}
+                </a>
+              )}
             </div>
-            <a
-              href={company.whatsapp.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.16em] text-ink/65 uppercase transition-colors hover:text-ink"
-            >
-              <WhatsApp className="h-3.5 w-3.5" />
-              Or send it on WhatsApp
-            </a>
+            {company?.whatsapp && (
+              <a
+                href={company.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.16em] text-ink/65 uppercase transition-colors hover:text-ink"
+              >
+                <WhatsApp className="h-3.5 w-3.5" />
+                Or send it on WhatsApp
+              </a>
+            )}
           </div>
         </div>
       </div>

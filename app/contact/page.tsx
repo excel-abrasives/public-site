@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
+import { ApiErrorState, ApiLoading } from "@/components/api-error";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
-import { company } from "@/lib/site";
+import type { ProductCard, SiteCompany } from "@/lib/api";
+import { getAllProducts, getSite } from "@/lib/api";
+import { address, mailtoHref, shortName, telHref } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Excel Abrasives in Faridabad: sales@excelabrasive.com, +91 99903 45695. Send a drawing, sample or specification for a product enquiry and trial plan.",
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  const company = site.ok ? site.data.company : null;
+  const description = company
+    ? `Contact ${company.name} in Faridabad: ${company.email}, ${company.phone}. Send a drawing, sample or specification for a product enquiry and trial plan.`
+    : "Contact Excel Abrasives in Faridabad. Send a drawing, sample or specification for a product enquiry and trial plan.";
+
+  return {
+    title: "Contact",
+    description,
+    alternates: { canonical: "/contact" },
+  };
+}
 
 const faqs = [
   {
@@ -35,7 +46,40 @@ const faqs = [
   },
 ];
 
-export default function ContactPage() {
+async function EnquiryPanel({
+  searchParams,
+  products,
+  company,
+}: {
+  searchParams: PageProps<"/contact">["searchParams"];
+  products: ProductCard[];
+  company: SiteCompany | null;
+}) {
+  const params = await searchParams;
+  const slug = typeof params.product === "string" ? params.product.trim() : "";
+  const matched = slug ? products.find((product) => product.slug === slug) : undefined;
+  const options = products.map(({ id, slug: productSlug, name }) => ({
+    id,
+    slug: productSlug,
+    name,
+  }));
+
+  return (
+    <EnquiryForm
+      products={options}
+      initialProductId={matched?.id ?? ""}
+      sourcePage={matched ? `/products/${matched.slug}` : "/contact"}
+      company={company}
+    />
+  );
+}
+
+export default async function ContactPage(props: PageProps<"/contact">) {
+  const [site, productsResult] = await Promise.all([getSite(), getAllProducts()]);
+  const company = site.ok ? site.data.company : null;
+  const products = productsResult.ok ? productsResult.data : [];
+  const enquiryAvailable = site.ok && productsResult.ok;
+
   return (
     <>
       <PageHero
@@ -48,36 +92,42 @@ export default function ContactPage() {
         }
         body="Material, machine, stock allowance, finish target — the more of that you can share, the sharper the recommendation. Drawings, photographs and samples all help."
         aside={
-          <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-0">
-            <a
-              href={company.phone.href}
-              className="group flex items-center gap-3 bg-ink px-5 py-4 transition-colors hover:bg-panel"
-            >
-              <Phone className="h-4 w-4 text-signal" />
-              <span>
-                <span className="block font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
-                  Call
-                </span>
-                <span className="mt-0.5 block text-[13.5px] text-chalk">
-                  {company.phone.display}
-                </span>
-              </span>
-            </a>
-            <a
-              href={company.email.href}
-              className="group flex items-center gap-3 bg-ink px-5 py-4 transition-colors hover:bg-panel"
-            >
-              <Mail className="h-4 w-4 text-signal" />
-              <span>
-                <span className="block font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
-                  Email
-                </span>
-                <span className="mt-0.5 block text-[13.5px] text-chalk">
-                  {company.email.display}
-                </span>
-              </span>
-            </a>
-          </div>
+          (company?.phone || company?.email) ? (
+            <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-0">
+              {company?.phone && (
+                <a
+                  href={telHref(company.phone)}
+                  className="group flex items-center gap-3 bg-ink px-5 py-4 transition-colors hover:bg-panel"
+                >
+                  <Phone className="h-4 w-4 text-signal" />
+                  <span>
+                    <span className="block font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                      Call
+                    </span>
+                    <span className="mt-0.5 block text-[13.5px] text-chalk">
+                      {company.phone}
+                    </span>
+                  </span>
+                </a>
+              )}
+              {company?.email && (
+                <a
+                  href={mailtoHref(company.email)}
+                  className="group flex items-center gap-3 bg-ink px-5 py-4 transition-colors hover:bg-panel"
+                >
+                  <Mail className="h-4 w-4 text-signal" />
+                  <span>
+                    <span className="block font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                      Email
+                    </span>
+                    <span className="mt-0.5 block text-[13.5px] text-chalk">
+                      {company.email}
+                    </span>
+                  </span>
+                </a>
+              )}
+            </div>
+          ) : null
         }
       />
 
@@ -101,7 +151,33 @@ export default function ContactPage() {
               </div>
 
               <div className="mt-6">
-                <EnquiryForm />
+                {enquiryAvailable ? (
+                  <Suspense
+                    fallback={
+                      <div className="border border-line bg-panel p-6 md:p-8">
+                        <ApiLoading label="Loading enquiry form…" />
+                      </div>
+                    }
+                  >
+                    <EnquiryPanel
+                      searchParams={props.searchParams}
+                      products={products}
+                      company={company}
+                    />
+                  </Suspense>
+                ) : (
+                  <ApiErrorState
+                    tone="paper"
+                    title="The enquiry service is taking a moment."
+                    message={
+                      !site.ok
+                        ? site.message
+                        : productsResult.ok
+                          ? undefined
+                          : productsResult.message
+                    }
+                  />
+                )}
               </div>
             </div>
 
@@ -112,7 +188,7 @@ export default function ContactPage() {
                     Sales desk
                   </p>
                   <p className="mt-3 text-[15px] leading-snug text-chalk">
-                    {company.legalName}
+                    {company?.legalName ?? shortName}
                   </p>
                 </div>
 
@@ -124,15 +200,11 @@ export default function ContactPage() {
                         Plant & office
                       </p>
                       <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
-                        {company.address.line1}
-                        <br />
-                        {company.address.line2}
-                        <br />
-                        {company.address.region}
+                        {company?.address ?? address.full}
                       </p>
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          company.address.mapQuery,
+                          address.mapQuery,
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -143,38 +215,42 @@ export default function ContactPage() {
                       </a>
                     </div>
                   </li>
-                  <li className="flex gap-4 px-6 py-5">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-mute-2" />
-                    <div>
-                      <p className="font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
-                        Working hours
-                      </p>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
-                        {company.hours}
-                      </p>
-                    </div>
-                  </li>
-                  <li className="flex gap-4 px-6 py-5">
-                    <WhatsApp className="mt-0.5 h-4 w-4 shrink-0 text-mute-2" />
-                    <div>
-                      <p className="font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
-                        WhatsApp
-                      </p>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
-                        Send a photo of the part or the current wheel marking — fastest way to
-                        start.
-                      </p>
-                      <a
-                        href={company.whatsapp.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.14em] text-signal uppercase"
-                      >
-                        Message us
-                        <ArrowUpRight className="h-3 w-3" />
-                      </a>
-                    </div>
-                  </li>
+                  {company?.hours && (
+                    <li className="flex gap-4 px-6 py-5">
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-mute-2" />
+                      <div>
+                        <p className="font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                          Working hours
+                        </p>
+                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
+                          {company.hours}
+                        </p>
+                      </div>
+                    </li>
+                  )}
+                  {company?.whatsapp && (
+                    <li className="flex gap-4 px-6 py-5">
+                      <WhatsApp className="mt-0.5 h-4 w-4 shrink-0 text-mute-2" />
+                      <div>
+                        <p className="font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                          WhatsApp
+                        </p>
+                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
+                          Send a photo of the part or the current wheel marking — fastest way to
+                          start.
+                        </p>
+                        <a
+                          href={company.whatsapp}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.14em] text-signal uppercase"
+                        >
+                          Message us
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      </div>
+                    </li>
+                  )}
                 </ul>
               </div>
 
@@ -183,7 +259,7 @@ export default function ContactPage() {
                   <iframe
                     title="Excel Abrasives location — Plot 794, Sector 69, IMT Faridabad"
                     src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                      company.address.mapQuery,
+                      address.mapQuery,
                     )}&z=14&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -194,7 +270,7 @@ export default function ContactPage() {
                   </span>
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                      company.address.mapQuery,
+                      address.mapQuery,
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -206,10 +282,10 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-start justify-between gap-4 border-t border-line px-4 py-3">
                   <p className="text-[12.5px] leading-snug text-chalk/85">
-                    {company.address.line1}, {company.address.line2}
+                    {company?.address ?? address.full}
                   </p>
                   <p className="shrink-0 font-mono text-[9px] tracking-[0.14em] text-mute-2 uppercase">
-                    {company.address.region}
+                    {address.region}
                   </p>
                 </div>
               </div>
@@ -267,16 +343,22 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={company.email.href} className="btn btn--signal">
-                  Email the sales desk
-                  <Mail className="h-4 w-4" />
-                </a>
-                <a href={company.phone.href} className="btn btn--ghost">
-                  <Phone className="h-4 w-4" />
-                  {company.phone.display}
-                </a>
-              </div>
+              {(company?.email || company?.phone) && (
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  {company?.email && (
+                    <a href={mailtoHref(company.email)} className="btn btn--signal">
+                      Email the sales desk
+                      <Mail className="h-4 w-4" />
+                    </a>
+                  )}
+                  {company?.phone && (
+                    <a href={telHref(company.phone)} className="btn btn--ghost">
+                      <Phone className="h-4 w-4" />
+                      {company.phone}
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

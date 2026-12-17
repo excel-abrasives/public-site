@@ -5,19 +5,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { categories, products } from "@/lib/products";
-import { company, nav } from "@/lib/site";
+import type { Category, ProductCard, SiteCompany } from "@/lib/api";
+import { address, mailtoHref, nav, shortName, telHref } from "@/lib/site";
 
 import { ArrowUpRight, Close, Menu, Phone, Plus } from "./icons";
 import { Logo } from "./logo";
 
-export function SiteHeader() {
+type Props = {
+  company: SiteCompany | null;
+  categories: Category[];
+  products: ProductCard[];
+};
+
+export function SiteHeader({ company, categories, products }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [preview, setPreview] = useState(products[0]);
+  const [preview, setPreview] = useState<ProductCard | null>(products[0] ?? null);
   const [lastPath, setLastPath] = useState(pathname);
   const closeTimer = useRef<number | null>(null);
   const header = useRef<HTMLElement>(null);
@@ -164,14 +170,18 @@ export function SiteHeader() {
             </nav>
 
             <div className="flex items-center gap-3">
-              <a
-                href={company.phone.href}
-                className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-mute transition-colors hover:text-chalk xl:flex"
-              >
-                <Phone className="h-3.5 w-3.5" />
-                {company.phone.display}
-              </a>
-              <span className="hidden h-5 w-px bg-line xl:block" />
+              {company?.phone && (
+                <>
+                  <a
+                    href={telHref(company.phone)}
+                    className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-mute transition-colors hover:text-chalk xl:flex"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {company.phone}
+                  </a>
+                  <span className="hidden h-5 w-px bg-line xl:block" />
+                </>
+              )}
               <Link
                 href="/contact"
                 className="btn btn--signal hidden h-11 px-5 sm:inline-flex"
@@ -202,76 +212,91 @@ export function SiteHeader() {
                 : "pointer-events-none -translate-y-2 opacity-0"
             }`}
           >
-            <div className="shell grid grid-cols-12 gap-10 py-10">
-              <div className="col-span-8 grid grid-cols-3 gap-8">
-                {categories.map((category) => (
-                  <div key={category.id}>
-                    <p className="eyebrow border-b border-line pb-3">
-                      {category.index} — {category.name}
-                    </p>
-                    <ul className="mt-4 space-y-0.5">
-                      {products
-                        .filter((product) => product.category === category.id)
-                        .map((product) => (
-                          <li key={product.slug}>
-                            <Link
-                              href={`/products/${product.slug}`}
-                              onMouseEnter={() => setPreview(product)}
-                              onFocus={() => setPreview(product)}
-                              className="group flex items-center justify-between gap-3 py-2 text-[14.5px] text-chalk/80 transition-colors hover:text-chalk"
-                            >
-                              <span className="flex items-baseline gap-2.5">
-                                <span className="font-mono text-[9px] text-mute-2">
-                                  {product.index}
-                                </span>
-                                {product.name}
-                              </span>
-                              <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 text-signal opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                            </Link>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                ))}
+            {categories.length === 0 || products.length === 0 ? (
+              <div className="shell py-10">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase">
+                  The product catalogue is temporarily unavailable.{" "}
+                  <Link href="/products" className="text-signal underline underline-offset-4">
+                    Open products
+                  </Link>
+                </p>
               </div>
+            ) : (
+              <>
+                <div className="shell grid grid-cols-12 gap-10 py-10">
+                  <div className="col-span-8 grid grid-cols-3 gap-8">
+                    {categories.map((category) => (
+                      <div key={category.id}>
+                        <p className="eyebrow border-b border-line pb-3">
+                          {String(category.sortIndex + 1).padStart(2, "0")} — {category.name}
+                        </p>
+                        <ul className="mt-4 space-y-0.5">
+                          {products
+                            .filter((product) => product.category.slug === category.slug)
+                            .map((product) => (
+                              <li key={product.slug}>
+                                <Link
+                                  href={`/products/${product.slug}`}
+                                  onMouseEnter={() => setPreview(product)}
+                                  onFocus={() => setPreview(product)}
+                                  className="group flex items-center justify-between gap-3 py-2 text-[14.5px] text-chalk/80 transition-colors hover:text-chalk"
+                                >
+                                  <span className="flex items-baseline gap-2.5">
+                                    <span className="font-mono text-[9px] text-mute-2">
+                                      {String(product.sortIndex).padStart(2, "0")}
+                                    </span>
+                                    {product.name}
+                                  </span>
+                                  <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 text-signal opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                                </Link>
+                              </li>
+                            ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
 
-              <div className="col-span-4 border-l border-line pl-8">
-                <Link href={`/products/${preview.slug}`} className="group block">
-                  <div
-                    className={`plate plate-ticks aspect-[16/11] w-full ${
-                      preview.imageTone === "dark" ? "plate--dark" : ""
-                    }`}
+                  <div className="col-span-4 border-l border-line pl-8">
+                    {preview && (
+                      <Link href={`/products/${preview.slug}`} className="group block">
+                        <div
+                          className={`plate plate-ticks aspect-[16/11] w-full ${
+                            preview.imageTone === "dark" ? "plate--dark" : ""
+                          }`}
+                        >
+                          <Image
+                            src={preview.image}
+                            alt={preview.name}
+                            fill
+                            sizes="320px"
+                            className="object-contain p-5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                          />
+                        </div>
+                        <p className="mt-4 font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
+                          {String(preview.sortIndex).padStart(2, "0")} / {preview.name}
+                        </p>
+                        <p className="mt-2 text-[13.5px] leading-relaxed text-mute">
+                          {preview.tagline}
+                        </p>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+
+                <div className="shell flex items-center justify-between border-t border-line py-4">
+                  <Link
+                    href="/products"
+                    className="link-swipe font-mono text-[10.5px] tracking-[0.18em] text-chalk uppercase"
                   >
-                    <Image
-                      src={preview.image}
-                      alt={preview.name}
-                      fill
-                      sizes="320px"
-                      className="object-contain p-5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                    />
-                  </div>
-                  <p className="mt-4 font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
-                    {preview.index} / {preview.name}
+                    All {products.length} product families
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <p className="font-mono text-[10.5px] tracking-[0.18em] text-mute-2 uppercase">
+                    Custom formulations available
                   </p>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-mute">
-                    {preview.tagline}
-                  </p>
-                </Link>
-              </div>
-            </div>
-
-            <div className="shell flex items-center justify-between border-t border-line py-4">
-              <Link
-                href="/products"
-                className="link-swipe font-mono text-[10.5px] tracking-[0.18em] text-chalk uppercase"
-              >
-                All 13 product families
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-              <p className="font-mono text-[10.5px] tracking-[0.18em] text-mute-2 uppercase">
-                Custom formulations available
-              </p>
-            </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -310,19 +335,25 @@ export function SiteHeader() {
                 <Plus className="h-4 w-4 text-mute transition-transform duration-300 group-open:rotate-45" />
               </summary>
               <ul className="pb-4">
-                {products.map((product) => (
-                  <li key={product.slug}>
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="flex items-baseline gap-3 py-2.5 text-[15px] text-chalk/80"
-                    >
-                      <span className="font-mono text-[9px] text-mute-2">
-                        {product.index}
-                      </span>
-                      {product.name}
-                    </Link>
+                {products.length === 0 ? (
+                  <li className="py-2.5 text-[13px] text-mute">
+                    The product catalogue is temporarily unavailable.
                   </li>
-                ))}
+                ) : (
+                  products.map((product) => (
+                    <li key={product.slug}>
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="flex items-baseline gap-3 py-2.5 text-[15px] text-chalk/80"
+                      >
+                        <span className="font-mono text-[9px] text-mute-2">
+                          {String(product.sortIndex).padStart(2, "0")}
+                        </span>
+                        {product.name}
+                      </Link>
+                    </li>
+                  ))
+                )}
               </ul>
             </details>
 
@@ -343,36 +374,40 @@ export function SiteHeader() {
               Get a quote
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-            <div className="grid grid-cols-2 gap-3">
-              <a href={company.phone.href} className="btn btn--ghost h-12 px-4">
-                Call us
-              </a>
-              <a
-                href={company.whatsapp.href}
-                className="btn btn--ghost h-12 px-4"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-            </div>
+            {company?.phone || company?.whatsapp ? (
+              <div className="grid grid-cols-2 gap-3">
+                {company?.phone && (
+                  <a href={telHref(company.phone)} className="btn btn--ghost h-12 px-4">
+                    Call us
+                  </a>
+                )}
+                {company?.whatsapp && (
+                  <a
+                    href={company.whatsapp}
+                    className="btn btn--ghost h-12 px-4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                )}
+              </div>
+            ) : null}
           </div>
 
           <div className="mt-10 border-t border-line pt-6">
-            <p className="eyebrow">{company.shortName}</p>
+            <p className="eyebrow">{shortName}</p>
             <p className="mt-3 text-[13px] leading-relaxed text-mute">
-              {company.address.line1}
-              <br />
-              {company.address.line2}
-              <br />
-              {company.address.region}
+              {company?.address ?? address.full}
             </p>
-            <a
-              href={company.email.href}
-              className="mt-3 inline-block text-[13px] text-chalk underline decoration-line underline-offset-4"
-            >
-              {company.email.display}
-            </a>
+            {company?.email && (
+              <a
+                href={mailtoHref(company.email)}
+                className="mt-3 inline-block text-[13px] text-chalk underline decoration-line underline-offset-4"
+              >
+                {company.email}
+              </a>
+            )}
           </div>
         </div>
       </div>

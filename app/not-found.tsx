@@ -1,7 +1,12 @@
 import Link from "next/link";
 
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
-import { products } from "@/lib/products";
+
+const quickLinks = [
+  { label: "Products", href: "/products" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function NotFound() {
   return (
@@ -18,8 +23,8 @@ export default function NotFound() {
         </h1>
 
         <p className="lede mt-6 max-w-lg">
-          The page you were looking for does not exist, or has been replaced. The range has not
-          moved — thirteen families, all still here.
+          The page you were looking for does not exist, or has been replaced. The range is still
+          here — start from the catalogue or get in touch.
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -34,15 +39,15 @@ export default function NotFound() {
         </div>
 
         <div className="mt-14 border-t border-line pt-6">
-          <p className="eyebrow">Popular families</p>
+          <p className="eyebrow">Quick links</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {products.slice(0, 5).map((product) => (
+            {quickLinks.map((link) => (
               <Link
-                key={product.slug}
-                href={`/products/${product.slug}`}
+                key={link.href}
+                href={link.href}
                 className="border border-line px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-mute uppercase transition-colors hover:border-signal/50 hover:text-chalk"
               >
-                {product.name}
+                {link.label}
               </Link>
             ))}
           </div>
