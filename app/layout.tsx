@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Suspense } from "react";
 
 import { Logo } from "@/components/logo";
+import { RefreshOnFocus } from "@/components/refresh-on-focus";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCategories, getAllProducts, getSite } from "@/lib/api";
@@ -185,6 +186,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter company={company} products={productList} />
+        <RefreshOnFocus />
       </body>
     </html>
   );
