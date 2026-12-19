@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SiteCompany } from "@/lib/api";
 import { mailtoHref } from "@/lib/site";
 
-import { ArrowUpRight, Check, Mail, WhatsApp } from "./icons";
+import { ArrowUpRight, Check, ChevronDown, Mail, WhatsApp } from "./icons";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -93,7 +93,7 @@ export function EnquiryForm({
     try {
       turnstileWidget.current = window.turnstile.render(turnstileContainer.current, {
         sitekey: turnstileSiteKey,
-        theme: "dark",
+        theme: "light",
         callback: (token) => {
           setTurnstileToken(token);
           setTurnstileUnavailable(false);
@@ -282,18 +282,24 @@ export function EnquiryForm({
 
   if (status === "success") {
     return (
-      <div ref={panel} className="border border-signal/40 bg-panel p-7 md:p-10">
-        <span className="flex h-12 w-12 items-center justify-center bg-signal text-ink">
-          <Check className="h-6 w-6" />
+      <div
+        ref={panel}
+        className="rounded-card border border-rule bg-surface p-7 shadow-[0_20px_40px_-34px_rgba(18,35,46,0.4)] md:p-10"
+      >
+        <span className="flex h-11 w-11 items-center justify-center rounded-chip bg-signal text-ink">
+          <Check className="h-5 w-5" />
         </span>
-        <p className="eyebrow mt-6 text-signal">Enquiry received</p>
-        <h3 className="h3 mt-3 text-chalk">
+        <h3 className="h3 mt-5 text-ink">
           Thank you, {fields.name.split(" ")[0] || "there"}. Your enquiry has been sent.
         </h3>
-        <p className="mt-4 max-w-lg text-[14px] leading-relaxed text-mute">
+        <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
           {successId ? (
             <>
-              Reference <span className="font-mono text-chalk">{successId}</span>.{" "}
+              Reference{" "}
+              <span className="font-mono text-[14px] font-medium text-ink tabular">
+                {successId}
+              </span>
+              .{" "}
             </>
           ) : (
             "We have received your details. "
@@ -304,7 +310,7 @@ export function EnquiryForm({
         {(mailto || whatsapp) && (
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             {mailto && (
-              <a href={mailto} className="btn btn--ghost">
+              <a href={mailto} className="btn btn--outline">
                 Email a copy of the enquiry
                 <Mail className="h-4 w-4" />
               </a>
@@ -314,7 +320,7 @@ export function EnquiryForm({
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--ghost"
+                className="btn btn--outline"
               >
                 Send on WhatsApp
                 <WhatsApp className="h-4 w-4" />
@@ -333,7 +339,7 @@ export function EnquiryForm({
             setSubmitError("");
             resetTurnstile();
           }}
-          className="mt-6 font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase underline decoration-line underline-offset-4 transition-colors hover:text-chalk"
+          className="mt-6 inline-flex min-h-9 items-center text-[12px] font-semibold tracking-[0.06em] text-link uppercase underline underline-offset-4 transition-colors hover:text-link-deep"
         >
           Start another enquiry
         </button>
@@ -342,7 +348,11 @@ export function EnquiryForm({
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="border border-line bg-panel p-6 md:p-8">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="rounded-card border border-rule bg-surface p-5 shadow-[0_20px_40px_-36px_rgba(18,35,46,0.35)] sm:p-7 md:p-8"
+    >
       <input
         name="website"
         type="text"
@@ -392,7 +402,7 @@ export function EnquiryForm({
         />
 
         <div className="sm:col-span-1">
-          <label htmlFor="productId" className="eyebrow block">
+          <label htmlFor="productId" className="block text-[12px] font-semibold tracking-[0.06em] text-ink uppercase">
             Product interest
           </label>
           <div className="relative">
@@ -401,7 +411,7 @@ export function EnquiryForm({
               name="productId"
               value={fields.productId}
               onChange={set("productId")}
-              className="mt-2 h-12 w-full appearance-none border border-line bg-paper pr-9 pl-3 text-[14px] text-chalk transition-colors focus:border-signal focus:bg-white focus:outline-none"
+              className="mt-2 h-12 w-full appearance-none rounded-chip border border-rule bg-paper pr-9 pl-3.5 text-[15px] text-ink transition-colors focus:border-link focus:bg-surface"
             >
               <option value="">Not sure yet</option>
               {products.map((product) => (
@@ -410,19 +420,12 @@ export function EnquiryForm({
                 </option>
               ))}
             </select>
-            <svg
-              viewBox="0 0 20 20"
-              aria-hidden
-              className="pointer-events-none absolute top-1/2 right-3 mt-1 h-3.5 w-3.5 -translate-y-1/2 text-mute-2"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-            >
-              <path d="m5 8 5 5 5-5" />
-            </svg>
+            <ChevronDown
+              className="pointer-events-none absolute top-1/2 right-3 mt-1 h-3.5 w-3.5 -translate-y-1/2 text-muted-2"
+            />
           </div>
           {usingProductSlugPrefill && selectedProduct && (
-            <p className="mt-2 font-mono text-[10px] tracking-[0.1em] text-mute-2 uppercase">
+            <p className="mt-2 text-[12px] text-muted">
               Prefilled from {selectedProduct.name}
             </p>
           )}
@@ -438,8 +441,8 @@ export function EnquiryForm({
       </div>
 
       <div className="mt-5">
-        <label htmlFor="message" className="eyebrow block">
-          Application <span className="text-signal">*</span>
+        <label htmlFor="message" className="block text-[12px] font-semibold tracking-[0.06em] text-ink uppercase">
+          Application <span className="text-danger">*</span>
         </label>
         <textarea
           id="message"
@@ -450,12 +453,12 @@ export function EnquiryForm({
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
           placeholder="Material, machine, bore or disc size, finish target — and what is failing today."
-          className={`mt-2 w-full resize-y border bg-paper px-3 py-3 text-[14px] leading-relaxed text-chalk transition-colors placeholder:text-mute-2 focus:bg-white focus:outline-none ${
-            errors.message ? "border-danger" : "border-line focus:border-signal"
+          className={`mt-2 w-full resize-y rounded-chip border bg-paper px-3.5 py-3 text-[15px] leading-relaxed text-ink transition-colors placeholder:text-muted-2 focus:bg-surface ${
+            errors.message ? "border-danger" : "border-rule focus:border-link"
           }`}
         />
         {errors.message && (
-          <p id="message-error" className="mt-2 font-mono text-[10.5px] text-danger">
+          <p id="message-error" className="mt-2 text-[12.5px] font-medium text-danger">
             {errors.message}
           </p>
         )}
@@ -465,7 +468,7 @@ export function EnquiryForm({
         <div className="mt-6">
           <div ref={turnstileContainer} />
           {turnstileUnavailable && (
-            <p className="mt-2 font-mono text-[10px] leading-relaxed tracking-[0.06em] text-mute-2 uppercase">
+            <p className="mt-2 text-[12px] leading-relaxed text-muted">
               Verification could not load. You can still send the enquiry — if it is
               rejected, use phone or WhatsApp.
             </p>
@@ -476,25 +479,25 @@ export function EnquiryForm({
       {status === "error" && submitError && (
         <div
           role="alert"
-          className="mt-6 border border-danger/40 bg-danger/10 px-4 py-3 text-[13px] leading-relaxed text-chalk"
+          className="mt-6 rounded-chip border border-danger/40 bg-danger/5 px-4 py-3 text-[13.5px] leading-relaxed text-danger"
         >
           {submitError}
         </div>
       )}
 
-      <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-[26ch] font-mono text-[10px] leading-relaxed tracking-[0.08em] text-mute-2 uppercase">
+      <div className="mt-6 flex flex-col gap-4 border-t border-rule pt-6 md:flex-row md:items-center md:justify-between">
+        <p className="max-w-[32ch] text-[12px] leading-relaxed text-muted">
           No mailing list. Your details go to the sales desk only.
         </p>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="btn btn--signal w-full md:w-auto"
+          className="btn btn--signal w-full md:w-auto md:min-w-[176px]"
         >
           {status === "submitting" ? (
             <>
               <span
-                className="h-3.5 w-3.5 animate-spin rounded-full border border-ink/30 border-t-ink"
+                className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-ink/25 border-t-ink"
                 aria-hidden
               />
               Sending…
@@ -509,14 +512,12 @@ export function EnquiryForm({
       </div>
 
       {(company?.email || company?.whatsapp) && (
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5">
-          <span className="font-mono text-[10px] tracking-[0.14em] text-mute-2 uppercase">
-            Prefer not to use forms?
-          </span>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5">
+          <span className="text-[12px] text-muted">Prefer not to use forms?</span>
           {company?.email && (
             <a
               href={mailtoHref(company.email)}
-              className="flex items-center gap-2 text-[12.5px] text-chalk transition-colors hover:text-signal"
+              className="inline-flex min-h-9 items-center gap-2 text-[13px] font-medium text-link transition-colors hover:text-link-deep"
             >
               <Mail className="h-3.5 w-3.5" />
               {company.email}
@@ -527,7 +528,7 @@ export function EnquiryForm({
               href={company.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-[12.5px] text-chalk transition-colors hover:text-signal"
+              className="inline-flex min-h-9 items-center gap-2 text-[13px] font-medium text-link transition-colors hover:text-link-deep"
             >
               <WhatsApp className="h-3.5 w-3.5" />
               {company.phone}
@@ -564,9 +565,9 @@ function Field({
 }: FieldProps) {
   return (
     <div>
-      <label htmlFor={name} className="eyebrow block">
+      <label htmlFor={name} className="block text-[12px] font-semibold tracking-[0.06em] text-ink uppercase">
         {label}
-        {required && <span className="text-signal"> *</span>}
+        {required && <span className="text-danger"> *</span>}
       </label>
       <input
         id={name}
@@ -578,12 +579,12 @@ function Field({
         autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={`mt-2 h-12 w-full border bg-paper px-3 text-[14px] text-chalk transition-colors placeholder:text-mute-2 focus:bg-white focus:outline-none ${
-          error ? "border-danger" : "border-line focus:border-signal"
+        className={`mt-2 h-12 w-full rounded-chip border bg-paper px-3.5 text-[15px] text-ink transition-colors placeholder:text-muted-2 focus:bg-surface ${
+          error ? "border-danger" : "border-rule focus:border-link"
         }`}
       />
       {error && (
-        <p id={`${name}-error`} className="mt-2 font-mono text-[10.5px] text-danger">
+        <p id={`${name}-error`} className="mt-2 text-[12.5px] font-medium text-danger">
           {error}
         </p>
       )}

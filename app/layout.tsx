@@ -91,8 +91,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0e0f13",
-  colorScheme: "dark light",
+  themeColor: "#f6f7f4",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -151,16 +151,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${jetbrains.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-ink text-chalk antialiased">
+      <body className="flex min-h-full flex-col bg-paper text-ink antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-signal focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:tracking-[0.16em] focus:text-ink focus:uppercase"
+          className="fixed top-4 left-4 z-[100] -translate-y-24 rounded-chip bg-signal px-4 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase focus:translate-y-0"
         >
           Skip to content
         </a>
-        <div className="scroll-progress" aria-hidden />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -169,8 +169,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
         <Suspense
           fallback={
-            <div className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/92">
-              <div className="shell flex h-[72px] items-center md:h-[84px]">
+            <div className="sticky top-0 z-50 border-b border-rule bg-surface">
+              <div className="shell flex h-[72px] items-center md:h-[76px]">
                 <Logo priority />
               </div>
             </div>

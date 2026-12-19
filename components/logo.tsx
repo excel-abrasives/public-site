@@ -6,6 +6,7 @@ type LogoProps = {
   compact?: boolean;
   priority?: boolean;
   size?: "sm" | "md" | "lg";
+  tone?: "light" | "dark";
 };
 
 const sizes = {
@@ -14,7 +15,14 @@ const sizes = {
   lg: "h-12 w-12",
 } as const;
 
-export function Logo({ className = "", compact = false, priority = false, size = "md" }: LogoProps) {
+export function Logo({
+  className = "",
+  compact = false,
+  priority = false,
+  size = "md",
+  tone = "light",
+}: LogoProps) {
+  const dark = tone === "dark";
   return (
     <Link
       href="/"
@@ -32,11 +40,19 @@ export function Logo({ className = "", compact = false, priority = false, size =
       />
       {!compact && (
         <span className="flex flex-col">
-          <span className="text-[14px] leading-none font-semibold tracking-[0.02em] whitespace-nowrap text-chalk md:text-[15px]">
+          <span
+            className={`text-[14px] leading-none font-bold tracking-[-0.01em] whitespace-nowrap [font-stretch:108%] md:text-[15px] ${
+              dark ? "text-chalk" : "text-ink"
+            }`}
+          >
             EXCEL ABRASIVES
           </span>
-          <span className="mt-1.5 font-mono text-[10px] leading-none tracking-[0.24em] whitespace-nowrap text-mute">
-            PRECISION SINCE 1997
+          <span
+            className={`mt-1.5 text-[11px] leading-none font-semibold tracking-[0.08em] whitespace-nowrap uppercase ${
+              dark ? "text-chalk/70" : "text-muted-2"
+            }`}
+          >
+            Precision since 1997
           </span>
         </span>
       )}

@@ -2,37 +2,46 @@ import Image from "next/image";
 
 import { partnerLogos } from "@/lib/site";
 
-import { Marquee } from "./marquee";
-
-/**
- * Client logos are opaque white-background files, so they sit on a white
- * strip inside the paper bands. The strip is what makes the whites line up.
- */
-export function PartnerStrip({ duration = 72 }: { duration?: number }) {
+export function PartnerStrip() {
   return (
-    <div className="relative bg-white py-5">
-      <Marquee duration={duration} fade={false}>
-        {partnerLogos.map((logo) => (
-          <div key={logo.src} className="mr-10 flex shrink-0 items-center md:mr-14">
-            <Image
-              src={logo.src}
-              alt={logo.alt}
-              width={153}
-              height={79}
-              sizes="153px"
-              className="h-7 w-auto max-w-[124px] object-contain opacity-80 contrast-125 md:h-8 md:max-w-[140px]"
-            />
-          </div>
-        ))}
-      </Marquee>
-      <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent"
-        aria-hidden
-      />
-    </div>
+    <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+      {partnerLogos.map((logo) => (
+        <li
+          key={logo.src}
+          className="flex items-center justify-center rounded-chip border border-rule bg-surface px-2.5 py-3"
+        >
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            width={153}
+            height={79}
+            sizes="(max-width: 640px) 28vw, (max-width: 1024px) 22vw, 150px"
+            className="h-6 w-auto max-w-full object-contain sm:h-7"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PartnerWall() {
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      {partnerLogos.map((logo) => (
+        <li
+          key={logo.src}
+          className="flex items-center justify-center rounded-chip border border-rule bg-surface px-4 py-4"
+        >
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            width={153}
+            height={79}
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
+            className="h-8 w-auto max-w-[140px] object-contain"
+          />
+        </li>
+      ))}
+    </ul>
   );
 }

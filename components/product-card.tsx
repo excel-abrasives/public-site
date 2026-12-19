@@ -15,11 +15,11 @@ export function ProductCard({ product, priority = false }: Props) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex h-full flex-col border border-line bg-panel transition-[border-color,box-shadow,transform] duration-500 hover:border-signal-bright hover:shadow-[0_22px_44px_-28px_rgba(16,16,20,0.45)]"
+      className="group flex h-full flex-col overflow-hidden rounded-card border border-rule bg-surface transition-[border-color,box-shadow] duration-300 hover:border-ink/30 hover:shadow-[0_18px_34px_-24px_rgba(18,35,46,0.45)]"
     >
       <div
-        className={`plate plate-ticks relative aspect-[4/3] w-full shrink-0 ${
-          dark ? "plate--dark" : ""
+        className={`relative aspect-[16/11] w-full shrink-0 border-b border-rule ${
+          dark ? "bg-ink-2" : "bg-surface"
         }`}
       >
         <Image
@@ -28,43 +28,31 @@ export function ProductCard({ product, priority = false }: Props) {
           fill
           priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-contain p-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+          className={`object-contain p-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+            dark ? "" : "mix-blend-multiply"
+          }`}
         />
-        <span
-          className={`absolute top-3 left-4 z-10 font-mono text-[10px] tracking-[0.2em] uppercase ${
-            dark ? "text-white/60" : "text-ink-paper/65"
-          }`}
-        >
-          {String(product.sortIndex).padStart(2, "0")}
-        </span>
-        <span
-          className={`absolute top-3 right-4 z-10 font-mono text-[10px] tracking-[0.16em] uppercase ${
-            dark ? "text-white/55" : "text-ink-paper/65"
-          }`}
-        >
-          {product.category.short}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5 md:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="text-[17px] leading-tight font-semibold tracking-[-0.015em] text-chalk">
-            {product.name}
-          </h3>
-          <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-mute-2 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
-        </div>
+        <h3 className="text-[19px] leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:106%] transition-colors group-hover:text-link-deep">
+          {product.name}
+        </h3>
 
-        <p className="mt-2.5 font-mono text-[10px] tracking-[0.14em] text-signal/85 uppercase">
+        <p className="mt-2 text-[13.5px] leading-snug font-semibold text-signal-ink">
           {product.tagline}
         </p>
 
-        <p className="mt-3 text-[13px] leading-relaxed text-mute">{product.summary}</p>
+        <p className="mt-3 text-[14px] leading-relaxed text-muted">{product.summary}</p>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-4 text-[10px] text-mute-2">
-          <span className="font-mono tracking-[0.12em] uppercase">
-            {product.category.name}
-          </span>
-          <span className="font-mono tracking-[0.12em] uppercase">View family</span>
+        <div className="mt-auto pt-5">
+          <div className="flex items-center justify-between gap-3 border-t border-rule pt-4">
+            <span className="label text-muted-2">{product.category.name}</span>
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase transition-colors group-hover:text-link">
+              View family
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
         </div>
       </div>
     </Link>
