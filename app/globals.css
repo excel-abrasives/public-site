@@ -154,29 +154,34 @@
   font-weight: 600;
 }
 
-.lede {
-  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
-  line-height: 1.65;
-  color: var(--color-mute);
-}
+@layer components {
+  /* Typography classes that set a colour live in the components layer so a
+     Tailwind utility on the same element (for example text-mute-paper or
+     text-signal) can override it on light and dark bands alike. */
+  .lede {
+    font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+    line-height: 1.65;
+    color: var(--color-mute);
+  }
 
-.body-copy {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--color-mute);
-}
+  .body-copy {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-mute);
+  }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-mute-2);
-}
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-mute-2);
+  }
 
-.eyebrow--signal {
-  color: var(--color-signal);
+  .eyebrow--signal {
+    color: var(--color-signal);
+  }
 }
 
 /* The footer sits on pure ink, so its small caps get a lift. */
@@ -249,6 +254,7 @@
 
   background-color: var(--color-paper);
   color: var(--color-chalk);
+  color-scheme: light;
 }
 
 .band-paper-2 {
@@ -643,14 +649,14 @@
 @media (max-width: 767px) {
   .spec-table th {
     padding: 10px;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.1em;
     white-space: normal;
   }
 
   .spec-table td {
     padding: 10px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   /* Keep specification values on one line; only the descriptive first

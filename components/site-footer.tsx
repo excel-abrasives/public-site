@@ -29,14 +29,14 @@ export function SiteFooter({ company, products }: Props) {
               Manufactured in Faridabad since 1997.
             </p>
 
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-5 space-y-0">
               {company?.phone && (
                 <li>
                   <a
                     href={telHref(company.phone)}
-                    className="flex items-start gap-3 text-[14px] text-chalk transition-colors hover:text-signal"
+                    className="flex items-center gap-3 py-2 text-[14px] text-chalk transition-colors hover:text-signal"
                   >
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+                    <Phone className="h-4 w-4 shrink-0 text-signal" />
                     {company.phone}
                   </a>
                 </li>
@@ -45,14 +45,14 @@ export function SiteFooter({ company, products }: Props) {
                 <li>
                   <a
                     href={mailtoHref(company.email)}
-                    className="flex items-start gap-3 text-[14px] text-chalk transition-colors hover:text-signal"
+                    className="flex items-center gap-3 py-2 text-[14px] text-chalk transition-colors hover:text-signal"
                   >
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+                    <Mail className="h-4 w-4 shrink-0 text-signal" />
                     {company.email}
                   </a>
                 </li>
               )}
-              <li className="flex items-start gap-3 text-[14px] leading-relaxed text-chalk/75">
+              <li className="flex items-start gap-3 py-2 text-[14px] leading-relaxed text-chalk/75">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
                 <span>{company?.address ?? address.full}</span>
               </li>
@@ -62,7 +62,7 @@ export function SiteFooter({ company, products }: Props) {
                     href={company.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-[14px] text-chalk transition-colors hover:text-signal"
+                    className="flex items-center gap-3 py-2 text-[14px] text-chalk transition-colors hover:text-signal"
                   >
                     <WhatsApp className="h-4 w-4 shrink-0 text-signal" />
                     WhatsApp us
@@ -75,21 +75,21 @@ export function SiteFooter({ company, products }: Props) {
           <div className="xl:col-span-4 xl:pl-6">
             <p className="eyebrow">Product families</p>
             {products.length === 0 ? (
-              <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-mute-2">
+              <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-mute-2">
                 The product catalogue is temporarily unavailable.{" "}
                 <Link href="/products" className="text-signal underline underline-offset-4">
                   Open products
                 </Link>
               </p>
             ) : (
-              <div className="mt-5 grid grid-cols-2 gap-x-6">
+              <div className="mt-3 grid grid-cols-2 gap-x-6">
                 {productColumns.map((column, index) => (
-                  <ul key={index} className="space-y-2.5">
+                  <ul key={index} className="space-y-0.5">
                     {column.map((product) => (
                       <li key={product.slug}>
                         <Link
                           href={`/products/${product.slug}`}
-                          className="text-[13.5px] text-chalk/80 transition-colors hover:text-signal"
+                          className="inline-block py-1.5 text-[13.5px] leading-5 text-chalk/80 transition-colors hover:text-signal"
                         >
                           {product.name}
                         </Link>
@@ -103,12 +103,12 @@ export function SiteFooter({ company, products }: Props) {
 
           <div className="xl:col-span-2">
             <p className="eyebrow">Company</p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 xl:block xl:space-y-2.5">
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 xl:block xl:space-y-0.5">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[13.5px] text-chalk/80 transition-colors hover:text-signal"
+                    className="inline-block py-1.5 text-[13.5px] leading-5 text-chalk/80 transition-colors hover:text-signal"
                   >
                     {item.label}
                   </Link>
@@ -117,7 +117,7 @@ export function SiteFooter({ company, products }: Props) {
               <li>
                 <Link
                   href="/contact"
-                  className="text-[13.5px] text-chalk/80 transition-colors hover:text-signal"
+                  className="inline-block py-1.5 text-[13.5px] leading-5 text-chalk/80 transition-colors hover:text-signal"
                 >
                   Request a quote
                 </Link>
@@ -127,7 +127,7 @@ export function SiteFooter({ company, products }: Props) {
 
           <div className="sm:col-span-2 xl:col-span-3">
             <div className="max-w-md border border-line bg-panel/60 p-5 xl:max-w-none">
-              <p className="font-mono text-[9.5px] tracking-[0.18em] text-signal uppercase">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
                 Enquiries
               </p>
               <p className="mt-3 text-[13px] leading-relaxed text-chalk/80">
@@ -136,7 +136,7 @@ export function SiteFooter({ company, products }: Props) {
               </p>
               <Link
                 href="/contact"
-                className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-chalk uppercase transition-colors hover:text-signal"
+                className="mt-3 inline-flex items-center gap-2 py-1 font-mono text-[10px] tracking-[0.16em] text-chalk uppercase transition-colors hover:text-signal"
               >
                 Start an enquiry
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -151,10 +151,7 @@ export function SiteFooter({ company, products }: Props) {
         </div>
 
         <div className="footer-wordmark-wrap relative mt-16 select-none overflow-hidden border-t border-line pt-8 pb-2">
-          <p
-            aria-hidden
-            className="footer-wordmark display whitespace-nowrap text-[clamp(2.2rem,7.4vw,6.6rem)]"
-          >
+          <p aria-hidden className="footer-wordmark display whitespace-nowrap">
             EXCEL ABRASIVES
           </p>
         </div>

@@ -196,7 +196,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
                   <div className="mt-8 grid gap-5 sm:grid-cols-3">
                     {categories.map((category) => (
                       <div key={category.id} className="border-t border-line pt-4">
-                        <p className="font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
+                        <p className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                           {String(category.sortIndex + 1).padStart(2, "0")} /{" "}
                           {String(categoryCounts[category.slug] ?? 0).padStart(2, "0")}
                         </p>

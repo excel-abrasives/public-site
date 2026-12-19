@@ -15,7 +15,14 @@ import { Marquee } from "@/components/marquee";
 import { PartnerStrip } from "@/components/partner-strip";
 import { SectionHeading } from "@/components/section-heading";
 import { getAllProducts, getCategories, getIndustries, getSite } from "@/lib/api";
-import { differentiators, heroStats, processSteps, telHref, testimonials } from "@/lib/site";
+import {
+  differentiators,
+  founded,
+  partnerLogos,
+  processSteps,
+  telHref,
+  testimonials,
+} from "@/lib/site";
 
 const categoryImages: Record<string, string> = {
   precision: "/images/products/single-pass-honing-tools-alt.jpg",
@@ -49,6 +56,21 @@ export default async function HomePage() {
   const industries = industriesResult.ok ? industriesResult.data : [];
   const catalogueError = !categoriesResult.ok || !productsResult.ok;
   const productBySlug = new Map(products.map((product) => [product.slug, product]));
+
+  // Counts come from the same API payload the rest of the page renders, so the
+  // hero never claims a range size the catalogue does not have.
+  const stats = [
+    { value: String(founded), label: "Manufacturing since" },
+    {
+      value: productsResult.ok ? String(products.length) : "—",
+      label: "Product families",
+    },
+    { value: String(partnerLogos.length), label: "OEM partners" },
+    {
+      value: industriesResult.ok ? `${industries.length}` : "—",
+      label: "Industries served",
+    },
+  ];
 
   return (
     <>
@@ -115,7 +137,7 @@ export default async function HomePage() {
 
             <div className="hidden lg:col-span-4 lg:block lg:pt-4">
               <div className="border border-white/12 bg-ink/55 p-5 backdrop-blur-md md:p-6">
-                <p className="font-mono text-[9.5px] tracking-[0.2em] text-signal uppercase">
+                <p className="font-mono text-[10px] tracking-[0.2em] text-signal uppercase">
                   Specification desk
                 </p>
                 <ul className="mt-4 space-y-0">
@@ -130,14 +152,14 @@ export default async function HomePage() {
                       key={item}
                       className="flex items-baseline gap-3 border-b border-white/10 py-2.5 last:border-0"
                     >
-                      <span className="font-mono text-[9px] text-mute-2">
+                      <span className="font-mono text-[10px] text-mute-2">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="text-[13px] text-chalk/85">{item}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 font-mono text-[9.5px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
+                <p className="mt-4 font-mono text-[10px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
                   Custom grain, grit, bond and geometry — built to drawing.
                 </p>
               </div>
@@ -145,7 +167,7 @@ export default async function HomePage() {
           </div>
 
           <div className="relative grid grid-cols-2 border-t border-white/12 md:grid-cols-4">
-            {heroStats.map((stat, index) => (
+            {stats.map((stat, index) => (
               <div
                 key={stat.label}
                 className={`py-6 md:py-7 ${
@@ -157,7 +179,7 @@ export default async function HomePage() {
                 <p className="font-mono text-[26px] leading-none tracking-[-0.02em] text-chalk tabular md:text-[32px]">
                   {stat.value}
                 </p>
-                <p className="mt-2 font-mono text-[9.5px] tracking-[0.18em] text-mute-2 uppercase">
+                <p className="mt-2 font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase">
                   {stat.label}
                 </p>
               </div>
@@ -245,7 +267,7 @@ export default async function HomePage() {
       </section>
 
       {/* --------------------------------------------------------------- Range */}
-      <section className="relative overflow-hidden bg-paper text-ink-paper">
+      <section className="band-paper relative overflow-hidden">
         <div className="absolute inset-0 grid-bg--paper opacity-70" aria-hidden />
         <div className="shell relative py-16 md:py-20">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -281,7 +303,7 @@ export default async function HomePage() {
                 className="object-contain object-center mix-blend-multiply"
               />
             </div>
-            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-paper-line pt-3 font-mono text-[9px] tracking-[0.16em] text-mute-paper uppercase">
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-paper-line pt-3 font-mono text-[10px] tracking-[0.16em] text-mute-paper uppercase">
               <span>Fig. 01 — Bonded, coated and superabrasive families</span>
               <span>Excel Abrasives · Faridabad</span>
             </figcaption>
@@ -352,7 +374,7 @@ export default async function HomePage() {
                         sizes="(max-width: 1024px) 100vw, 33vw"
                         className="object-contain p-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                       />
-                      <span className="absolute top-3.5 left-4 z-10 font-mono text-[9px] tracking-[0.2em] text-ink-paper/60 uppercase">
+                      <span className="absolute top-3.5 left-4 z-10 font-mono text-[10px] tracking-[0.2em] text-ink-paper/70 uppercase">
                         {String(category.sortIndex + 1).padStart(2, "0")} /{" "}
                         {String(items.length).padStart(2, "0")} families
                       </span>
@@ -370,7 +392,7 @@ export default async function HomePage() {
                               className="group/link flex items-center justify-between gap-3 py-2.5 text-[13.5px] text-chalk/75 transition-colors hover:text-signal"
                             >
                               <span className="flex items-baseline gap-2.5">
-                                <span className="font-mono text-[9px] text-mute-2">
+                                <span className="font-mono text-[10px] text-mute-2">
                                   {String(product.sortIndex).padStart(2, "0")}
                                 </span>
                                 {product.name}
@@ -430,7 +452,7 @@ export default async function HomePage() {
                           <p className="text-[13px] leading-relaxed text-mute">
                             {industry.description}
                           </p>
-                          <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
+                          <div className="mt-3 flex flex-wrap gap-2">
                             {industry.productSlugs.map((slug) => {
                               const product = productBySlug.get(slug);
                               if (!product) return null;
@@ -438,7 +460,7 @@ export default async function HomePage() {
                                 <Link
                                   key={slug}
                                   href={`/products/${slug}`}
-                                  className="font-mono text-[9.5px] tracking-[0.12em] text-mute-2 uppercase transition-colors hover:text-chalk"
+                                  className="inline-flex min-h-8 items-center border border-line px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-mute-2 uppercase transition-colors hover:border-chalk/50 hover:text-chalk"
                                 >
                                   {product.name}
                                 </Link>
@@ -470,7 +492,7 @@ export default async function HomePage() {
                   className="object-cover"
                 />
               </div>
-              <div className="mt-4 flex items-center justify-between font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
+              <div className="mt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                 <span>Tool bodies · machined in house</span>
                 <span>IMT Faridabad</span>
               </div>
@@ -556,7 +578,7 @@ export default async function HomePage() {
                 </span>
                 <div>
                   <p className="text-[13.5px] text-chalk">{testimonials[0].name}</p>
-                  <p className="font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                     {testimonials[0].context}
                   </p>
                 </div>
@@ -574,7 +596,7 @@ export default async function HomePage() {
                   </blockquote>
                   <figcaption className="mt-4 flex items-baseline gap-3">
                     <span className="text-[12.5px] text-chalk">{item.name}</span>
-                    <span className="font-mono text-[9px] tracking-[0.14em] text-mute-2 uppercase">
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-mute-2 uppercase">
                       {item.context}
                     </span>
                   </figcaption>

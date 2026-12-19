@@ -179,15 +179,21 @@ async function ProductContent({
         <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
         <div className="shell relative py-10 md:py-14">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
+            <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
               <li>
-                <Link href="/" className="transition-colors hover:text-chalk">
+                <Link
+                  href="/"
+                  className="inline-flex min-h-7 items-center py-1 transition-colors hover:text-chalk"
+                >
                   Home
                 </Link>
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-line">/</span>
-                <Link href="/products" className="transition-colors hover:text-chalk">
+                <Link
+                  href="/products"
+                  className="inline-flex min-h-7 items-center py-1 transition-colors hover:text-chalk"
+                >
                   Products
                 </Link>
               </li>
@@ -228,14 +234,14 @@ async function ProductContent({
                   className="object-contain p-8 md:p-10"
                 />
                 <span
-                  className={`absolute top-4 left-5 z-10 font-mono text-[9px] tracking-[0.2em] uppercase ${
-                    product.imageTone === "dark" ? "text-chalk/40" : "text-ink-paper/50"
+                  className={`absolute top-4 left-5 z-10 font-mono text-[10px] tracking-[0.2em] uppercase ${
+                    product.imageTone === "dark" ? "text-chalk/55" : "text-ink-paper/65"
                   }`}
                 >
                   Fig. {displayIndex}
                 </span>
               </div>
-              <div className="mt-4 flex items-center justify-between font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
+              <div className="mt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                 <span>{product.name}</span>
                 <span>Excel Abrasives</span>
               </div>
@@ -258,7 +264,7 @@ async function ProductContent({
               <dl className="mt-10 grid grid-cols-2 gap-px border border-line bg-line">
                 {product.facts.map((fact) => (
                   <div key={fact.label} className="bg-ink px-4 py-4">
-                    <dt className="font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
+                    <dt className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                       {fact.label}
                     </dt>
                     <dd className="mt-1.5 text-[13px] leading-snug text-chalk">{fact.value}</dd>
@@ -276,7 +282,7 @@ async function ProductContent({
           <div className="shell grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
             {product.highlights.map((highlight, index) => (
               <div key={highlight} className="flex items-start gap-3 bg-ink px-5 py-6">
-                <span className="mt-0.5 font-mono text-[9px] text-signal">
+                <span className="mt-0.5 font-mono text-[10px] text-signal">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <p className="text-[13px] leading-relaxed text-chalk/85">{highlight}</p>
@@ -317,7 +323,7 @@ async function ProductContent({
                       className="object-contain p-5"
                     />
                   </div>
-                  <figcaption className="mt-3 flex items-center justify-between border-t border-line pt-3 font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
+                  <figcaption className="mt-3 flex items-center justify-between border-t border-line pt-3 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                     <span>{product.name} · additional view</span>
                     <span>Excel Abrasives</span>
                   </figcaption>
@@ -327,7 +333,7 @@ async function ProductContent({
 
             <div className="lg:col-span-5">
               <div className="border border-line bg-panel/40 p-6 lg:sticky lg:top-28">
-                <p className="font-mono text-[9.5px] tracking-[0.18em] text-signal uppercase">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
                   Typical applications
                 </p>
                 <ul className="mt-4 space-y-0">
@@ -341,7 +347,7 @@ async function ProductContent({
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 border-t border-line pt-4 font-mono text-[9.5px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
+                <p className="mt-5 border-t border-line pt-4 font-mono text-[10px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
                   Something else? Custom grain, grit and geometry are the norm here.
                 </p>
               </div>
@@ -376,7 +382,7 @@ async function ProductContent({
                   <a
                     key={variant.id}
                     href={`#${variant.variantKey}`}
-                    className="inline-flex min-h-9 items-center gap-2 border border-line px-3 py-1.5 font-mono text-[9.5px] tracking-[0.14em] text-chalk/75 uppercase transition-colors hover:border-ink/45 hover:text-chalk"
+                    className="inline-flex min-h-10 items-center gap-2 border border-line px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-chalk/75 uppercase transition-colors hover:border-ink/45 hover:text-chalk"
                   >
                     <span className="text-signal">{String(index + 1).padStart(2, "0")}</span>
                     {variant.name}
@@ -399,7 +405,7 @@ async function ProductContent({
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         {variant.group && (
-                          <span className="font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
+                          <span className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                             {variant.group}
                           </span>
                         )}
@@ -451,7 +457,7 @@ async function ProductContent({
                             variant.specGroups.length > 0 || tableIndex > 0 ? "mt-6" : ""
                           }
                         >
-                          <div className="bg-paper p-4 md:p-5">
+                          <div className="bg-paper p-3 md:p-5">
                             <SpecTable table={table} index={tableIndex + 1} />
                           </div>
                         </div>
@@ -554,7 +560,7 @@ function SpecGroupList({ group }: { group: SpecGroup }) {
   return (
     <div className="border border-line bg-panel/30">
       {group.title && (
-        <p className="border-b border-line px-5 py-3 font-mono text-[9.5px] tracking-[0.18em] text-signal uppercase">
+        <p className="border-b border-line px-5 py-3 font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
           {group.title}
         </p>
       )}
@@ -564,7 +570,7 @@ function SpecGroupList({ group }: { group: SpecGroup }) {
             key={row.label}
             className="grid grid-cols-1 gap-1 border-b border-line/70 px-5 py-3 last:border-0 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-6"
           >
-            <dt className="font-mono text-[9.5px] tracking-[0.14em] text-mute-2 uppercase sm:pt-1">
+            <dt className="font-mono text-[10px] tracking-[0.14em] text-mute-2 uppercase sm:pt-1">
               {row.label}
             </dt>
             <dd className="text-[13px] leading-relaxed text-chalk">{row.value}</dd>

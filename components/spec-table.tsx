@@ -14,7 +14,7 @@ export function SpecTable({ table, index }: Props) {
             {index !== undefined ? `Table ${index} · ` : ""}
             {table.title}
           </span>
-          <span className="font-mono text-[10px] tracking-[0.18em] text-mute-paper/70 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.18em] text-mute-paper uppercase">
             {table.rows.length} rows
           </span>
         </figcaption>
@@ -47,7 +47,7 @@ export function SpecTable({ table, index }: Props) {
         </p>
       )}
       {table.columns.length > 4 && (
-        <p className="mt-2 font-mono text-[9px] tracking-[0.14em] text-mute-paper/70 uppercase md:hidden">
+        <p className="mt-2 font-mono text-[10px] tracking-[0.14em] text-mute-paper uppercase md:hidden">
           Scroll sideways for all columns →
         </p>
       )}

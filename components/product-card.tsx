@@ -31,15 +31,15 @@ export function ProductCard({ product, priority = false }: Props) {
           className="object-contain p-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
         />
         <span
-          className={`absolute top-3 left-4 z-10 font-mono text-[9px] tracking-[0.2em] uppercase ${
-            dark ? "text-white/45" : "text-ink-paper/55"
+          className={`absolute top-3 left-4 z-10 font-mono text-[10px] tracking-[0.2em] uppercase ${
+            dark ? "text-white/60" : "text-ink-paper/65"
           }`}
         >
           {String(product.sortIndex).padStart(2, "0")}
         </span>
         <span
-          className={`absolute top-3 right-4 z-10 font-mono text-[9px] tracking-[0.16em] uppercase ${
-            dark ? "text-white/35" : "text-ink-paper/45"
+          className={`absolute top-3 right-4 z-10 font-mono text-[10px] tracking-[0.16em] uppercase ${
+            dark ? "text-white/55" : "text-ink-paper/65"
           }`}
         >
           {product.category.short}

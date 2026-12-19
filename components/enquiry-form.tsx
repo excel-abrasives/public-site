@@ -401,7 +401,7 @@ export function EnquiryForm({
               name="productId"
               value={fields.productId}
               onChange={set("productId")}
-              className="mt-2 h-12 w-full appearance-none border border-line bg-paper pr-9 pl-3 text-[14px] text-chalk focus:border-signal focus:outline-none"
+              className="mt-2 h-12 w-full appearance-none border border-line bg-paper pr-9 pl-3 text-[14px] text-chalk transition-colors focus:border-signal focus:bg-white focus:outline-none"
             >
               <option value="">Not sure yet</option>
               {products.map((product) => (
@@ -422,7 +422,7 @@ export function EnquiryForm({
             </svg>
           </div>
           {usingProductSlugPrefill && selectedProduct && (
-            <p className="mt-2 font-mono text-[9.5px] tracking-[0.1em] text-mute-2 uppercase">
+            <p className="mt-2 font-mono text-[10px] tracking-[0.1em] text-mute-2 uppercase">
               Prefilled from {selectedProduct.name}
             </p>
           )}
@@ -450,7 +450,7 @@ export function EnquiryForm({
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
           placeholder="Material, machine, bore or disc size, finish target — and what is failing today."
-          className={`mt-2 w-full resize-y border bg-paper px-3 py-3 text-[14px] leading-relaxed text-chalk placeholder:text-mute-2 focus:outline-none ${
+          className={`mt-2 w-full resize-y border bg-paper px-3 py-3 text-[14px] leading-relaxed text-chalk transition-colors placeholder:text-mute-2 focus:bg-white focus:outline-none ${
             errors.message ? "border-danger" : "border-line focus:border-signal"
           }`}
         />
@@ -578,7 +578,7 @@ function Field({
         autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={`mt-2 h-12 w-full border bg-paper px-3 text-[14px] text-chalk placeholder:text-mute-2 focus:outline-none ${
+        className={`mt-2 h-12 w-full border bg-paper px-3 text-[14px] text-chalk transition-colors placeholder:text-mute-2 focus:bg-white focus:outline-none ${
           error ? "border-danger" : "border-line focus:border-signal"
         }`}
       />

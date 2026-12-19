@@ -24,7 +24,7 @@ export function ApiErrorState({
       } ${className}`}
     >
       <p
-        className={`font-mono text-[9.5px] tracking-[0.18em] uppercase ${
+        className={`font-mono text-[10px] tracking-[0.18em] uppercase ${
           paper ? "text-ink-paper/60" : "text-signal"
         }`}
       >

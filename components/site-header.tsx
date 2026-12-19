@@ -27,6 +27,9 @@ export function SiteHeader({ company, categories, products }: Props) {
   const [lastPath, setLastPath] = useState(pathname);
   const closeTimer = useRef<number | null>(null);
   const header = useRef<HTMLElement>(null);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const menuClose = useRef<HTMLButtonElement>(null);
+  const menuWasOpen = useRef(false);
 
   // Close any open panel when the route changes (adjust state during render
   // rather than in an effect, which would cause a cascading render).
@@ -97,6 +100,7 @@ export function SiteHeader({ company, categories, products }: Props) {
     if (!mobile) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    menuClose.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobile(false);
     };
@@ -105,6 +109,17 @@ export function SiteHeader({ company, categories, products }: Props) {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
+  }, [mobile]);
+
+  useEffect(() => {
+    if (mobile) {
+      menuWasOpen.current = true;
+      return;
+    }
+    if (menuWasOpen.current) {
+      menuWasOpen.current = false;
+      menuTrigger.current?.focus({ preventScroll: true });
+    }
   }, [mobile]);
 
   const solid = scrolled || mega;
@@ -190,9 +205,12 @@ export function SiteHeader({ company, categories, products }: Props) {
                 <ArrowUpRight className="btn__arrow h-3.5 w-3.5" />
               </Link>
               <button
+                ref={menuTrigger}
                 type="button"
                 onClick={() => setMobile(true)}
                 aria-label="Open menu"
+                aria-expanded={mobile}
+                aria-controls="mobile-menu"
                 className="flex h-11 w-11 items-center justify-center border border-line text-chalk transition-colors hover:border-signal hover:text-signal lg:hidden"
               >
                 <Menu className="h-5 w-5" />
@@ -206,7 +224,7 @@ export function SiteHeader({ company, categories, products }: Props) {
             inert={!mega}
             onMouseEnter={openMega}
             onMouseLeave={scheduleClose}
-            className={`absolute inset-x-0 top-full hidden border-b border-line bg-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.95)] transition-[opacity,transform] duration-300 lg:block ${
+            className={`absolute inset-x-0 top-full hidden max-h-[calc(100dvh-84px)] overflow-y-auto overscroll-contain border-b border-line bg-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.95)] transition-[opacity,transform] duration-300 lg:block ${
               mega
                 ? "pointer-events-auto translate-y-0 opacity-100"
                 : "pointer-events-none -translate-y-2 opacity-0"
@@ -242,7 +260,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                                   className="group flex items-center justify-between gap-3 py-2 text-[14.5px] text-chalk/80 transition-colors hover:text-chalk"
                                 >
                                   <span className="flex items-baseline gap-2.5">
-                                    <span className="font-mono text-[9px] text-mute-2">
+                                    <span className="font-mono text-[10px] text-mute-2">
                                       {String(product.sortIndex).padStart(2, "0")}
                                     </span>
                                     {product.name}
@@ -272,7 +290,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                             className="object-contain p-5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                           />
                         </div>
-                        <p className="mt-4 font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
+                        <p className="mt-4 font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
                           {String(preview.sortIndex).padStart(2, "0")} / {preview.name}
                         </p>
                         <p className="mt-2 text-[13.5px] leading-relaxed text-mute">
@@ -316,6 +334,7 @@ export function SiteHeader({ company, categories, products }: Props) {
         <div className="shell flex h-[72px] shrink-0 items-center justify-between border-b border-line">
           <Logo />
           <button
+            ref={menuClose}
             type="button"
             onClick={() => setMobile(false)}
             aria-label="Close menu"
@@ -346,7 +365,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                         href={`/products/${product.slug}`}
                         className="flex items-baseline gap-3 py-2.5 text-[15px] text-chalk/80"
                       >
-                        <span className="font-mono text-[9px] text-mute-2">
+                        <span className="font-mono text-[10px] text-mute-2">
                           {String(product.sortIndex).padStart(2, "0")}
                         </span>
                         {product.name}

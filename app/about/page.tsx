@@ -130,7 +130,7 @@ export default async function AboutPage() {
                     Diamond and CBN tooling — the half of the range that is built to drawing,
                     not to a catalogue number.
                   </p>
-                  <span className="font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                     Faridabad
                   </span>
                 </figcaption>
@@ -144,7 +144,7 @@ export default async function AboutPage() {
                   { label: "Batch traceability", value: "Per dispatch" },
                 ].map((item) => (
                   <div key={item.label} className="bg-panel px-5 py-4">
-                    <p className="font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
+                    <p className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                       {item.label}
                     </p>
                     <p className="mt-1.5 text-[13.5px] text-chalk">{item.value}</p>
@@ -173,7 +173,7 @@ export default async function AboutPage() {
               </p>
 
               <div className="mt-8 border border-line bg-panel p-5">
-                <p className="font-mono text-[9.5px] tracking-[0.18em] text-signal uppercase">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
                   Working with us
                 </p>
                 <ul className="mt-4 space-y-3">
@@ -221,7 +221,7 @@ export default async function AboutPage() {
                 <div className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-3">
                   {categories.map((category) => (
                     <div key={category.id} className="border-t border-line pt-4">
-                      <p className="font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase">
+                      <p className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                         {String(
                           products.filter(
                             (product) => product.category.slug === category.slug,
@@ -283,7 +283,7 @@ export default async function AboutPage() {
             </blockquote>
             <figcaption className="md:col-span-4 md:text-right">
               <p className="text-[13px] text-chalk">{testimonials[2].name}</p>
-              <p className="mt-1 font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
+              <p className="mt-1 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                 {testimonials[2].context}
               </p>
             </figcaption>
@@ -292,7 +292,7 @@ export default async function AboutPage() {
       </section>
 
       {/* ----------------------------------------------------------- Partners */}
-      <section className="relative overflow-hidden bg-paper text-ink-paper">
+      <section className="band-paper relative overflow-hidden">
         <div className="absolute inset-0 grid-bg--paper opacity-70" aria-hidden />
         <div className="shell relative py-14 md:py-16">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

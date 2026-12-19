@@ -62,7 +62,7 @@ export default async function IndustriesPage() {
                         {industry.description}
                       </p>
                       {industry.productSlugs.length > 0 && (
-                        <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
+                        <div className="mt-3 flex flex-wrap gap-2">
                           {industry.productSlugs.map((slug) => {
                             const product = productBySlug.get(slug);
                             if (!product) return null;
@@ -70,7 +70,7 @@ export default async function IndustriesPage() {
                               <Link
                                 key={slug}
                                 href={`/products/${slug}`}
-                                className="font-mono text-[9.5px] tracking-[0.12em] text-mute-2 uppercase transition-colors hover:text-chalk"
+                                className="inline-flex min-h-8 items-center border border-line px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-mute-2 uppercase transition-colors hover:border-chalk/50 hover:text-chalk"
                               >
                                 {product.name}
                               </Link>
@@ -88,7 +88,7 @@ export default async function IndustriesPage() {
           <div className="mt-10">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.18em] text-signal uppercase"
+              className="inline-flex min-h-8 items-center gap-2 font-mono text-[10.5px] tracking-[0.18em] text-signal uppercase"
             >
               Your industry not listed? Talk to an engineer
               <ArrowUpRight className="h-3.5 w-3.5" />

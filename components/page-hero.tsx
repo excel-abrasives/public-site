@@ -24,7 +24,7 @@ export function PageHero({ eyebrow, title, body, meta, aside, breadcrumb }: Prop
         <div className="pt-10 pb-14 md:pt-14 md:pb-20">
           {breadcrumb && (
             <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex flex-wrap items-center gap-2 font-mono text-[9.5px] tracking-[0.16em] text-mute-2 uppercase">
+              <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                 {breadcrumb.map((item, index) => (
                   <li key={item.href} className="flex items-center gap-2">
                     {index > 0 && <span className="text-line">/</span>}
@@ -56,7 +56,7 @@ export function PageHero({ eyebrow, title, body, meta, aside, breadcrumb }: Prop
             <dl className="mt-12 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
               {meta.map((item) => (
                 <div key={item.label} className="bg-ink px-5 py-5">
-                  <dt className="font-mono text-[9px] tracking-[0.18em] text-mute-2 uppercase">
+                  <dt className="font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase">
                     {item.label}
                   </dt>
                   <dd className="mt-2 text-[15px] text-chalk">{item.value}</dd>

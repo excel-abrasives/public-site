@@ -117,7 +117,7 @@ export function ProductFilters({
                 }`}
               >
                 {filter.label}
-                <span className={`text-[9px] ${isActive ? "text-ink/60" : "text-mute-2"}`}>
+                <span className={`text-[10px] ${isActive ? "text-ink/60" : "text-mute-2"}`}>
                   {String(filter.count).padStart(2, "0")}
                 </span>
               </button>
@@ -135,12 +135,15 @@ export function ProductFilters({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search families…"
-            className="h-10 w-full border border-line bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-chalk placeholder:text-mute-2 focus:border-signal focus:outline-none"
+            className="h-10 w-full border border-line bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-chalk transition-colors placeholder:text-mute-2 focus:border-signal focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
-      <p className="mt-4 font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase">
+      <p
+        aria-live="polite"
+        className="mt-4 font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase"
+      >
         Showing {String(products.length).padStart(2, "0")} of {totalCount} families
         {isPending ? " · updating" : ""}
       </p>
@@ -157,7 +160,11 @@ export function ProductFilters({
           </button>
         </div>
       ) : (
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div
+          className={`mt-6 grid gap-5 transition-opacity duration-200 sm:grid-cols-2 xl:grid-cols-3 ${
+            isPending ? "opacity-60" : ""
+          }`}
+        >
           {products.map((product, index) => (
             <ProductCard key={product.slug} product={product} priority={index < 3} />
           ))}

@@ -101,7 +101,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                 >
                   <Phone className="h-4 w-4 text-signal" />
                   <span>
-                    <span className="block font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                    <span className="block font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                       Call
                     </span>
                     <span className="mt-0.5 block text-[13.5px] text-chalk">
@@ -117,7 +117,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                 >
                   <Mail className="h-4 w-4 text-signal" />
                   <span>
-                    <span className="block font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                    <span className="block font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                       Email
                     </span>
                     <span className="mt-0.5 block text-[13.5px] text-chalk">
@@ -145,7 +145,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                   </p>
                   <h2 className="h3 mt-4 text-chalk">Tell us about the application.</h2>
                 </div>
-                <span className="hidden font-mono text-[9px] tracking-[0.16em] text-mute-2 uppercase sm:block">
+                <span className="hidden font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase sm:block">
                   Replies within 1 working day
                 </span>
               </div>
@@ -184,7 +184,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
             <div className="lg:col-span-5">
               <div className="border border-line bg-panel">
                 <div className="border-b border-line px-6 py-5">
-                  <p className="font-mono text-[9.5px] tracking-[0.18em] text-signal uppercase">
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
                     Sales desk
                   </p>
                   <p className="mt-3 text-[15px] leading-snug text-chalk">
@@ -196,7 +196,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                   <li className="flex gap-4 px-6 py-5">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-mute-2" />
                     <div>
-                      <p className="font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                      <p className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                         Plant & office
                       </p>
                       <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
@@ -208,7 +208,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.14em] text-signal uppercase"
+                        className="mt-1 inline-flex min-h-8 items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-signal uppercase"
                       >
                         Open in maps
                         <ArrowUpRight className="h-3 w-3" />
@@ -219,7 +219,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     <li className="flex gap-4 px-6 py-5">
                       <Clock className="mt-0.5 h-4 w-4 shrink-0 text-mute-2" />
                       <div>
-                        <p className="font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                        <p className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                           Working hours
                         </p>
                         <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
@@ -232,7 +232,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     <li className="flex gap-4 px-6 py-5">
                       <WhatsApp className="mt-0.5 h-4 w-4 shrink-0 text-mute-2" />
                       <div>
-                        <p className="font-mono text-[8.5px] tracking-[0.16em] text-mute-2 uppercase">
+                        <p className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
                           WhatsApp
                         </p>
                         <p className="mt-1.5 text-[13.5px] leading-relaxed text-chalk">
@@ -243,7 +243,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                           href={company.whatsapp}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.14em] text-signal uppercase"
+                          className="mt-1 inline-flex min-h-8 items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-signal uppercase"
                         >
                           Message us
                           <ArrowUpRight className="h-3 w-3" />
@@ -265,7 +265,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     referrerPolicy="no-referrer-when-downgrade"
                     className="absolute inset-0 h-full w-full border-0 grayscale contrast-[1.02]"
                   />
-                  <span className="pointer-events-none absolute top-3 left-3 bg-ink/90 px-2.5 py-1.5 font-mono text-[9px] tracking-[0.18em] text-signal-bright uppercase">
+                  <span className="pointer-events-none absolute top-3 left-3 bg-ink/90 px-2.5 py-1.5 font-mono text-[10px] tracking-[0.18em] text-signal-bright uppercase">
                     Find the plant
                   </span>
                   <a
@@ -274,7 +274,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute right-3 bottom-3 inline-flex items-center gap-2 border border-line bg-ink/90 px-3 py-2 font-mono text-[9.5px] tracking-[0.14em] text-white uppercase transition-colors hover:border-signal-bright hover:text-signal-bright"
+                    className="absolute right-3 bottom-3 inline-flex min-h-9 items-center gap-2 border border-line bg-ink/90 px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-white uppercase transition-colors hover:border-signal-bright hover:text-signal-bright"
                   >
                     Open in Maps
                     <ArrowUpRight className="h-3 w-3" />
@@ -284,13 +284,13 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                   <p className="text-[12.5px] leading-snug text-chalk/85">
                     {company?.address ?? address.full}
                   </p>
-                  <p className="shrink-0 font-mono text-[9px] tracking-[0.14em] text-mute-2 uppercase">
+                  <p className="shrink-0 font-mono text-[10px] tracking-[0.14em] text-mute-2 uppercase">
                     {address.region}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-4 font-mono text-[9px] leading-relaxed tracking-[0.12em] text-mute-2 uppercase">
+              <p className="mt-4 font-mono text-[10px] leading-relaxed tracking-[0.12em] text-mute-2 uppercase">
                 Visiting? Call ahead so an application engineer can be on the floor with you.
               </p>
             </div>
@@ -322,7 +322,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                 {faqs.map((faq, index) => (
                   <details key={faq.question} className="group border-b border-line">
                     <summary className="flex cursor-pointer list-none items-start gap-4 py-5 [&::-webkit-details-marker]:hidden">
-                      <span className="mt-1 font-mono text-[9.5px] text-signal">
+                      <span className="mt-1 font-mono text-[10px] text-signal">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="flex-1 text-[15px] leading-snug text-chalk">

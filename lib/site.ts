@@ -18,13 +18,6 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const heroStats = [
-  { value: "1997", label: "Manufacturing since" },
-  { value: "13", label: "Product families" },
-  { value: "21", label: "OEM partners" },
-  { value: "10+", label: "Industries served" },
-] as const;
-
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }

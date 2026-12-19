@@ -35,7 +35,7 @@ export function Logo({ className = "", compact = false, priority = false, size =
           <span className="text-[14px] leading-none font-semibold tracking-[0.02em] whitespace-nowrap text-chalk md:text-[15px]">
             EXCEL ABRASIVES
           </span>
-          <span className="mt-1.5 font-mono text-[7.5px] leading-none tracking-[0.24em] whitespace-nowrap text-mute">
+          <span className="mt-1.5 font-mono text-[10px] leading-none tracking-[0.24em] whitespace-nowrap text-mute">
             PRECISION SINCE 1997
           </span>
         </span>
