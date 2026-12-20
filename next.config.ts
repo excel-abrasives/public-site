@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       static: 30,
       dynamic: 0,
     },
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
   turbopack: {
     rules: {
