@@ -16,6 +16,11 @@ export type SiteCompany = {
   tagline: string;
   description: string;
   address: string;
+  addressLine1?: string;
+  addressLine2?: string;
+  region?: string;
+  mapQuery?: string;
+  gstin?: string;
   phone: string;
   whatsapp: string;
   email: string;

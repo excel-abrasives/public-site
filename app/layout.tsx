@@ -115,6 +115,21 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const productList = products.ok ? products.data : [];
   const base = siteBaseUrl(company?.url);
 
+  // Structured address parts come from the portal's contact settings; fall back
+  // to the single address string when an older API response omits them.
+  const streetAddress = company
+    ? [company.addressLine1, company.addressLine2]
+        .map((line) => line?.trim())
+        .filter(Boolean)
+        .join(", ") || company.address
+    : "";
+  const addressText = company ? `${streetAddress} ${company.address}` : "";
+  const postalSource = company
+    ? `${company.addressLine2 ?? ""} ${company.address}`
+    : "";
+  const postalCode = postalSource.match(/\b\d{6}\b/)?.[0];
+  const regionName = company?.region?.split(",")[0]?.trim();
+
   const jsonLd = company
     ? {
         "@context": "https://schema.org",
@@ -128,14 +143,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         email: company.email,
         address: {
           "@type": "PostalAddress",
-          streetAddress: company.address,
-          // Only emit structured address parts the configured address actually
-          // contains, so a portal address change never leaves stale locality data.
-          ...(/Faridabad/i.test(company.address) ? { addressLocality: "Faridabad" } : {}),
-          ...(/Haryana/i.test(company.address) ? { addressRegion: "Haryana" } : {}),
-          ...(/\b\d{6}\b/.test(company.address)
-            ? { postalCode: company.address.match(/\b\d{6}\b/)?.[0] }
-            : {}),
+          streetAddress,
+          ...(/Faridabad/i.test(addressText) ? { addressLocality: "Faridabad" } : {}),
+          ...(regionName
+            ? { addressRegion: regionName }
+            : /Haryana/i.test(company.address)
+              ? { addressRegion: "Haryana" }
+              : {}),
+          ...(postalCode ? { postalCode } : {}),
           addressCountry: "IN",
         },
         openingHours: company.hours,

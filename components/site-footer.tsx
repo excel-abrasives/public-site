@@ -192,7 +192,14 @@ export function SiteFooter({ company, products, socials }: Props) {
 
         <div className="mt-6 flex flex-col gap-3 border-t border-chalk/15 pt-6 text-[12px] text-chalk/70 md:flex-row md:items-center md:justify-between">
           <p>© 2026 {company?.legalName ?? "Excel Abrasives"} · All rights reserved.</p>
-          <span>Made for production</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {company?.gstin && (
+              <span>
+                GSTIN <span className="font-mono tracking-[0.04em]">{company.gstin}</span>
+              </span>
+            )}
+            <span>Made for production</span>
+          </div>
         </div>
       </div>
     </footer>

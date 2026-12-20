@@ -79,9 +79,10 @@ export default async function ContactPage(props: PageProps<"/contact">) {
   const company = site.ok ? site.data.company : null;
   const products = productsResult.ok ? productsResult.data : [];
   const enquiryAvailable = site.ok && productsResult.ok;
-  // The map follows the address set in the portal; the static mapQuery is only
-  // a fallback for when the public API is unavailable.
-  const mapQuery = company?.address?.trim() || address.mapQuery;
+  // The map follows the portal's map query first, then the configured address;
+  // the static mapQuery is only a fallback for when the public API is down.
+  const mapQuery =
+    company?.mapQuery?.trim() || company?.address?.trim() || address.mapQuery;
 
   return (
     <>
@@ -268,10 +269,13 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     <ArrowUpRight className="h-3 w-3" />
                   </a>
                 </div>
-                <div className="border-t border-rule px-4 py-3">
+                <div className="flex items-start justify-between gap-4 border-t border-rule px-4 py-3">
                   <p className="text-[13px] leading-snug text-ink">
                     {company?.address ?? address.full}
                   </p>
+                  {company?.region && (
+                    <p className="label shrink-0 text-muted-2">{company.region}</p>
+                  )}
                 </div>
               </div>
 
