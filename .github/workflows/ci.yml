@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies (include devDependencies)
         run: npm ci --include=dev
 
+      - name: Generate route types
+        run: npx next typegen
+
       - name: Type check
         run: npx tsc --noEmit
 
