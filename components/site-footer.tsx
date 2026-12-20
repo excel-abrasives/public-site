@@ -9,11 +9,26 @@ import { Logo } from "./logo";
 type Props = {
   company: SiteCompany | null;
   products: ProductCard[];
+  socials?: Record<string, unknown> | null;
 };
 
-export function SiteFooter({ company, products }: Props) {
+const socialNetworks = [
+  { key: "linkedin", label: "LinkedIn" },
+  { key: "instagram", label: "Instagram" },
+  { key: "youtube", label: "YouTube" },
+  { key: "facebook", label: "Facebook" },
+] as const;
+
+export function SiteFooter({ company, products, socials }: Props) {
   const half = Math.ceil(products.length / 2);
   const productColumns = [products.slice(0, half), products.slice(half)];
+  const socialLinks = socialNetworks.flatMap(({ key, label }) => {
+    const raw = socials?.[key];
+    if (typeof raw !== "string") return [];
+    const url = raw.trim();
+    if (!/^https?:\/\//i.test(url)) return [];
+    return [{ key, label, url }];
+  });
 
   return (
     <footer className="on-dark site-footer relative overflow-hidden bg-ink-2 text-chalk">
@@ -68,6 +83,26 @@ export function SiteFooter({ company, products }: Props) {
                 </li>
               )}
             </ul>
+
+            {socialLinks.length > 0 && (
+              <ul
+                aria-label="Social media"
+                className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-chalk/15 pt-3"
+              >
+                {socialLinks.map((link) => (
+                  <li key={link.key}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-8 items-center text-[12px] font-semibold tracking-[0.06em] text-chalk/75 uppercase transition-colors hover:text-signal"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="xl:col-span-4 xl:pl-6">
@@ -157,11 +192,7 @@ export function SiteFooter({ company, products }: Props) {
 
         <div className="mt-6 flex flex-col gap-3 border-t border-chalk/15 pt-6 text-[12px] text-chalk/70 md:flex-row md:items-center md:justify-between">
           <p>© 2026 {company?.legalName ?? "Excel Abrasives"} · All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>Faridabad · Haryana · India</span>
-            <span className="hidden h-3 w-px bg-chalk/25 md:block" aria-hidden />
-            <span>Made for production</span>
-          </div>
+          <span>Made for production</span>
         </div>
       </div>
     </footer>

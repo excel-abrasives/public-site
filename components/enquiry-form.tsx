@@ -486,8 +486,22 @@ export function EnquiryForm({
       )}
 
       <div className="mt-6 flex flex-col gap-4 border-t border-rule pt-6 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-[32ch] text-[12px] leading-relaxed text-muted">
-          No mailing list. Your details go to the sales desk only.
+        <p className="max-w-[46ch] text-[12px] leading-relaxed text-muted">
+          {company?.email ? (
+            <>
+              Enquiries go to{" "}
+              <a
+                href={mailtoHref(company.email)}
+                className="font-medium text-ink underline decoration-rule underline-offset-2 transition-colors hover:text-link"
+              >
+                {company.email}
+              </a>
+              .
+            </>
+          ) : (
+            "Your enquiry goes to our sales desk only."
+          )}{" "}
+          We reply within one working day.
         </p>
         <button
           type="submit"

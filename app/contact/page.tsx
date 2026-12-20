@@ -79,6 +79,9 @@ export default async function ContactPage(props: PageProps<"/contact">) {
   const company = site.ok ? site.data.company : null;
   const products = productsResult.ok ? productsResult.data : [];
   const enquiryAvailable = site.ok && productsResult.ok;
+  // The map follows the address set in the portal; the static mapQuery is only
+  // a fallback for when the public API is unavailable.
+  const mapQuery = company?.address?.trim() || address.mapQuery;
 
   return (
     <>
@@ -193,7 +196,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                       </p>
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          address.mapQuery,
+                          mapQuery,
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -242,9 +245,9 @@ export default async function ContactPage(props: PageProps<"/contact">) {
               <div className="mt-5 overflow-hidden rounded-card border border-rule bg-surface">
                 <div className="relative h-[240px] w-full bg-surface-2">
                   <iframe
-                    title="Excel Abrasives location — Plot 794, Sector 69, IMT Faridabad"
+                    title={`${company?.legalName ?? shortName} location — ${mapQuery}`}
                     src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                      address.mapQuery,
+                      mapQuery,
                     )}&z=14&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -255,7 +258,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                   </span>
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                      address.mapQuery,
+                      mapQuery,
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -265,11 +268,10 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     <ArrowUpRight className="h-3 w-3" />
                   </a>
                 </div>
-                <div className="flex items-start justify-between gap-4 border-t border-rule px-4 py-3">
+                <div className="border-t border-rule px-4 py-3">
                   <p className="text-[13px] leading-snug text-ink">
                     {company?.address ?? address.full}
                   </p>
-                  <p className="label shrink-0 text-muted-2">{address.region}</p>
                 </div>
               </div>
 

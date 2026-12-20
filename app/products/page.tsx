@@ -10,12 +10,22 @@ import { ProductFilters } from "@/components/product-filters";
 import type { Category } from "@/lib/api";
 import { getAllProducts, getCategories, getProducts } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description:
-    "Thirteen abrasive families from Excel Abrasives: single pass honing tools, finish stones, CBN and diamond wheels, mounted points, grinding wheels, cutting wheels, DCD wheels, non-woven wheels, flap discs, Velcro and PSA discs, diamond cutters, polishing sticks and segments.",
-  alternates: { canonical: "/products" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const result = await getAllProducts();
+  const fallback =
+    "Abrasive families from Excel Abrasives: single pass honing tools, finish stones, CBN and diamond wheels, mounted points, grinding wheels, cutting wheels, DCD wheels, non-woven wheels, flap discs, Velcro and PSA discs, diamond cutters, polishing sticks and segments.";
+  const description =
+    result.ok && result.data.length > 0
+      ? `${result.data.length} abrasive families from Excel Abrasives: ${result.data
+          .map((product) => product.name)
+          .join(", ")}.`
+      : fallback;
+  return {
+    title: "Products",
+    description,
+    alternates: { canonical: "/products" },
+  };
+}
 
 const guides = [
   {
@@ -103,9 +113,8 @@ export default async function ProductsPage(props: PageProps<"/products">) {
             label: "Product families",
             value: productsResult.ok ? String(allProducts.length) : "—",
           },
-          { label: "Disciplines", value: "Precision · Cutting · Finishing" },
+          { label: "Disciplines", value: categories.length > 0 ? categories.map((category) => category.short).join(" · ") : "—" },
           { label: "Custom builds", value: "To drawing" },
-          { label: "Manufactured in", value: "Faridabad, India" },
         ]}
       />
 

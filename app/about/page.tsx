@@ -8,7 +8,7 @@ import { ArrowUpRight, Check } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { PartnerWall } from "@/components/partner-strip";
 import { getAllProducts, getCategories, getSite } from "@/lib/api";
-import { address, testimonials, values } from "@/lib/site";
+import { address, founded, partnerLogos, testimonials, values } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -52,18 +52,18 @@ export default async function AboutPage() {
       <PageHero
         title={
           <>
-            Built on the shop floor, since <span className="mark">1997</span>.
+            Built on the shop floor, since <span className="mark">{founded}</span>.
           </>
         }
         body="Excel Abrasives manufactures diamond, CBN, bonded and coated abrasives from a single plant in Faridabad, Haryana. We are a specification business: the tool is designed around the part, then made in-house so the specification stays honest."
         meta={[
-          { label: "Founded", value: "1997" },
-          { label: "Plant", value: "IMT Faridabad, Haryana" },
+          { label: "Founded", value: String(founded) },
+          { label: "Plant", value: company?.address ?? address.region },
           {
             label: "Product families",
             value: productsResult.ok ? String(products.length) : "—",
           },
-          { label: "OEM & tier-1 partners", value: "21" },
+          { label: "OEM & tier-1 partners", value: String(partnerLogos.length) },
         ]}
       />
 

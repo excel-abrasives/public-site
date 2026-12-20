@@ -39,7 +39,6 @@ export default async function IndustriesPage() {
             value: industriesResult.ok ? String(industries.length) : "—",
           },
           { label: "Product families", value: productsResult.ok ? String(products.length) : "—" },
-          { label: "Manufactured in", value: "Faridabad, India" },
           { label: "Custom builds", value: "To drawing" },
         ]}
       />

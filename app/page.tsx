@@ -186,7 +186,9 @@ export default async function HomePage() {
                     <div className="plate relative aspect-[16/10] w-full">
                       <Image
                         src={
-                          categoryImages[category.slug] ?? "/images/sections/all-products.jpg"
+                          categoryImages[category.slug] ??
+                          items[0]?.image ??
+                          "/images/sections/all-products.jpg"
                         }
                         alt={category.name}
                         fill

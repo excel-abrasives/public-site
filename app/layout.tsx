@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 
 import { Logo } from "@/components/logo";
@@ -105,6 +106,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   ]);
 
   const company = site.ok ? site.data.company : null;
+  const socials = site.ok ? site.data.socials : {};
+  const rawGa4 = site.ok && typeof site.data.analytics.ga4Id === "string"
+    ? site.data.analytics.ga4Id.trim()
+    : "";
+  const ga4Id = /^G-[A-Z0-9]+$/i.test(rawGa4) ? rawGa4 : "";
   const categoryList = categories.ok ? categories.data : [];
   const productList = products.ok ? products.data : [];
   const base = siteBaseUrl(company?.url);
@@ -123,9 +129,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         address: {
           "@type": "PostalAddress",
           streetAddress: company.address,
-          addressLocality: "Faridabad",
-          addressRegion: "Haryana",
-          postalCode: "121004",
+          // Only emit structured address parts the configured address actually
+          // contains, so a portal address change never leaves stale locality data.
+          ...(/Faridabad/i.test(company.address) ? { addressLocality: "Faridabad" } : {}),
+          ...(/Haryana/i.test(company.address) ? { addressRegion: "Haryana" } : {}),
+          ...(/\b\d{6}\b/.test(company.address)
+            ? { postalCode: company.address.match(/\b\d{6}\b/)?.[0] }
+            : {}),
           addressCountry: "IN",
         },
         openingHours: company.hours,
@@ -185,8 +195,19 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="flex-1">
           {children}
         </main>
-        <SiteFooter company={company} products={productList} />
+        <SiteFooter company={company} products={productList} socials={socials} />
         <RefreshOnFocus />
+        {ga4Id && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${ga4Id}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
