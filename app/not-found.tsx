@@ -10,16 +10,10 @@ const quickLinks = [
 
 export default function NotFound() {
   return (
-    <section className="relative isolate flex min-h-[80svh] items-center overflow-hidden bg-ink pt-[72px] md:pt-[84px]">
-      <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
-      <div className="shell relative py-20">
-        <p className="eyebrow flex items-center gap-3">
-          <span className="flex h-1.5 w-1.5 bg-signal" aria-hidden />
-          Error 404
-        </p>
-
-        <h1 className="h1 display mt-6 max-w-[18ch] text-chalk">
-          This page is out of <span className="text-signal">specification</span>.
+    <section className="flex min-h-[70svh] items-center bg-paper">
+      <div className="shell py-16 md:py-24">
+        <h1 className="h1 display max-w-[18ch] text-ink">
+          This page is out of <span className="mark">specification</span>.
         </h1>
 
         <p className="lede mt-6 max-w-lg">
@@ -27,25 +21,25 @@ export default function NotFound() {
           here — start from the catalogue or get in touch.
         </p>
 
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/products" className="btn btn--signal">
             Browse the range
             <ArrowRight className="btn__arrow h-4 w-4" />
           </Link>
-          <Link href="/" className="btn btn--ghost">
+          <Link href="/" className="btn btn--outline">
             Back to home
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-14 border-t border-line pt-6">
-          <p className="eyebrow">Quick links</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-12 max-w-xl border-t border-rule pt-6">
+          <p className="label text-muted-2">Quick links</p>
+          <div className="mt-3 flex flex-wrap gap-2">
             {quickLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="border border-line px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-mute uppercase transition-colors hover:border-signal/50 hover:text-chalk"
+                className="inline-flex min-h-10 items-center rounded-chip border border-rule bg-surface px-4 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase transition-colors hover:border-link hover:text-link"
               >
                 {link.label}
               </Link>

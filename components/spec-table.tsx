@@ -1,5 +1,7 @@
 import type { SpecTableData } from "@/lib/api";
 
+import { ArrowRight } from "./icons";
+
 type Props = {
   table: SpecTableData;
   index?: number;
@@ -7,19 +9,19 @@ type Props = {
 
 export function SpecTable({ table, index }: Props) {
   return (
-    <figure className="on-paper relative">
+    <figure className="relative">
       {table.title && (
-        <figcaption className="mb-3 flex items-baseline justify-between gap-4">
-          <span className="font-mono text-[10px] tracking-[0.18em] text-mute-paper uppercase">
+        <figcaption className="mb-2.5 flex items-baseline justify-between gap-4">
+          <span className="text-[13.5px] font-semibold text-ink">
             {index !== undefined ? `Table ${index} · ` : ""}
             {table.title}
           </span>
-          <span className="font-mono text-[10px] tracking-[0.18em] text-mute-paper uppercase">
+          <span className="label text-muted tabular">
             {table.rows.length} rows
           </span>
         </figcaption>
       )}
-      <div className="spec-scroll border border-paper-line bg-[#f6f6ef]">
+      <div className="spec-scroll rounded-chip border border-rule bg-surface">
         <table className="spec-table">
           <thead>
             <tr>
@@ -42,13 +44,14 @@ export function SpecTable({ table, index }: Props) {
         </table>
       </div>
       {table.note && (
-        <p className="mt-3 font-mono text-[10.5px] leading-relaxed tracking-[0.06em] text-mute-paper">
+        <p className="mt-2.5 max-w-2xl text-[12.5px] leading-relaxed text-muted">
           {table.note}
         </p>
       )}
       {table.columns.length > 4 && (
-        <p className="mt-2 font-mono text-[10px] tracking-[0.14em] text-mute-paper uppercase md:hidden">
-          Scroll sideways for all columns →
+        <p className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-muted uppercase md:hidden">
+          Scroll sideways for all columns
+          <ArrowRight className="h-3 w-3" />
         </p>
       )}
     </figure>

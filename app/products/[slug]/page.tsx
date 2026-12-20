@@ -84,24 +84,18 @@ async function ProductContent({
 
     return (
       <>
-        <section className="relative isolate border-b border-line bg-ink pt-[72px] md:pt-[84px]">
-          <div className="shell py-16 md:py-24">
-            <ApiErrorState
-              title="Product details are unavailable."
-              message={result.message}
-            />
+        <section className="border-b border-rule bg-paper">
+          <div className="shell py-14 md:py-20">
+            <ApiErrorState title="Product details are unavailable." message={result.message} />
             <div className="mt-8">
-              <Link href="/products" className="btn btn--ghost">
+              <Link href="/products" className="btn btn--outline">
                 Browse the range
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
         </section>
-        <CtaBand
-          eyebrow="Enquiry"
-          title="Send the drawing. We will send a specification."
-        />
+        <CtaBand title="Send the drawing. We will send a specification." />
       </>
     );
   }
@@ -117,7 +111,6 @@ async function ProductContent({
     : [];
   const category = product.category;
   const hasVariants = product.variants.length > 0;
-  const displayIndex = String(product.sortIndex).padStart(2, "0");
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ||
     company?.url ||
@@ -175,53 +168,60 @@ async function ProductContent({
       />
 
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative isolate overflow-hidden border-b border-line bg-ink pt-[72px] md:pt-[84px]">
-        <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
-        <div className="shell relative py-10 md:py-14">
+      <section className="border-b border-rule bg-paper">
+        <div className="shell py-7 md:py-10">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
+            <ol className="flex flex-wrap items-center gap-2 text-[12px] text-muted">
               <li>
                 <Link
                   href="/"
-                  className="inline-flex min-h-7 items-center py-1 transition-colors hover:text-chalk"
+                  className="underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-current"
                 >
                   Home
                 </Link>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-line">/</span>
+                <span className="text-muted-2" aria-hidden>
+                  /
+                </span>
                 <Link
                   href="/products"
-                  className="inline-flex min-h-7 items-center py-1 transition-colors hover:text-chalk"
+                  className="underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-current"
                 >
                   Products
                 </Link>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-line">/</span>
-                <span className="text-chalk/70">{product.name}</span>
+                <span className="text-muted-2" aria-hidden>
+                  /
+                </span>
+                <Link
+                  href={`/products?category=${category.slug}`}
+                  className="underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-current"
+                >
+                  {category.name}
+                </Link>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-muted-2" aria-hidden>
+                  /
+                </span>
+                <span className="text-ink">{product.name}</span>
               </li>
             </ol>
           </nav>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-14 lg:gap-y-6">
-            <div className="order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1">
-              <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="text-signal">Family {displayIndex}</span>
-                <span className="h-px w-6 bg-line" aria-hidden />
-                {category.name}
-              </p>
-
-              <h1 className="h1 display mt-6 max-w-[16ch] text-chalk">{product.name}</h1>
-
-              <p className="mt-5 font-mono text-[11px] tracking-[0.16em] text-signal uppercase">
+          <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-6">
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
+              <h1 className="h1 display max-w-[16ch] text-ink">{product.name}</h1>
+              <p className="mt-4 text-[15px] leading-snug font-semibold text-signal-ink">
                 {product.tagline}
               </p>
             </div>
 
-            <div className="order-2 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+            <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
               <div
-                className={`plate plate-ticks relative aspect-square w-full ${
+                className={`plate relative aspect-square w-full ${
                   product.imageTone === "dark" ? "plate--dark" : ""
                 }`}
               >
@@ -231,43 +231,39 @@ async function ProductContent({
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-contain p-8 md:p-10"
+                  className="object-contain p-7 md:p-9"
                 />
-                <span
-                  className={`absolute top-4 left-5 z-10 font-mono text-[10px] tracking-[0.2em] uppercase ${
-                    product.imageTone === "dark" ? "text-chalk/55" : "text-ink-paper/65"
-                  }`}
-                >
-                  Fig. {displayIndex}
-                </span>
               </div>
-              <div className="mt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
+              <p className="mt-3 flex items-center justify-between gap-4 text-[12px] text-muted">
                 <span>{product.name}</span>
                 <span>Excel Abrasives</span>
-              </div>
+              </p>
             </div>
 
-            <div className="order-3 lg:col-span-7 lg:col-start-1 lg:row-start-2">
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2">
               <p className="lede max-w-xl">{product.summary}</p>
 
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href={enquiryHref} className="btn btn--signal">
                   Request a quote
                   <ArrowRight className="btn__arrow h-4 w-4" />
                 </Link>
-                <Link href="/products" className="btn btn--ghost">
+                <Link href="/products" className="btn btn--outline">
                   All families
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              <dl className="mt-10 grid grid-cols-2 gap-px border border-line bg-line">
+              <dl className="mt-8 grid border-b border-rule sm:grid-cols-2">
                 {product.facts.map((fact) => (
-                  <div key={fact.label} className="bg-ink px-4 py-4">
-                    <dt className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
-                      {fact.label}
-                    </dt>
-                    <dd className="mt-1.5 text-[13px] leading-snug text-chalk">{fact.value}</dd>
+                  <div
+                    key={fact.label}
+                    className="border-t border-rule py-3.5 sm:odd:border-r sm:odd:pr-5 sm:even:pl-5"
+                  >
+                    <dt className="label text-muted-2">{fact.label}</dt>
+                    <dd className="mt-1.5 text-[14px] leading-snug font-medium text-ink">
+                      {fact.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -278,40 +274,37 @@ async function ProductContent({
 
       {/* ---------------------------------------------------------- Highlights */}
       {product.highlights.length > 0 && (
-        <section className="border-b border-line bg-ink-2">
-          <div className="shell grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {product.highlights.map((highlight, index) => (
-              <div key={highlight} className="flex items-start gap-3 bg-ink px-5 py-6">
-                <span className="mt-0.5 font-mono text-[10px] text-signal">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="text-[13px] leading-relaxed text-chalk/85">{highlight}</p>
-              </div>
+        <section className="border-b border-rule bg-surface">
+          <div className="shell grid gap-x-8 gap-y-3.5 py-6 sm:grid-cols-2 lg:grid-cols-4">
+            {product.highlights.map((highlight) => (
+              <p
+                key={highlight}
+                className="flex items-start gap-2.5 text-[13.5px] leading-snug font-medium text-ink"
+              >
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-link" />
+                {highlight}
+              </p>
             ))}
           </div>
         </section>
       )}
 
       {/* ---------------------------------------------------------- Overview */}
-      <section className="band-paper relative border-b border-line">
-        <div className="shell py-16 md:py-24">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <section className="border-b border-rule bg-paper">
+        <div className="shell py-14 md:py-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <p className="eyebrow flex items-center gap-3">
-                <span className="text-signal">Overview</span>
-                <span className="h-px w-8 bg-line" aria-hidden />
-                What it does
-              </p>
-              <div className="prose-copy mt-6 max-w-xl text-[15px] leading-[1.8] text-mute">
+              <h2 className="h2 display text-ink">Overview</h2>
+              <div className="prose-copy mt-5 max-w-[62ch] text-[16px] leading-[1.75] text-muted">
                 {product.intro.map((paragraph, index) => (
                   <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
                 ))}
               </div>
 
               {product.altImage && (
-                <figure className="mt-9">
+                <figure className="mt-8">
                   <div
-                    className={`plate plate-ticks relative aspect-[16/9] w-full ${
+                    className={`plate relative aspect-[16/9] w-full ${
                       product.imageTone === "dark" ? "plate--dark" : ""
                     }`}
                   >
@@ -320,10 +313,10 @@ async function ProductContent({
                       alt={`${product.name} — additional view`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-contain p-5"
+                      className="object-contain p-4"
                     />
                   </div>
-                  <figcaption className="mt-3 flex items-center justify-between border-t border-line pt-3 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
+                  <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3 text-[12px] text-muted">
                     <span>{product.name} · additional view</span>
                     <span>Excel Abrasives</span>
                   </figcaption>
@@ -332,22 +325,22 @@ async function ProductContent({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="border border-line bg-panel/40 p-6 lg:sticky lg:top-28">
-                <p className="font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
+              <div className="rounded-card border border-rule bg-surface p-6 lg:sticky lg:top-24">
+                <h3 className="text-[18px] leading-snug font-bold tracking-[-0.012em] text-ink [font-stretch:106%]">
                   Typical applications
-                </p>
-                <ul className="mt-4 space-y-0">
+                </h3>
+                <ul className="mt-4 border-t border-rule">
                   {product.applications.map((application) => (
                     <li
                       key={application}
-                      className="flex items-start gap-2.5 border-b border-line/70 py-2.5 text-[13px] leading-snug text-chalk/80 last:border-0"
+                      className="flex items-start gap-2.5 border-b border-rule/70 py-3 text-[14px] leading-snug text-ink last:border-0"
                     >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal/70" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-link" />
                       {application}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 border-t border-line pt-4 font-mono text-[10px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
+                <p className="mt-4 border-t border-rule pt-4 text-[13px] leading-relaxed text-muted">
                   Something else? Custom grain, grit and geometry are the norm here.
                 </p>
               </div>
@@ -358,19 +351,19 @@ async function ProductContent({
 
       {/* ----------------------------------------------------------- Variants */}
       {hasVariants && (
-        <section className="band-paper-2 relative border-b border-line">
-          <div className="shell py-16 md:py-24">
-            <div className="flex flex-col gap-4 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
+        <section className="border-b border-rule bg-surface-2">
+          <div className="shell py-14 md:py-20">
+            <div className="flex flex-col gap-4 border-b border-rule pb-7 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="eyebrow flex items-center gap-3">
-                  <span className="text-signal">Specifications</span>
-                  <span className="h-px w-8 bg-line" aria-hidden />
-                  {product.variants.length}{" "}
+                <h2 className="h2 display text-ink">Range and dimensions.</h2>
+                <p className="mt-2 text-[13px] text-muted">
+                  <span className="font-mono font-medium tabular">
+                    {product.variants.length}
+                  </span>{" "}
                   {product.variants.length === 1 ? "configuration" : "configurations"}
                 </p>
-                <h2 className="h2 display mt-4 text-chalk">Range and dimensions.</h2>
               </div>
-              <p className="max-w-sm font-mono text-[10px] leading-relaxed tracking-[0.1em] text-mute-2 uppercase">
+              <p className="max-w-sm text-[13px] leading-relaxed text-muted">
                 Tables show standard production sizes. Sizes outside these envelopes are built
                 to order.
               </p>
@@ -378,13 +371,12 @@ async function ProductContent({
 
             {product.variants.length > 1 && (
               <nav aria-label="Configurations" className="mt-6 flex flex-wrap gap-2">
-                {product.variants.map((variant, index) => (
+                {product.variants.map((variant) => (
                   <a
                     key={variant.id}
                     href={`#${variant.variantKey}`}
-                    className="inline-flex min-h-10 items-center gap-2 border border-line px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-chalk/75 uppercase transition-colors hover:border-ink/45 hover:text-chalk"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-chip border border-rule bg-surface px-3.5 py-1.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
                   >
-                    <span className="text-signal">{String(index + 1).padStart(2, "0")}</span>
                     {variant.name}
                   </a>
                 ))}
@@ -392,27 +384,22 @@ async function ProductContent({
             )}
 
             <div className="mt-2">
-              {product.variants.map((variant, index) => (
+              {product.variants.map((variant) => (
                 <article
                   key={variant.id}
                   id={variant.variantKey}
-                  className="scroll-mt-28 border-b border-line py-10 last:border-0 md:py-12"
+                  className="scroll-mt-28 border-b border-rule py-9 last:border-0 md:py-11"
                 >
                   <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-5">
-                      <div className="flex items-baseline gap-3">
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-signal">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        {variant.group && (
-                          <span className="font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
-                            {variant.group}
-                          </span>
-                        )}
-                      </div>
+                      {variant.group && (
+                        <p className="label text-muted">{variant.group}</p>
+                      )}
 
-                      <h3 className="h3 mt-3 text-chalk">{variant.name}</h3>
-                      <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-mute">
+                      <h3 className={`h3 text-ink ${variant.group ? "mt-2" : ""}`}>
+                        {variant.name}
+                      </h3>
+                      <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-muted">
                         {variant.description}
                       </p>
 
@@ -429,13 +416,13 @@ async function ProductContent({
                       )}
 
                       {variant.features.length > 0 && (
-                        <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-1">
+                        <ul className="mt-5 grid gap-x-6 gap-y-2">
                           {variant.features.map((feature) => (
                             <li
                               key={feature}
-                              className="flex items-start gap-2.5 text-[12.5px] leading-snug text-chalk/75"
+                              className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink"
                             >
-                              <Check className="mt-0.5 h-3 w-3 shrink-0 text-signal/70" />
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-link" />
                               {feature}
                             </li>
                           ))}
@@ -445,7 +432,10 @@ async function ProductContent({
 
                     <div className="min-w-0 lg:col-span-7">
                       {variant.specGroups.map((group, groupIndex) => (
-                        <div key={`${group.title}-${groupIndex}`} className={groupIndex > 0 ? "mt-6" : ""}>
+                        <div
+                          key={`${group.title}-${groupIndex}`}
+                          className={groupIndex > 0 ? "mt-5" : ""}
+                        >
                           <SpecGroupList group={group} />
                         </div>
                       ))}
@@ -457,14 +447,12 @@ async function ProductContent({
                             variant.specGroups.length > 0 || tableIndex > 0 ? "mt-6" : ""
                           }
                         >
-                          <div className="bg-paper p-3 md:p-5">
-                            <SpecTable table={table} index={tableIndex + 1} />
-                          </div>
+                          <SpecTable table={table} index={tableIndex + 1} />
                         </div>
                       ))}
 
                       {variant.note && (
-                        <p className="mt-4 font-mono text-[10px] leading-relaxed tracking-[0.08em] text-mute-2 uppercase">
+                        <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-muted">
                           {variant.note}
                         </p>
                       )}
@@ -479,10 +467,10 @@ async function ProductContent({
 
       {/* ---------------------------------------------------------- Close note */}
       {product.closeNote && (
-        <section className="band-paper border-b border-line">
-          <div className="shell py-12 md:py-16">
-            <div className="flex flex-col gap-6 border-l-2 border-signal bg-panel/40 px-6 py-7 md:flex-row md:items-center md:justify-between md:px-8">
-              <p className="max-w-2xl text-[15px] leading-relaxed text-chalk/90">
+        <section className="on-dark bg-ink text-chalk">
+          <div className="shell py-10 md:py-12">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <p className="max-w-2xl text-[16px] leading-relaxed text-chalk">
                 {product.closeNote}
               </p>
               <Link href={enquiryHref} className="btn btn--signal shrink-0">
@@ -495,36 +483,26 @@ async function ProductContent({
       )}
 
       {/* ------------------------------------------------------------ Related */}
-      <section className="band-paper-2 border-b border-line">
-        <div className="shell py-16 md:py-24">
+      <section className="border-b border-rule bg-paper">
+        <div className="shell py-14 md:py-20">
           <div className="flex items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow flex items-center gap-3">
-                <span className="text-signal">Related</span>
-                <span className="h-px w-8 bg-line" aria-hidden />
-                Same discipline
-              </p>
-              <h2 className="h2 display mt-4 text-chalk">Often specified together.</h2>
-            </div>
-            <Link
-              href="/products"
-              className="link-swipe hidden shrink-0 font-mono text-[10.5px] tracking-[0.18em] text-chalk uppercase hover:text-signal sm:inline-flex"
-            >
+            <h2 className="h2 display text-ink">Often specified together.</h2>
+            <Link href="/products" className="link-action hidden shrink-0 sm:inline-flex">
               All families
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {!relatedResult.ok ? (
-            <ApiErrorState className="mt-10" message={relatedResult.message} />
+            <ApiErrorState className="mt-9" message={relatedResult.message} />
           ) : related.length > 0 ? (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <ProductCard key={item.slug} product={item} />
               ))}
             </div>
           ) : (
-            <p className="mt-10 font-mono text-[10px] tracking-[0.16em] text-mute-2 uppercase">
+            <p className="mt-8 text-[14px] text-muted">
               More families in the full catalogue.
             </p>
           )}
@@ -532,7 +510,6 @@ async function ProductContent({
       </section>
 
       <CtaBand
-        eyebrow={`Enquiry — ${product.name}`}
         title="Send the drawing. We will send a specification."
         primary={{ label: "Request a quote", href: enquiryHref }}
       />
@@ -544,8 +521,8 @@ export default function ProductPage(props: PageProps<"/products/[slug]">) {
   return (
     <Suspense
       fallback={
-        <section className="relative isolate border-b border-line bg-ink pt-[72px] md:pt-[84px]">
-          <div className="shell py-16 md:py-24">
+        <section className="border-b border-rule bg-paper">
+          <div className="shell py-14 md:py-20">
             <ApiLoading label="Loading product…" />
           </div>
         </section>
@@ -558,9 +535,9 @@ export default function ProductPage(props: PageProps<"/products/[slug]">) {
 
 function SpecGroupList({ group }: { group: SpecGroup }) {
   return (
-    <div className="border border-line bg-panel/30">
+    <div className="overflow-hidden rounded-chip border border-rule bg-surface">
       {group.title && (
-        <p className="border-b border-line px-5 py-3 font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
+        <p className="border-b border-rule bg-surface-2 px-4 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-muted uppercase">
           {group.title}
         </p>
       )}
@@ -568,12 +545,12 @@ function SpecGroupList({ group }: { group: SpecGroup }) {
         {group.rows.map((row) => (
           <div
             key={row.label}
-            className="grid grid-cols-1 gap-1 border-b border-line/70 px-5 py-3 last:border-0 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-6"
+            className="grid gap-x-6 gap-y-1 border-b border-rule px-4 py-3 last:border-0 sm:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]"
           >
-            <dt className="font-mono text-[10px] tracking-[0.14em] text-mute-2 uppercase sm:pt-1">
+            <dt className="text-[12px] leading-snug font-semibold tracking-[0.05em] text-muted-2 uppercase sm:pt-0.5">
               {row.label}
             </dt>
-            <dd className="text-[13px] leading-relaxed text-chalk">{row.value}</dd>
+            <dd className="font-mono text-[13px] leading-relaxed text-ink">{row.value}</dd>
           </div>
         ))}
       </dl>

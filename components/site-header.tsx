@@ -19,7 +19,6 @@ type Props = {
 
 export function SiteHeader({ company, categories, products }: Props) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -39,13 +38,6 @@ export function SiteHeader({ company, categories, products }: Props) {
     setPinned(false);
     setMobile(false);
   }
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const cancelClose = useCallback(() => {
     if (closeTimer.current !== null) {
@@ -122,22 +114,20 @@ export function SiteHeader({ company, categories, products }: Props) {
     }
   }, [mobile]);
 
-  const solid = scrolled || mega;
+  const productsActive = pathname.startsWith("/products");
 
   return (
     <>
-      <header ref={header} className="fixed inset-x-0 top-0 z-50">
+      <header ref={header} className="sticky top-0 z-50">
         <div
-          className={`relative transition-colors duration-500 ${
-            solid
-              ? "border-b border-line bg-ink/92 backdrop-blur-xl"
-              : "border-b border-transparent bg-gradient-to-b from-ink/90 via-ink/40 to-transparent"
+          className={`relative border-b border-rule bg-surface transition-shadow duration-300 ${
+            mega ? "shadow-[0_20px_36px_-28px_rgba(18,35,46,0.4)]" : ""
           }`}
         >
-          <div className="shell flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
+          <div className="shell flex h-[72px] items-center justify-between gap-4 md:h-[76px]">
             <Logo priority />
 
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
               <div className="relative" onMouseEnter={openMega} onMouseLeave={scheduleClose}>
                 <button
                   type="button"
@@ -153,10 +143,8 @@ export function SiteHeader({ company, categories, products }: Props) {
                     setPinned(true);
                     setMega(true);
                   }}
-                  className={`flex h-10 items-center gap-2 px-4 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors ${
-                    mega || pathname.startsWith("/products")
-                      ? "text-signal"
-                      : "text-chalk/85 hover:text-chalk"
+                  className={`relative flex h-10 items-center gap-1.5 px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
+                    mega || productsActive ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
                   Products
@@ -165,36 +153,49 @@ export function SiteHeader({ company, categories, products }: Props) {
                       mega ? "rotate-45" : ""
                     }`}
                   />
+                  {(mega || productsActive) && (
+                    <span
+                      className="absolute right-3.5 bottom-0.5 left-3.5 h-[3px] bg-signal"
+                      aria-hidden
+                    />
+                  )}
                 </button>
               </div>
 
-              {nav.slice(1).map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  className={`flex h-10 items-center px-4 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors ${
-                    pathname === item.href
-                      ? "text-signal"
-                      : "text-chalk/85 hover:text-chalk"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {nav.slice(1).map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex h-10 items-center px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
+                      active ? "text-ink" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                    {active && (
+                      <span
+                        className="absolute right-3.5 bottom-0.5 left-3.5 h-[3px] bg-signal"
+                        aria-hidden
+                      />
+                    )}
+                  </Link>
+                );
+              })}
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               {company?.phone && (
                 <>
                   <a
                     href={telHref(company.phone)}
-                    className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-mute transition-colors hover:text-chalk xl:flex"
+                    className="hidden min-h-10 items-center gap-2 text-[13px] font-semibold text-ink transition-colors hover:text-link xl:flex"
                   >
-                    <Phone className="h-3.5 w-3.5" />
-                    {company.phone}
+                    <Phone className="h-3.5 w-3.5 text-link" />
+                    <span className="tabular">{company.phone}</span>
                   </a>
-                  <span className="hidden h-5 w-px bg-line xl:block" />
+                  <span className="hidden h-5 w-px bg-rule xl:block" aria-hidden />
                 </>
               )}
               <Link
@@ -211,7 +212,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                 aria-label="Open menu"
                 aria-expanded={mobile}
                 aria-controls="mobile-menu"
-                className="flex h-11 w-11 items-center justify-center border border-line text-chalk transition-colors hover:border-signal hover:text-signal lg:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-chip border border-rule bg-surface text-ink transition-colors hover:border-ink hover:bg-paper lg:hidden"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -224,61 +225,68 @@ export function SiteHeader({ company, categories, products }: Props) {
             inert={!mega}
             onMouseEnter={openMega}
             onMouseLeave={scheduleClose}
-            className={`absolute inset-x-0 top-full hidden max-h-[calc(100dvh-84px)] overflow-y-auto overscroll-contain border-b border-line bg-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.95)] transition-[opacity,transform] duration-300 lg:block ${
+            className={`absolute inset-x-0 top-full hidden max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-b border-rule bg-surface shadow-[0_28px_48px_-30px_rgba(18,35,46,0.4)] transition-[opacity,transform] duration-200 lg:block ${
               mega
                 ? "pointer-events-auto translate-y-0 opacity-100"
-                : "pointer-events-none -translate-y-2 opacity-0"
+                : "pointer-events-none -translate-y-1 opacity-0"
             }`}
           >
             {categories.length === 0 || products.length === 0 ? (
               <div className="shell py-10">
-                <p className="font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase">
+                <p className="text-[14px] text-muted">
                   The product catalogue is temporarily unavailable.{" "}
-                  <Link href="/products" className="text-signal underline underline-offset-4">
+                  <Link
+                    href="/products"
+                    className="text-link underline underline-offset-4 hover:text-link-deep"
+                  >
                     Open products
                   </Link>
                 </p>
               </div>
             ) : (
               <>
-                <div className="shell grid grid-cols-12 gap-10 py-10">
+                <div className="shell grid grid-cols-12 gap-10 py-9">
                   <div className="col-span-8 grid grid-cols-3 gap-8">
-                    {categories.map((category) => (
-                      <div key={category.id}>
-                        <p className="eyebrow border-b border-line pb-3">
-                          {String(category.sortIndex + 1).padStart(2, "0")} — {category.name}
-                        </p>
-                        <ul className="mt-4 space-y-0.5">
-                          {products
-                            .filter((product) => product.category.slug === category.slug)
-                            .map((product) => (
+                    {categories.map((category) => {
+                      const items = products.filter(
+                        (product) => product.category.slug === category.slug,
+                      );
+                      return (
+                        <div key={category.id}>
+                          <Link
+                            href={`/products?category=${category.slug}`}
+                            className="flex items-baseline justify-between gap-2 border-b border-rule pb-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase transition-colors hover:text-link"
+                          >
+                            {category.name}
+                            <span className="font-mono text-[11px] font-medium text-muted-2 tabular">
+                              {items.length}
+                            </span>
+                          </Link>
+                          <ul className="mt-2.5 space-y-0.5">
+                            {items.map((product) => (
                               <li key={product.slug}>
                                 <Link
                                   href={`/products/${product.slug}`}
                                   onMouseEnter={() => setPreview(product)}
                                   onFocus={() => setPreview(product)}
-                                  className="group flex items-center justify-between gap-3 py-2 text-[14.5px] text-chalk/80 transition-colors hover:text-chalk"
+                                  className="group flex items-center justify-between gap-3 rounded-chip px-2 py-2 text-[14px] leading-snug font-medium text-muted transition-colors hover:bg-paper hover:text-link-deep"
                                 >
-                                  <span className="flex items-baseline gap-2.5">
-                                    <span className="font-mono text-[10px] text-mute-2">
-                                      {String(product.sortIndex).padStart(2, "0")}
-                                    </span>
-                                    {product.name}
-                                  </span>
-                                  <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 text-signal opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                                  {product.name}
+                                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-link opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
                                 </Link>
                               </li>
                             ))}
-                        </ul>
-                      </div>
-                    ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
                   </div>
 
-                  <div className="col-span-4 border-l border-line pl-8">
+                  <div className="col-span-4 border-l border-rule pl-8">
                     {preview && (
                       <Link href={`/products/${preview.slug}`} className="group block">
                         <div
-                          className={`plate plate-ticks aspect-[16/11] w-full ${
+                          className={`plate aspect-[16/11] w-full ${
                             preview.imageTone === "dark" ? "plate--dark" : ""
                           }`}
                         >
@@ -287,30 +295,30 @@ export function SiteHeader({ company, categories, products }: Props) {
                             alt={preview.name}
                             fill
                             sizes="320px"
-                            className="object-contain p-5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                            className="object-contain p-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                           />
                         </div>
-                        <p className="mt-4 font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
-                          {String(preview.sortIndex).padStart(2, "0")} / {preview.name}
+                        <p className="mt-3.5 text-[15px] font-bold tracking-[-0.01em] text-ink [font-stretch:106%] group-hover:text-link-deep">
+                          {preview.name}
                         </p>
-                        <p className="mt-2 text-[13.5px] leading-relaxed text-mute">
+                        <p className="mt-1 text-[13px] leading-snug font-semibold text-signal-ink">
                           {preview.tagline}
+                        </p>
+                        <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                          {preview.summary}
                         </p>
                       </Link>
                     )}
                   </div>
                 </div>
 
-                <div className="shell flex items-center justify-between border-t border-line py-4">
-                  <Link
-                    href="/products"
-                    className="link-swipe font-mono text-[10.5px] tracking-[0.18em] text-chalk uppercase"
-                  >
+                <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule py-4">
+                  <Link href="/products" className="link-action">
                     All {products.length} product families
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
-                  <p className="font-mono text-[10.5px] tracking-[0.18em] text-mute-2 uppercase">
-                    Custom formulations available
+                  <p className="text-[13px] text-muted">
+                    Custom grain, grit and bond formulations available.
                   </p>
                 </div>
               </>
@@ -322,7 +330,7 @@ export function SiteHeader({ company, categories, products }: Props) {
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-[80] flex flex-col bg-ink transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[80] flex flex-col bg-surface transition-opacity duration-200 lg:hidden ${
           mobile ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!mobile}
@@ -331,64 +339,94 @@ export function SiteHeader({ company, categories, products }: Props) {
         aria-modal="true"
         aria-label="Menu"
       >
-        <div className="shell flex h-[72px] shrink-0 items-center justify-between border-b border-line">
+        <div className="shell flex h-[72px] shrink-0 items-center justify-between border-b border-rule">
           <Logo />
           <button
             ref={menuClose}
             type="button"
             onClick={() => setMobile(false)}
             aria-label="Close menu"
-            className="flex h-11 w-11 items-center justify-center border border-line text-chalk"
+            className="flex h-11 w-11 items-center justify-center rounded-chip border border-rule bg-surface text-ink transition-colors hover:border-ink hover:bg-paper"
           >
             <Close className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="shell flex-1 overflow-y-auto py-6">
+        <div className="shell flex-1 overflow-y-auto py-5">
           <nav aria-label="Mobile">
-            <details className="group border-b border-line">
-              <summary className="flex cursor-pointer list-none items-center justify-between py-5 [&::-webkit-details-marker]:hidden">
-                <span className="font-mono text-[12px] tracking-[0.18em] text-chalk uppercase">
+            <details className="group border-b border-rule">
+              <summary className="flex list-none items-center justify-between py-4 [&::-webkit-details-marker]:hidden">
+                <span className="text-[15px] font-semibold tracking-[0.06em] text-ink uppercase">
                   Products
                 </span>
-                <Plus className="h-4 w-4 text-mute transition-transform duration-300 group-open:rotate-45" />
+                <Plus className="h-4 w-4 text-muted transition-transform duration-300 group-open:rotate-45" />
               </summary>
-              <ul className="pb-4">
+              <div className="pb-4">
                 {products.length === 0 ? (
-                  <li className="py-2.5 text-[13px] text-mute">
+                  <p className="py-2 text-[14px] text-muted">
                     The product catalogue is temporarily unavailable.
-                  </li>
+                  </p>
                 ) : (
-                  products.map((product) => (
-                    <li key={product.slug}>
-                      <Link
-                        href={`/products/${product.slug}`}
-                        className="flex items-baseline gap-3 py-2.5 text-[15px] text-chalk/80"
-                      >
-                        <span className="font-mono text-[10px] text-mute-2">
-                          {String(product.sortIndex).padStart(2, "0")}
-                        </span>
-                        {product.name}
-                      </Link>
-                    </li>
-                  ))
+                  <div className="space-y-4">
+                    {categories.map((category) => {
+                      const items = products.filter(
+                        (product) => product.category.slug === category.slug,
+                      );
+                      if (items.length === 0) return null;
+                      return (
+                        <div key={category.id}>
+                          <Link
+                            href={`/products?category=${category.slug}`}
+                            className="flex items-center justify-between gap-2 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-muted-2 uppercase"
+                          >
+                            {category.name}
+                            <span className="font-mono text-[11px] font-medium tabular">
+                              {items.length}
+                            </span>
+                          </Link>
+                          <ul>
+                            {items.map((product) => (
+                              <li key={product.slug}>
+                                <Link
+                                  href={`/products/${product.slug}`}
+                                  className="block py-2 text-[15px] text-ink"
+                                >
+                                  {product.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                    {categories.length === 0 &&
+                      products.map((product) => (
+                        <Link
+                          key={product.slug}
+                          href={`/products/${product.slug}`}
+                          className="block py-2 text-[15px] text-ink"
+                        >
+                          {product.name}
+                        </Link>
+                      ))}
+                  </div>
                 )}
-              </ul>
+              </div>
             </details>
 
             {nav.slice(1).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex items-center justify-between border-b border-line py-5 font-mono text-[12px] tracking-[0.18em] text-chalk uppercase"
+                className="flex items-center justify-between border-b border-rule py-4 text-[15px] font-semibold tracking-[0.06em] text-ink uppercase"
               >
                 {item.label}
-                <ArrowUpRight className="h-4 w-4 text-mute" />
+                <ArrowUpRight className="h-4 w-4 text-muted-2" />
               </Link>
             ))}
           </nav>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-7 space-y-3">
             <Link href="/contact" className="btn btn--signal w-full">
               Get a quote
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -396,14 +434,14 @@ export function SiteHeader({ company, categories, products }: Props) {
             {company?.phone || company?.whatsapp ? (
               <div className="grid grid-cols-2 gap-3">
                 {company?.phone && (
-                  <a href={telHref(company.phone)} className="btn btn--ghost h-12 px-4">
+                  <a href={telHref(company.phone)} className="btn btn--outline h-12 px-4">
                     Call us
                   </a>
                 )}
                 {company?.whatsapp && (
                   <a
                     href={company.whatsapp}
-                    className="btn btn--ghost h-12 px-4"
+                    className="btn btn--outline h-12 px-4"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -414,15 +452,15 @@ export function SiteHeader({ company, categories, products }: Props) {
             ) : null}
           </div>
 
-          <div className="mt-10 border-t border-line pt-6">
-            <p className="eyebrow">{shortName}</p>
-            <p className="mt-3 text-[13px] leading-relaxed text-mute">
+          <div className="mt-9 border-t border-rule pt-6">
+            <p className="label text-muted-2">{shortName}</p>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted">
               {company?.address ?? address.full}
             </p>
             {company?.email && (
               <a
                 href={mailtoHref(company.email)}
-                className="mt-3 inline-block text-[13px] text-chalk underline decoration-line underline-offset-4"
+                className="mt-3 inline-block text-[14px] font-medium text-link underline underline-offset-4 hover:text-link-deep"
               >
                 {company.email}
               </a>

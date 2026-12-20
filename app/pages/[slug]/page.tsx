@@ -66,11 +66,11 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
     }
 
     return (
-      <section className="relative isolate border-b border-line bg-ink pt-[72px] md:pt-[84px]">
-        <div className="shell py-16 md:py-24">
+      <section className="border-b border-rule bg-paper">
+        <div className="shell py-14 md:py-20">
           <ApiErrorState title="This page is unavailable." message={result.message} />
           <div className="mt-8">
-            <Link href="/" className="btn btn--ghost">
+            <Link href="/" className="btn btn--outline">
               Back to home
               <ArrowUpRight className="h-4 w-4" />
             </Link>
@@ -89,7 +89,6 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
   return (
     <>
       <PageHero
-        eyebrow="Information"
         title={page.title}
         breadcrumb={[
           { label: "Home", href: "/" },
@@ -97,11 +96,11 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
         ]}
       />
 
-      <section className="band-paper relative border-b border-line">
-        <div className="shell py-16 md:py-24">
-          <div className="max-w-2xl">
+      <section className="border-b border-rule bg-paper">
+        <div className="shell py-14 md:py-20">
+          <div className="max-w-[62ch]">
             {paragraphs.length > 0 ? (
-              <div className="prose-copy space-y-5 text-[15px] leading-[1.8] text-chalk/85">
+              <div className="prose-copy space-y-5 text-[16px] leading-[1.75] text-ink">
                 {paragraphs.map((paragraph, index) => (
                   <p key={`${index}-${paragraph.slice(0, 24)}`} className="whitespace-pre-line">
                     {paragraph}
@@ -109,17 +108,17 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
                 ))}
               </div>
             ) : (
-              <p className="text-[15px] leading-relaxed text-mute">
+              <p className="text-[16px] leading-relaxed text-muted">
                 This page has no content yet.
               </p>
             )}
 
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/products" className="btn btn--ghost">
+              <Link href="/products" className="btn btn--outline">
                 Browse the range
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <Link href="/contact" className="btn btn--ghost">
+              <Link href="/contact" className="btn btn--outline">
                 Contact the sales desk
               </Link>
             </div>
@@ -128,7 +127,6 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
       </section>
 
       <CtaBand
-        eyebrow="Next step"
         title="Tell us what you are grinding."
         primary={{ label: "Start an enquiry", href: "/contact" }}
       />
@@ -140,8 +138,8 @@ export default function ContentPage(props: PageProps<"/pages/[slug]">) {
   return (
     <Suspense
       fallback={
-        <section className="relative isolate border-b border-line bg-ink pt-[72px] md:pt-[84px]">
-          <div className="shell py-16 md:py-24">
+        <section className="border-b border-rule bg-paper">
+          <div className="shell py-14 md:py-20">
             <ApiLoading label="Loading page…" />
           </div>
         </section>

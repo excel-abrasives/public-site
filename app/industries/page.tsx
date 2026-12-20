@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ApiErrorState } from "@/components/api-error";
@@ -26,11 +27,9 @@ export default async function IndustriesPage() {
   return (
     <>
       <PageHero
-        eyebrow={`Industries — ${industriesResult.ok ? industries.length : "—"} served`}
         title={
           <>
-            Where the tolerance is{" "}
-            <span className="text-signal">decided</span>.
+            Where the tolerance is <span className="mark">decided</span>.
           </>
         }
         body="The same abrasive behaves differently in a cylinder bore, a bearing race and a granite slab. These are the industries we have specified for, most of them for decades."
@@ -40,29 +39,41 @@ export default async function IndustriesPage() {
             value: industriesResult.ok ? String(industries.length) : "—",
           },
           { label: "Product families", value: productsResult.ok ? String(products.length) : "—" },
-          { label: "Manufactured in", value: "Faridabad, India" },
           { label: "Custom builds", value: "To drawing" },
         ]}
       />
 
-      <section className="band-paper relative border-b border-line">
-        <div className="shell py-16 md:py-24">
+      <section className="border-b border-rule bg-paper">
+        <div className="shell py-12 md:py-16">
           {!industriesResult.ok ? (
-            <ApiErrorState tone="paper" message={industriesResult.message} />
+            <ApiErrorState message={industriesResult.message} />
           ) : (
-            <ul className="border-t border-line">
+            <ul className="border-t border-rule">
               {industries.map((industry) => (
-                <li key={industry.slug} id={industry.slug} className="scroll-mt-28 border-b border-line">
-                  <div className="group grid gap-2 px-1 py-5 transition-colors duration-300 hover:bg-panel/60 sm:grid-cols-[1fr_1.1fr] sm:items-baseline sm:gap-8 sm:px-3">
-                    <h2 className="text-[15px] font-medium text-chalk transition-colors group-hover:text-signal">
-                      {industry.name}
-                    </h2>
-                    <div>
-                      <p className="text-[13px] leading-relaxed text-mute">
+                <li
+                  key={industry.slug}
+                  id={industry.slug}
+                  className="scroll-mt-24 border-b border-rule py-8 md:py-10"
+                >
+                  <div className="grid items-start gap-5 md:grid-cols-12 md:gap-8">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-card border border-rule bg-surface-2 md:col-span-4 md:aspect-[4/3]">
+                      <Image
+                        src={industry.image}
+                        alt={industry.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="md:col-span-8">
+                      <h2 className="text-[clamp(1.3rem,2vw,1.75rem)] leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:108%]">
+                        {industry.name}
+                      </h2>
+                      <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-muted">
                         {industry.description}
                       </p>
                       {industry.productSlugs.length > 0 && (
-                        <div className="mt-3 flex flex-wrap gap-2">
+                        <div className="mt-4 flex flex-wrap gap-2">
                           {industry.productSlugs.map((slug) => {
                             const product = productBySlug.get(slug);
                             if (!product) return null;
@@ -70,7 +81,7 @@ export default async function IndustriesPage() {
                               <Link
                                 key={slug}
                                 href={`/products/${slug}`}
-                                className="inline-flex min-h-8 items-center border border-line px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-mute-2 uppercase transition-colors hover:border-chalk/50 hover:text-chalk"
+                                className="inline-flex min-h-9 items-center rounded-chip border border-rule bg-surface px-3 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
                               >
                                 {product.name}
                               </Link>
@@ -85,11 +96,8 @@ export default async function IndustriesPage() {
             </ul>
           )}
 
-          <div className="mt-10">
-            <Link
-              href="/contact"
-              className="inline-flex min-h-8 items-center gap-2 font-mono text-[10.5px] tracking-[0.18em] text-signal uppercase"
-            >
+          <div className="mt-8">
+            <Link href="/contact" className="link-action">
               Your industry not listed? Talk to an engineer
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -98,7 +106,6 @@ export default async function IndustriesPage() {
       </section>
 
       <CtaBand
-        eyebrow="Request a specification"
         title="Tell us what you are grinding."
         primary={{ label: "Start an enquiry", href: "/contact" }}
       />

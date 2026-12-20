@@ -1,51 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces */
-  --color-ink: #0e0f13;
-  --color-ink-2: #14151b;
-  --color-panel: #1b1c23;
-  --color-panel-2: #23242c;
-  --color-line: #32333d;
+  /* Daylight factory — ground and surfaces */
+  --color-paper: #f6f7f4;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8ece8;
+  --color-rule: #d2d8d4;
 
-  /* Light surfaces */
-  --color-paper: #f0f0e9;
-  --color-paper-2: #e6e7dd;
-  --color-paper-line: #c9cabf;
-  --color-ink-paper: #121216;
-  --color-mute-paper: #57584f;
-
-  /* Type */
-  --color-chalk: #f6f6f1;
-  --color-mute: #a8a89f;
-  --color-mute-2: #808079;
+  /* Ink and text */
+  --color-ink: #12232e;
+  --color-ink-2: #0d1a22;
+  --color-muted: #4b5b66;
+  --color-muted-2: #62727d;
+  --color-chalk: #f4f7f4;
 
   /* Brand */
-  --color-signal: #fff41f;
-  --color-signal-bright: #fff41f;
-  --color-signal-ink: #6a6000;
-  --color-signal-deep: #e8dc00;
+  --color-signal: #ffe100;
+  --color-signal-deep: #f2d400;
+  --color-signal-ink: #6b5a00;
 
-  /* Validation */
-  --color-danger: #ff8a6a;
-  --color-danger-ink: #b0300f;
+  /* Functional accents */
+  --color-link: #1c5d8c;
+  --color-link-deep: #144667;
+  --color-danger: #b42318;
+  --color-success: #1d6b3a;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 4px;
+  --radius-chip: 3px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   * {
-    border-color: var(--color-line);
+    border-color: var(--color-rule);
   }
 
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 96px;
-    scrollbar-color: #3a3a42 var(--color-ink);
+    scrollbar-color: #aab5b8 var(--color-paper);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -55,11 +53,14 @@
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-chalk);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-weight: 400;
     overflow-x: hidden;
     font-synthesis-weight: none;
+    caret-color: var(--color-link);
+    accent-color: var(--color-link);
   }
 
   ::selection {
@@ -68,7 +69,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--focus-ring, var(--color-link));
     outline-offset: 3px;
   }
 
@@ -79,7 +80,8 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  blockquote {
     text-wrap: pretty;
   }
 
@@ -89,6 +91,10 @@
   button {
     font: inherit;
     color: inherit;
+  }
+
+  summary {
+    cursor: pointer;
   }
 }
 
@@ -115,8 +121,9 @@
   }
 }
 
-.rule {
-  border-top: 1px solid var(--color-line);
+.on-dark {
+  --focus-ring: var(--color-signal);
+  color-scheme: dark;
 }
 
 /* ------------------------------------------------------------------ *
@@ -124,89 +131,65 @@
  * ------------------------------------------------------------------ */
 
 .display {
-  font-weight: 700;
-  letter-spacing: -0.038em;
-  line-height: 0.92;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.028em;
+  line-height: 0.96;
+  overflow-wrap: break-word;
 }
 
 .h1 {
-  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  font-size: clamp(2.15rem, 5.6vw, 5.5rem);
 }
 
 .h2 {
-  font-size: clamp(1.95rem, 4.1vw, 3.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.032em;
-  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  font-weight: 800;
+  font-stretch: 115%;
 }
 
 .h3 {
-  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-size: clamp(1.22rem, 1.9vw, 1.62rem);
   line-height: 1.14;
-  letter-spacing: -0.022em;
-  font-weight: 600;
-}
-
-.h4 {
-  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
-  line-height: 1.3;
-  letter-spacing: -0.012em;
-  font-weight: 600;
+  letter-spacing: -0.018em;
+  font-weight: 700;
+  font-stretch: 108%;
 }
 
 @layer components {
-  /* Typography classes that set a colour live in the components layer so a
-     Tailwind utility on the same element (for example text-mute-paper or
-     text-signal) can override it on light and dark bands alike. */
   .lede {
-    font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+    font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
     line-height: 1.65;
-    color: var(--color-mute);
+    color: var(--color-muted);
+    max-width: 68ch;
   }
 
   .body-copy {
     font-size: 1rem;
-    line-height: 1.75;
-    color: var(--color-mute);
+    line-height: 1.72;
+    color: var(--color-muted);
+    max-width: 70ch;
   }
 
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+  .label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
     text-transform: uppercase;
-    color: var(--color-mute-2);
   }
 
-  .eyebrow--signal {
-    color: var(--color-signal);
+  .mark {
+    background: var(--color-signal);
+    color: var(--color-ink);
+    padding-inline: 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
-}
-
-/* The footer sits on pure ink, so its small caps get a lift. */
-.site-footer .eyebrow {
-  color: rgb(246 246 241 / 0.62);
-}
-
-/* Oversized sign-off wordmark: full brand yellow, softened toward the
-   baseline so it never competes with the CTA band directly above it. It is
-   sized in container units so the name always spans the shell edge to edge,
-   whatever the viewport. */
-.footer-wordmark-wrap {
-  container-type: inline-size;
-}
-
-.footer-wordmark {
-  color: var(--color-signal-bright);
-  font-size: 10.9cqw;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 62%,
-    rgb(0 0 0 / 0.3) 100%
-  );
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgb(0 0 0 / 0.3) 100%);
 }
 
 .tabular {
@@ -214,97 +197,106 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Texture
+ * Buttons and links
  * ------------------------------------------------------------------ */
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 92px 92px;
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding-inline: 22px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-chip);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.22s var(--ease-out-expo),
+      color 0.22s var(--ease-out-expo),
+      border-color 0.22s var(--ease-out-expo),
+      box-shadow 0.22s var(--ease-out-expo),
+      transform 0.22s var(--ease-out-expo);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+  }
+
+  .btn--signal {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  .btn--signal:hover:not(:disabled) {
+    background: var(--color-signal-deep);
+    box-shadow: 0 8px 18px -12px rgb(18 35 46 / 0.55);
+  }
+
+  .btn--ink {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+
+  .btn--ink:hover:not(:disabled) {
+    background: var(--color-ink-2);
+    box-shadow: 0 8px 18px -12px rgb(18 35 46 / 0.55);
+  }
+
+  .btn--outline {
+    border-color: rgb(18 35 46 / 0.28);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .btn--outline:hover:not(:disabled) {
+    border-color: var(--color-ink);
+    box-shadow: 0 8px 18px -12px rgb(18 35 46 / 0.4);
+  }
+
+  .btn__arrow {
+    transition: transform 0.28s var(--ease-out-expo);
+  }
+
+  .btn:hover:not(:disabled) .btn__arrow {
+    transform: translateX(3px);
+  }
 }
 
-.grid-bg--paper {
-  background-image:
-    linear-gradient(to right, rgb(16 16 20 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(16 16 20 / 0.045) 1px, transparent 1px);
-  background-size: 92px 92px;
+.link-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
 }
 
-/* ------------------------------------------------------------------ *
- * Light bands
- *
- * Sections marked .band-paper flip the surface, line and type tokens for
- * everything inside them, so existing utilities (text-chalk, text-mute,
- * border-line, bg-panel…) read correctly on paper without duplicating
- * markup. Brand yellow stays full-strength as a fill; as text on paper it
- * drops to a dark gold so small labels keep their contrast.
- * ------------------------------------------------------------------ */
-
-.band-paper,
-.band-paper-2 {
-  --color-panel: #ffffff;
-  --color-panel-2: #f7f7f1;
-  --color-line: #c9cabf;
-  --color-chalk: #141419;
-  --color-mute: #4b4c44;
-  --color-mute-2: #64655b;
-  --color-signal: var(--color-signal-ink);
-  --color-danger: var(--color-danger-ink);
-
-  background-color: var(--color-paper);
-  color: var(--color-chalk);
-  color-scheme: light;
-}
-
-.band-paper-2 {
-  background-color: var(--color-paper-2);
-}
-
-.band-paper .grid-bg,
-.band-paper-2 .grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(16 16 20 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(16 16 20 / 0.05) 1px, transparent 1px);
-}
-
-/* Yellow used as a fill keeps its full brightness on paper. */
-.band-paper .bg-signal,
-.band-paper-2 .bg-signal {
-  background-color: var(--color-signal-bright);
-}
-
-.band-paper .btn--signal,
-.band-paper-2 .btn--signal {
-  background-color: var(--color-signal-bright);
-  color: #0e0f13;
-}
-
-.band-paper .btn--signal:hover,
-.band-paper-2 .btn--signal:hover {
-  background-color: #fff9b8;
-}
-
-.band-paper .btn--ghost,
-.band-paper-2 .btn--ghost {
-  border-color: rgb(16 16 20 / 0.22);
-  color: var(--color-chalk);
-}
-
-.band-paper .btn--ghost:hover,
-.band-paper-2 .btn--ghost:hover {
-  border-color: var(--color-chalk);
-  color: var(--color-chalk);
-}
-
-.noise::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.32;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+.link-action:hover {
+  color: var(--color-link-deep);
+  text-decoration-color: currentColor;
 }
 
 /* ------------------------------------------------------------------ *
@@ -314,236 +306,36 @@
 .plate {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(120% 100% at 50% 0%, #fbfbf6 0%, #ecece5 62%, #dedfd6 100%);
-}
-
-.plate--flat {
-  background: #ecece5;
-}
-
-.plate--dark {
-  background:
-    radial-gradient(120% 100% at 50% 0%, #141419 0%, #0d0d11 55%, #09090d 100%);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }
 
 .plate img {
   mix-blend-mode: multiply;
 }
 
-.plate--dark img {
-  mix-blend-mode: normal;
-  -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 68%, transparent 100%);
-}
-
-/* Fully photographic frame — no multiply, keeps the original backdrop */
 .plate--photo img {
   mix-blend-mode: normal;
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 
-.plate--dark.plate-ticks::before,
-.plate--dark.plate-ticks::after {
-  border-color: rgb(255 255 255 / 0.22);
+.plate--dark {
+  border-color: rgb(244 247 244 / 0.14);
+  background: var(--color-ink-2);
 }
 
-/* Soft-edged photographic figure that dissolves into a light band */
-.fade-edges {
-  -webkit-mask-image: radial-gradient(80% 84% at 50% 55%, #000 48%, transparent 100%);
-  mask-image: radial-gradient(80% 84% at 50% 55%, #000 48%, transparent 100%);
-}
-
-.plate-ticks::before,
-.plate-ticks::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 1px solid rgb(16 16 20 / 0.28);
-  z-index: 2;
-}
-
-.plate-ticks::before {
-  top: 14px;
-  left: 14px;
-  border-right: 0;
-  border-bottom: 0;
-}
-
-.plate-ticks::after {
-  bottom: 14px;
-  right: 14px;
-  border-left: 0;
-  border-top: 0;
+.plate--dark img {
+  mix-blend-mode: normal;
 }
 
 /* ------------------------------------------------------------------ *
- * Buttons
+ * Motion — one authored entrance, visible by default
  * ------------------------------------------------------------------ */
 
-@layer components {
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    height: 52px;
-    padding-inline: 26px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition:
-      background-color 0.25s var(--ease-out-expo),
-      color 0.25s var(--ease-out-expo),
-      border-color 0.25s var(--ease-out-expo),
-      transform 0.25s var(--ease-out-expo);
-  }
-
-  .btn:active {
-    transform: translateY(1px);
-  }
-
-  .btn--signal {
-    background: var(--color-signal);
-    color: var(--color-ink);
-  }
-
-  .btn--signal:hover {
-    background: #fffbe0;
-  }
-
-  .btn--ghost {
-    border: 1px solid rgb(255 255 255 / 0.22);
-    color: var(--color-chalk);
-  }
-
-  .btn--ghost:hover {
-    border-color: var(--color-signal);
-    color: var(--color-signal);
-  }
-
-  .btn--ink {
-    background: var(--color-ink);
-    color: var(--color-chalk);
-  }
-
-  .btn--ink:hover {
-    background: #1c1c22;
-  }
-
-  .btn__arrow {
-    transition: transform 0.3s var(--ease-out-expo);
-  }
-
-  .btn:hover .btn__arrow {
-    transform: translateX(4px);
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Links
- * ------------------------------------------------------------------ */
-
-.link-swipe {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.link-swipe::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s var(--ease-out-expo);
-}
-
-.link-swipe:hover::after {
-  transform: scaleX(1);
-}
-
-/* ------------------------------------------------------------------ *
- * Marquee
- * ------------------------------------------------------------------ */
-
-.marquee {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  width: max-content;
-  flex-shrink: 0;
-  animation: marquee-slide var(--marquee-duration, 42s) linear infinite;
-}
-
-.marquee__group {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.marquee--reverse .marquee__track {
-  animation-direction: reverse;
-}
-
-/* No edge fade: keeps descendants able to blend with the page background */
-.marquee--plain {
-  mask-image: none;
-}
-
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    animation: none;
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Scroll-driven reveals (progressive enhancement, no JS)
- * ------------------------------------------------------------------ */
-
-.reveal {
-  --reveal-distance: 26px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-rise 0.9s var(--ease-out-expo) both;
-      animation-timeline: view();
-      animation-range: entry 2% cover 24%;
-    }
-  }
-}
-
-@keyframes reveal-rise {
+@keyframes enter-rise {
   from {
     opacity: 0;
-    transform: translateY(var(--reveal-distance));
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -551,42 +343,25 @@
   }
 }
 
-/* Scroll progress bar */
-.scroll-progress {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  z-index: 70;
-  height: 2px;
-  background: var(--color-signal);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress {
-      animation: grow-x linear both;
-      animation-timeline: scroll(root block);
-    }
+  .enter {
+    animation: enter-rise 0.7s var(--ease-out-expo) both;
   }
-}
 
-@keyframes grow-x {
-  to {
-    transform: scaleX(1);
+  .enter-delay {
+    animation-delay: 0.1s;
   }
 }
 
 /* ------------------------------------------------------------------ *
- * Spec tables
+ * Specification tables
  * ------------------------------------------------------------------ */
 
 .spec-scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
+  scrollbar-color: #b7c2c5 var(--color-surface-2);
 }
 
 .spec-table {
@@ -600,46 +375,50 @@
 }
 
 .spec-table th {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--color-mute-paper);
   padding: 12px 16px;
-  border-bottom: 1px solid var(--color-ink-paper);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-surface-2);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--color-muted);
   white-space: nowrap;
 }
 
 .spec-table td {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--color-paper-line);
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: var(--color-ink-paper);
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink);
   vertical-align: top;
 }
 
+.spec-table td:not(:first-child) {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
 .spec-table tbody tr {
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
 .spec-table tbody tr:hover {
-  background: #f7f8ef;
+  background: var(--color-paper);
+}
+
+.spec-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .spec-table td:first-child {
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.spec-table--tight td,
-.spec-table--tight th {
-  padding-block: 10px;
-}
-
-/* Wide reference tables get room on desktop; on phones the first column
-   wraps and the value cells stay on one line. */
 @media (min-width: 768px) {
   .spec-table {
     min-width: 560px;
@@ -649,8 +428,7 @@
 @media (max-width: 767px) {
   .spec-table th {
     padding: 10px;
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
     white-space: normal;
   }
 
@@ -659,27 +437,19 @@
     font-size: 13px;
   }
 
-  /* Keep specification values on one line; only the descriptive first
-     column wraps. The table scrolls sideways if it gets too wide. */
   .spec-table td:not(:first-child) {
     white-space: nowrap;
   }
 }
 
-/* Formula / reference numerals */
-.ref {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  color: var(--color-mute-2);
-}
+/* ------------------------------------------------------------------ *
+ * Prose and utilities
+ * ------------------------------------------------------------------ */
 
-/* Vertical rhythm between prose blocks */
 .prose-copy > * + * {
   margin-top: 1.1em;
 }
 
-/* Hide scrollbar on horizontal chip rails */
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -688,11 +458,14 @@
   display: none;
 }
 
-/* Focus ring inside dark plates */
-.on-paper a:focus-visible,
-.on-paper button:focus-visible,
-.on-paper input:focus-visible,
-.on-paper textarea:focus-visible,
-.on-paper select:focus-visible {
-  outline-color: var(--color-ink-paper);
+.footer-wordmark-wrap {
+  container-type: inline-size;
+}
+
+.footer-wordmark {
+  color: var(--color-signal);
+  font-size: 9.8cqw;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }

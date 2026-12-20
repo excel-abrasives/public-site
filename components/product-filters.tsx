@@ -99,8 +99,8 @@ export function ProductFilters({
           className="block h-0 scroll-mt-28"
         />
       ))}
-      <div className="flex flex-col gap-5 border-y border-line py-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
+      <div className="flex flex-col gap-4 border-y border-rule py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5">
           {filters.map((filter) => {
             const isActive =
               filter.id === "all" ? activeCategory === "all" : activeCategory === filter.id;
@@ -110,15 +110,19 @@ export function ProductFilters({
                 type="button"
                 onClick={() => selectCategory(filter.id)}
                 aria-pressed={isActive}
-                className={`flex h-10 shrink-0 items-center gap-2 border px-4 font-mono text-[10.5px] tracking-[0.16em] uppercase transition-colors duration-300 ${
+                className={`flex h-10 shrink-0 items-center gap-2 rounded-chip border px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200 ${
                   isActive
-                    ? "border-signal bg-signal text-ink"
-                    : "border-line text-mute hover:border-chalk/40 hover:text-chalk"
+                    ? "border-ink/15 bg-signal text-ink"
+                    : "border-rule bg-surface text-muted hover:border-ink/35 hover:text-ink"
                 }`}
               >
                 {filter.label}
-                <span className={`text-[10px] ${isActive ? "text-ink/60" : "text-mute-2"}`}>
-                  {String(filter.count).padStart(2, "0")}
+                <span
+                  className={`font-mono text-[11px] font-medium tabular ${
+                    isActive ? "text-ink/70" : "text-muted-2"
+                  }`}
+                >
+                  {filter.count}
                 </span>
               </button>
             );
@@ -135,27 +139,25 @@ export function ProductFilters({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search families…"
-            className="h-10 w-full border border-line bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-chalk transition-colors placeholder:text-mute-2 focus:border-signal focus:bg-white focus:outline-none"
+            className="h-10 w-full rounded-chip border border-rule bg-surface px-3.5 text-[14px] text-ink transition-colors placeholder:text-muted-2 focus:border-link"
           />
         </div>
       </div>
 
-      <p
-        aria-live="polite"
-        className="mt-4 font-mono text-[10px] tracking-[0.18em] text-mute-2 uppercase"
-      >
-        Showing {String(products.length).padStart(2, "0")} of {totalCount} families
+      <p aria-live="polite" className="mt-4 text-[12px] text-muted">
+        Showing <span className="font-mono font-medium tabular">{products.length}</span> of{" "}
+        <span className="font-mono font-medium tabular">{totalCount}</span> families
         {isPending ? " · updating" : ""}
       </p>
 
       {products.length === 0 ? (
-        <div className="mt-10 border border-line bg-panel/40 px-6 py-16 text-center">
-          <p className="text-[15px] text-chalk">No family matches that search.</p>
-          <p className="mt-2 text-[13px] text-mute">
-            Try &ldquo;honing&rdquo;, &ldquo;diamond&rdquo; or &ldquo;wheel&rdquo; — or tell us
-            what you are grinding and we will specify it.
+        <div className="mt-8 rounded-card border border-rule bg-surface px-6 py-14 text-center">
+          <p className="text-[17px] font-bold text-ink">No family matches that search.</p>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-muted">
+            Try &ldquo;honing&rdquo;, &ldquo;diamond&rdquo; or &ldquo;wheel&rdquo; — or tell
+            us what you are grinding and we will specify it.
           </p>
-          <button type="button" onClick={resetFilters} className="btn btn--ghost mt-6 h-11">
+          <button type="button" onClick={resetFilters} className="btn btn--outline mt-6 h-11">
             Reset filters
           </button>
         </div>
