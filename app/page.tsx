@@ -39,21 +39,41 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="border-b border-rule bg-paper">
-        <div className="shell pt-9 pb-9 md:pt-14 md:pb-12">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-5">
-              <h1 className="h1 display enter text-ink">
-                Abrasives specified for the work.
-              </h1>
+      <section className="relative isolate overflow-hidden border-b border-rule bg-paper">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(600px_600px_at_50%_0%_rgba(18,35,46,0.06))]" aria-hidden />
+        <div className="shell relative pt-12 pb-14 md:pt-20 md:pb-24">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-16 lg:gap-y-0">
+            <div className="lg:col-span-5 xl:col-span-4 order-2 lg:order-1">
+              <figure className="plate relative aspect-square w-full max-w-36 sm:max-w-48 mx-auto mb-8 lg:mb-0 lg:mx-0">
+                <Image
+                  src="/images/sections/diamond-tooling.jpg"
+                  alt="Diamond and CBN tooling produced at the Excel Abrasives plant"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 92vw, 360px"
+                  className="object-cover object-center"
+                />
+                <span className="absolute -inset-0.5 rounded-sm border border-signal/40 pointer-events-none" aria-hidden />
+              </figure>
+            </div>
 
-              <p className="lede mt-6 max-w-xl text-muted">
-                Diamond, CBN, bonded and coated abrasives, specified around your material,
-                machine and finish target — then manufactured in one plant, batch after
-                batch.
+            <div className="lg:col-span-7 xl:col-span-8 order-1 lg:order-2">
+              <p className="label text-signal tracking-[0.14em] uppercase mb-2">
+                Precision abrasives, engineered to the application
               </p>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <h1 className="h1 display mt-2 mb-6 max-w-[15ch] text-ink lg:mb-8 xl:mb-10">
+                Abrasives specified for the{" "}
+                <span className="relative inline-block">
+                  work.
+                  <span className="absolute -bottom-1.5 left-0 h-[3px] w-full bg-signal rounded-sm" aria-hidden />
+                </span>
+              </h1>
+              <p className="lede mb-8 max-w-[62ch] text-muted lg:mb-10 xl:mb-12">
+                Diamond, CBN, bonded and coated abrasives, specified around your
+                material, machine and finish target — then manufactured in one
+                plant, batch after batch.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <Link href="/products" className="btn btn--signal">
                   Explore the range
                   <ArrowRight className="btn__arrow h-4 w-4" />
@@ -64,53 +84,9 @@ export default async function HomePage() {
                 </Link>
               </div>
             </div>
-
-            <figure className="enter enter-delay lg:col-span-7">
-              <div className="plate relative aspect-[16/10] w-full shadow-[0_24px_48px_-38px_rgba(18,35,46,0.45)]">
-                <Image
-                  src="/images/sections/all-products.jpg"
-                  alt="The Excel Abrasives range: bonded wheels, cut-off discs, diamond blades, honing mandrels and finishing products"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-contain p-3 md:p-5"
-                />
-              </div>
-            </figure>
           </div>
-
-          {categories.length > 0 && (
-            <div className="mt-9 grid border-t border-rule sm:grid-cols-3">
-              {categories.map((category) => {
-                const count = products.filter(
-                  (product) => product.category.slug === category.slug,
-                ).length;
-                return (
-                  <Link
-                    key={category.id}
-                    href={`/products?category=${category.slug}`}
-                    className="group flex items-center justify-between gap-4 border-b border-rule py-4 last:border-b-0 sm:border-r sm:border-b-0 sm:px-5 sm:py-5 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"
-                  >
-                    <span className="flex flex-col gap-0.5">
-                      <span className="text-[15px] font-bold tracking-[-0.01em] text-ink [font-stretch:106%] transition-colors group-hover:text-link-deep">
-                        {category.name}
-                      </span>
-                      {!catalogueError && (
-                        <span className="text-[12px] text-muted">
-                          <span className="font-mono font-medium tabular">{count}</span>{" "}
-                          {count === 1 ? "family" : "families"}
-                        </span>
-                      )}
-                    </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-link" />
-                  </Link>
-                );
-              })}
-            </div>
-          )}
         </div>
       </section>
-
       {/* ----------------------------------------------------------- Proof line */}
       <section aria-label="Company at a glance" className="border-b border-rule bg-surface">
         <div className="shell py-4">
