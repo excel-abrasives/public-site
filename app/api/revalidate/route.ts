@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 const ALLOWED_TAG = /^(site|catalogue|products|industries|pages|product:[a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const MAX_TAGS = 10;
@@ -89,9 +89,36 @@ export async function POST(request: Request): Promise<Response> {
     return error(400, "VALIDATION_FAILED", "Invalid revalidation request.", details);
   }
 
+  const errors: Array<{ tag: string; message: string }> = [];
+  const productsPath = tags
+    .filter((tag) => tag.startsWith("product:"))
+    .map((tag) => tag.slice("product:".length));
+  const productSlugs = productsPath.filter((s) => s.length > 0);
+
+  // Expire each cache tag so the next request re-fetches from the backend.
   for (const tag of tags) {
-    revalidateTag(tag, { expire: 0 });
+    try {
+      revalidateTag(tag, { expire: 0 });
+    } catch (err) {
+      errors.push({ tag, message: err instanceof Error ? err.message : String(err) });
+    }
   }
 
-  return json(200, { revalidated: true, tags, now: Date.now() });
+  // Also purge product detail paths so dynamic product pages are evicted even if
+  // a tag match was missed (e.g. a detail page cached without its product:<slug> tag).
+  for (const slug of productSlugs) {
+    try {
+      revalidatePath(`/products/${slug}`);
+    } catch (err) {
+      errors.push({ tag: `product:${slug}`, message: err instanceof Error ? err.message : String(err) });
+    }
+  }
+
+  const ok = errors.length === 0;
+  return json(ok ? 200 : 500, {
+    revalidated: ok,
+    tags,
+    errors: errors.length > 0 ? errors : undefined,
+    now: Date.now(),
+  });
 }
