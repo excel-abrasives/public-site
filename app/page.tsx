@@ -39,41 +39,24 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative isolate overflow-hidden border-b border-rule bg-paper">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(600px_600px_at_50%_0%_rgba(18,35,46,0.06))]" aria-hidden />
-        <div className="shell relative pt-12 pb-14 md:pt-20 md:pb-24">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-16 lg:gap-y-0">
-            <div className="lg:col-span-5 xl:col-span-4 order-2 lg:order-1">
-              <figure className="plate relative aspect-square w-full max-w-36 sm:max-w-48 mx-auto mb-8 lg:mb-0 lg:mx-0">
-                <Image
-                  src="/images/sections/diamond-tooling.jpg"
-                  alt="Diamond and CBN tooling produced at the Excel Abrasives plant"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 92vw, 360px"
-                  className="object-cover object-center"
-                />
-                <span className="absolute -inset-0.5 rounded-sm border border-signal/40 pointer-events-none" aria-hidden />
-              </figure>
-            </div>
-
-            <div className="lg:col-span-7 xl:col-span-8 order-1 lg:order-2">
-              <p className="label text-signal tracking-[0.14em] uppercase mb-2">
-                Precision abrasives, engineered to the application
-              </p>
-              <h1 className="h1 display mt-2 mb-6 max-w-[15ch] text-ink lg:mb-8 xl:mb-10">
+      <section className="border-b border-rule bg-paper">
+        <div className="shell py-12 md:py-20">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-x-16 lg:gap-y-0">
+            <div className="lg:col-span-5 xl:col-span-6">
+              <h1 className="h1 display max-w-[20ch] text-ink">
                 Abrasives specified for the{" "}
                 <span className="relative inline-block">
                   work.
                   <span className="absolute -bottom-1.5 left-0 h-[3px] w-full bg-signal rounded-sm" aria-hidden />
                 </span>
               </h1>
-              <p className="lede mb-8 max-w-[62ch] text-muted lg:mb-10 xl:mb-12">
+              <p className="lede mt-6 max-w-[62ch] text-muted">
+                {company ? company.tagline : "Precision abrasives, engineered to the application."}{" "}
                 Diamond, CBN, bonded and coated abrasives, specified around your
-                material, machine and finish target — then manufactured in one
-                plant, batch after batch.
+                material, machine and finish target — made in one plant in
+                Faridabad, batch after batch.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <Link href="/products" className="btn btn--signal">
                   Explore the range
                   <ArrowRight className="btn__arrow h-4 w-4" />
@@ -83,6 +66,19 @@ export default async function HomePage() {
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
+            </div>
+
+            <div className="lg:col-span-7 xl:col-span-6">
+              <figure className="plate relative aspect-[4/3] w-full overflow-hidden rounded-chip border border-rule bg-surface-2 shadow-[0_24px_48px_-24px_rgba(18,35,46,0.12)]">
+                <Image
+                  src="/images/sections/hero-sparks.jpg"
+                  alt="Grinding sparks at the Excel Abrasives plant, IMT Faridabad"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </figure>
             </div>
           </div>
         </div>
