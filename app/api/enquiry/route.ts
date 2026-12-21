@@ -32,9 +32,27 @@ function jsonError(
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const contentLength = request.headers.get("content-length");
+  if (contentLength !== null) {
+    const length = Number(contentLength);
+    if (Number.isFinite(length) && length > 32768) {
+      return jsonError(413, "PAYLOAD_TOO_LARGE", "Request body is too large.");
+    }
+  }
+
+  let text: string;
+  try {
+    text = await request.text();
+  } catch {
+    return jsonError(400, "VALIDATION_ERROR", "Invalid JSON request body.");
+  }
+  if (text.length > 32768) {
+    return jsonError(413, "PAYLOAD_TOO_LARGE", "Request body is too large.");
+  }
+
   let raw: unknown;
   try {
-    raw = await request.json();
+    raw = JSON.parse(text);
   } catch {
     return jsonError(400, "VALIDATION_ERROR", "Invalid JSON request body.");
   }

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+import { safeRedirectTarget } from "@/lib/redirect";
+
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 
 function apiBase(): string {
@@ -34,12 +36,22 @@ export async function proxy(request: NextRequest) {
 
     const data = (await res.json()) as { toPath?: unknown; statusCode?: unknown };
     if (typeof data.toPath !== "string" || !data.toPath) return NextResponse.next();
+
+    const target = safeRedirectTarget(data.toPath, request.url);
+    if (
+      !target ||
+      target.origin !== request.nextUrl.origin ||
+      !target.pathname.startsWith("/")
+    ) {
+      return NextResponse.next();
+    }
+
     const status =
       typeof data.statusCode === "number" && REDIRECT_STATUSES.has(data.statusCode)
         ? data.statusCode
         : 301;
 
-    return NextResponse.redirect(new URL(data.toPath, request.url), status);
+    return NextResponse.redirect(target, status);
   } catch {
     // API down or timed out: let the page render its own 404/error state.
     return NextResponse.next();

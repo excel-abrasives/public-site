@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { getPage, getRedirect } from "@/lib/api";
+import { safeRedirectTarget } from "@/lib/redirect";
 import { shortName } from "@/lib/site";
 
 export const ensureStatic = "navigation";
@@ -61,7 +62,10 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
   if (!result.ok) {
     if (result.kind === "not-found") {
       const redirectResult = await getRedirect(`/pages/${slug}`);
-      if (redirectResult.ok) redirect(redirectResult.data.toPath);
+      const target = redirectResult.ok
+        ? safeRedirectTarget(redirectResult.data.toPath, "http://localhost")
+        : null;
+      if (target) redirect(`${target.pathname}${target.search}${target.hash}`);
       notFound();
     }
 

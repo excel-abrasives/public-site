@@ -18,6 +18,7 @@ import {
   getSite,
 } from "@/lib/api";
 import { address, shortName } from "@/lib/site";
+import { safeRedirectTarget } from "@/lib/redirect";
 
 export const ensureStatic = "navigation";
 
@@ -76,8 +77,11 @@ async function ProductContent({
   if (!result.ok) {
     if (result.kind === "not-found") {
       const redirectResult = await getRedirect(`/products/${slug}`);
-      if (redirectResult.ok) {
-        redirect(redirectResult.data.toPath);
+      const target = redirectResult.ok
+        ? safeRedirectTarget(redirectResult.data.toPath, "http://localhost")
+        : null;
+      if (target) {
+        redirect(`${target.pathname}${target.search}${target.hash}`);
       }
       notFound();
     }
