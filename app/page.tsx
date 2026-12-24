@@ -130,7 +130,7 @@ export default async function HomePage() {
 
       {/* --------------------------------------------------------------- Range */}
       <section className="flex min-h-[100svh] items-center border-b border-rule bg-surface">
-        <div className="shell w-full py-14 md:py-20">
+        <div className="shell w-full py-10 md:py-12">
           <SectionHeading
             title={
               productsResult.ok
@@ -153,15 +153,14 @@ export default async function HomePage() {
               }
             />
           ) : (
-            <div className="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
+            <div className="mt-7 grid gap-7 lg:grid-cols-3 lg:gap-8">
               {categories.map((category) => {
                 const items = products.filter(
                   (product) => product.category.slug === category.slug,
                 );
                 return (
-                  <div key={category.id} className="glass group flex flex-col rounded-[24px] p-2">
-                    {/* Concentric: outer 24px − 8px padding = inner plate 16px */}
-                    <div className="plate relative aspect-[16/10] w-full">
+                  <div key={category.id} className="group flex flex-col">
+                    <div className="plate relative aspect-[16/9] w-full">
                       <Image
                         src={
                           categoryImages[category.slug] ??
@@ -175,8 +174,8 @@ export default async function HomePage() {
                       />
                     </div>
 
-                    <div className="flex flex-1 flex-col px-3 pt-4 pb-2">
-                      <div className="flex items-baseline justify-between gap-3">
+                    <div className="flex flex-1 flex-col pt-4">
+                      <div className="flex items-baseline justify-between gap-3 border-t border-rule pt-4">
                         <h3 className="h3 text-ink">{category.name}</h3>
                         <span className="text-[12px] whitespace-nowrap text-muted">
                           <span className="font-mono font-medium tabular">{items.length}</span>{" "}
@@ -211,7 +210,7 @@ export default async function HomePage() {
 
       {/* ------------------------------------------------ How we specify */}
       <section className="on-dark flex min-h-[100svh] items-center border-b border-rule bg-ink text-chalk">
-        <div className="shell w-full py-14 md:py-24">
+        <div className="shell w-full py-12 md:py-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <h2 className="h2 display max-w-[16ch] text-chalk">
@@ -246,7 +245,7 @@ export default async function HomePage() {
                 {differentiators.map((item) => (
                   <li
                     key={item.index}
-                    className="grid gap-x-8 gap-y-1.5 border-b border-chalk/15 py-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]"
+                    className="grid gap-x-8 gap-y-1.5 border-b border-chalk/15 py-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]"
                   >
                     <h3 className="text-[17px] leading-snug font-semibold tracking-[-0.01em] text-chalk">
                       {item.title}
@@ -260,7 +259,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="mt-14 border-t border-chalk/15 pt-10">
+          <div className="mt-10 border-t border-chalk/15 pt-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <h3 className="text-[22px] leading-tight font-bold tracking-[-0.018em] text-chalk [font-stretch:110%]">
                 Five steps, no guesswork.
@@ -271,7 +270,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <ol className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="mt-6 grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
               {processSteps.map((step) => (
                 <li key={step.index} className="border-t border-chalk/25 pt-4">
                   <span className="font-mono text-[12px] font-medium text-signal tabular">
@@ -290,8 +289,8 @@ export default async function HomePage() {
 
       {/* ----------------------------------------------------------- Industries */}
       <section id="industries" className="flex min-h-[100svh] items-center border-b border-rule bg-paper">
-        <div className="shell w-full py-14 md:py-24">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="shell w-full py-10 md:py-14">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <h2 className="h2 display max-w-[18ch] text-ink">
               Where the tolerance is decided.
             </h2>
@@ -301,7 +300,7 @@ export default async function HomePage() {
                 granite slab. These are the industries we have specified for, most of them
                 for decades.
               </p>
-              <Link href="/contact" className="link-action mt-4">
+              <Link href="/contact" className="link-action mt-3">
                 Your industry not listed?
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -309,41 +308,43 @@ export default async function HomePage() {
           </div>
 
           {!industriesResult.ok ? (
-            <ApiErrorState className="mt-10" message={industriesResult.message} />
+            <ApiErrorState className="mt-8" message={industriesResult.message} />
           ) : (
-            <ul className="mt-10 grid gap-5 md:grid-cols-2 md:gap-6">
+            <ul className="mt-8 grid gap-x-10 md:grid-cols-2">
               {industries.map((industry) => (
-                <li key={industry.slug} className="group glass rounded-[24px] p-2">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] border border-rule/70 bg-surface-2">
-                    <Image
-                      src={industry.image}
-                      alt={industry.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="px-3 pt-4 pb-3">
-                    <h3 className="text-[20px] leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:108%]">
-                      {industry.name}
-                    </h3>
-                    <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
-                      {industry.description}
-                    </p>
-                    <div className="mt-3.5 flex flex-wrap gap-2">
-                      {industry.productSlugs.map((slug) => {
-                        const product = productBySlug.get(slug);
-                        if (!product) return null;
-                        return (
-                          <Link
-                            key={slug}
-                            href={`/products/${slug}`}
-                            className="glass glass--strong inline-flex min-h-9 items-center rounded-full px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
-                          >
-                            {product.name}
-                          </Link>
-                        );
-                      })}
+                <li key={industry.slug} className="group border-b border-rule">
+                  <div className="flex gap-4 py-3.5">
+                    <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-card border border-rule bg-surface-2">
+                      <Image
+                        src={industry.image}
+                        alt={industry.name}
+                        fill
+                        sizes="112px"
+                        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[17px] leading-tight font-bold tracking-[-0.012em] text-ink [font-stretch:106%]">
+                        {industry.name}
+                      </h3>
+                      <p className="mt-1.5 max-w-xl text-[13px] leading-snug text-muted">
+                        {industry.description}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {industry.productSlugs.map((slug) => {
+                          const product = productBySlug.get(slug);
+                          if (!product) return null;
+                          return (
+                            <Link
+                              key={slug}
+                              href={`/products/${slug}`}
+                              className="glass glass--flat inline-flex min-h-7 items-center rounded-full px-2.5 text-[10px] font-semibold tracking-[0.04em] text-ink uppercase transition-colors hover:border-link hover:text-link"
+                            >
+                              {product.name}
+                            </Link>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 </li>
@@ -355,7 +356,7 @@ export default async function HomePage() {
 
       {/* --------------------------------------------------------- Manufacturing */}
       <section className="flex min-h-[100svh] items-center border-b border-rule bg-surface">
-        <div className="shell w-full py-14 md:py-24">
+        <div className="shell w-full py-12 md:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <figure className="lg:col-span-6">
               <div className="plate plate--photo relative aspect-[4/3] w-full">
@@ -422,7 +423,7 @@ export default async function HomePage() {
 
       {/* ------------------------------------------------------------- Proof */}
       <section className="flex min-h-[100svh] items-center border-b border-rule bg-paper">
-        <div className="shell w-full py-8 md:py-10">
+        <div className="shell w-full py-10 md:py-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="h2 display max-w-4xl text-ink">
               Judged on the line, not in the brochure.
@@ -433,13 +434,13 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mt-6 grid gap-5 lg:grid-cols-12">
-            <figure className="glass flex flex-col justify-between gap-6 rounded-card p-7 md:p-8 lg:col-span-7">
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <figure className="flex flex-col border-t border-rule pt-6 lg:col-span-7">
               <span aria-hidden className="h-1.5 w-10 bg-signal" />
-              <blockquote className="text-[clamp(1.2rem,2.2vw,1.75rem)] leading-[1.35] font-bold tracking-[-0.022em] text-ink">
+              <blockquote className="mt-6 text-[clamp(1.35rem,2.3vw,2rem)] leading-[1.32] font-bold tracking-[-0.022em] text-ink">
                 &ldquo;{testimonials[0].quote}&rdquo;
               </blockquote>
-              <figcaption className="flex items-center gap-3.5 border-t border-rule pt-5">
+              <figcaption className="mt-7 flex items-center gap-3.5 border-t border-rule pt-5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-signal text-[13px] font-bold text-ink">
                   {testimonials[0].name.charAt(0)}
                 </span>
@@ -450,13 +451,13 @@ export default async function HomePage() {
               </figcaption>
             </figure>
 
-            <div className="grid gap-4 lg:col-span-5">
+            <div className="flex flex-col divide-y divide-rule border-t border-rule lg:col-span-5">
               {testimonials.slice(1).map((item) => (
-                <figure key={item.name} className="glass flex flex-col rounded-card p-5">
+                <figure key={item.name} className="flex flex-1 flex-col justify-center py-4">
                   <blockquote className="text-[14px] leading-relaxed text-ink">
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>
-                  <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-t border-rule pt-3">
+                  <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                     <span className="text-[13px] font-semibold text-ink">{item.name}</span>
                     <span className="text-[12px] text-muted">{item.context}</span>
                   </figcaption>
@@ -477,7 +478,6 @@ export default async function HomePage() {
       </section>
 
       <CtaBand
-        fullHeight
         title="Tell us what you are grinding."
         primary={{ label: "Start an enquiry", href: "/contact" }}
       />
