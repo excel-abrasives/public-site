@@ -153,13 +153,14 @@ export default async function HomePage() {
               }
             />
           ) : (
-            <div className="mt-10 grid gap-9 lg:grid-cols-3 lg:gap-7">
+            <div className="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
               {categories.map((category) => {
                 const items = products.filter(
                   (product) => product.category.slug === category.slug,
                 );
                 return (
-                  <div key={category.id} className="group flex flex-col">
+                  <div key={category.id} className="glass group flex flex-col rounded-[24px] p-2">
+                    {/* Concentric: outer 24px − 8px padding = inner plate 16px */}
                     <div className="plate relative aspect-[16/10] w-full">
                       <Image
                         src={
@@ -174,30 +175,32 @@ export default async function HomePage() {
                       />
                     </div>
 
-                    <div className="mt-5 flex items-baseline justify-between gap-3">
-                      <h3 className="h3 text-ink">{category.name}</h3>
-                      <span className="text-[12px] whitespace-nowrap text-muted">
-                        <span className="font-mono font-medium tabular">{items.length}</span>{" "}
-                        {items.length === 1 ? "family" : "families"}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-[14px] leading-relaxed text-muted">
-                      {category.blurb}
-                    </p>
+                    <div className="flex flex-1 flex-col px-3 pt-4 pb-2">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3 className="h3 text-ink">{category.name}</h3>
+                        <span className="text-[12px] whitespace-nowrap text-muted">
+                          <span className="font-mono font-medium tabular">{items.length}</span>{" "}
+                          {items.length === 1 ? "family" : "families"}
+                        </span>
+                      </div>
+                      <p className="mt-2.5 text-[14px] leading-relaxed text-muted">
+                        {category.blurb}
+                      </p>
 
-                    <ul className="mt-4 border-t border-rule">
-                      {items.map((product) => (
-                        <li key={product.slug} className="border-b border-rule/70 last:border-0">
-                          <Link
-                            href={`/products/${product.slug}`}
-                            className="group/link flex items-center justify-between gap-3 py-2.5 text-[15px] font-medium text-ink transition-colors hover:text-link"
-                          >
-                            {product.name}
-                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-2 transition-all duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-link" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                      <ul className="mt-4 border-t border-rule/70">
+                        {items.map((product) => (
+                          <li key={product.slug} className="border-b border-rule/70 last:border-0">
+                            <Link
+                              href={`/products/${product.slug}`}
+                              className="group/link flex items-center justify-between gap-3 py-2.5 text-[15px] font-medium text-ink transition-colors hover:text-link"
+                            >
+                              {product.name}
+                              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-2 transition-all duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-link" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 );
               })}
@@ -308,10 +311,10 @@ export default async function HomePage() {
           {!industriesResult.ok ? (
             <ApiErrorState className="mt-10" message={industriesResult.message} />
           ) : (
-            <ul className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2">
+            <ul className="mt-10 grid gap-5 md:grid-cols-2 md:gap-6">
               {industries.map((industry) => (
-                <li key={industry.slug} className="group">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-card border border-rule bg-surface-2">
+                <li key={industry.slug} className="group glass rounded-[24px] p-2">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] border border-rule/70 bg-surface-2">
                     <Image
                       src={industry.image}
                       alt={industry.name}
@@ -320,26 +323,28 @@ export default async function HomePage() {
                       className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="mt-4 text-[20px] leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:108%]">
-                    {industry.name}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
-                    {industry.description}
-                  </p>
-                  <div className="mt-3.5 flex flex-wrap gap-2">
-                    {industry.productSlugs.map((slug) => {
-                      const product = productBySlug.get(slug);
-                      if (!product) return null;
-                      return (
-                        <Link
-                          key={slug}
-                          href={`/products/${slug}`}
-                          className="inline-flex min-h-9 items-center rounded-full border border-rule bg-surface px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
-                        >
-                          {product.name}
-                        </Link>
-                      );
-                    })}
+                  <div className="px-3 pt-4 pb-3">
+                    <h3 className="text-[20px] leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:108%]">
+                      {industry.name}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
+                      {industry.description}
+                    </p>
+                    <div className="mt-3.5 flex flex-wrap gap-2">
+                      {industry.productSlugs.map((slug) => {
+                        const product = productBySlug.get(slug);
+                        if (!product) return null;
+                        return (
+                          <Link
+                            key={slug}
+                            href={`/products/${slug}`}
+                            className="glass glass--strong inline-flex min-h-9 items-center rounded-full px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
+                          >
+                            {product.name}
+                          </Link>
+                        );
+                      })}
+                    </div>
                   </div>
                 </li>
               ))}
@@ -421,7 +426,7 @@ export default async function HomePage() {
           <SectionHeading title="Judged on the line, not in the brochure." />
 
           <div className="mt-10 grid gap-5 lg:grid-cols-12">
-            <figure className="flex flex-col justify-between gap-8 rounded-card border border-rule bg-surface p-7 md:p-10 lg:col-span-7">
+            <figure className="glass flex flex-col justify-between gap-8 rounded-card p-7 md:p-10 lg:col-span-7">
               <span aria-hidden className="h-1.5 w-10 bg-signal" />
               <blockquote className="text-[clamp(1.2rem,2.2vw,1.75rem)] leading-[1.35] font-bold tracking-[-0.022em] text-ink">
                 &ldquo;{testimonials[0].quote}&rdquo;
@@ -441,7 +446,7 @@ export default async function HomePage() {
               {testimonials.slice(1).map((item) => (
                 <figure
                   key={item.name}
-                  className="flex flex-col rounded-card border border-rule bg-surface p-6"
+                  className="glass flex flex-col rounded-card p-6"
                 >
                   <blockquote className="text-[14px] leading-relaxed text-ink">
                     &ldquo;{item.quote}&rdquo;

@@ -100,8 +100,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f6f7f4",
-  colorScheme: "light",
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -187,7 +187,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${archivo.variable} ${jetbrains.variable} ${instrumentSerif.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-paper text-ink antialiased">
+      <body className="flex min-h-full flex-col bg-ink-2 text-ink antialiased">
         <a
           href="#main"
           className="fixed top-4 left-4 z-[100] -translate-y-24 rounded-chip bg-signal px-4 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase [--focus-ring:var(--color-signal)] focus:translate-y-0"
@@ -202,9 +202,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
         <Suspense
           fallback={
-            <div className="sticky top-0 z-50 border-b border-rule bg-surface">
-              <div className="shell flex h-[72px] items-center md:h-[76px]">
-                <Logo priority />
+            <div className="sticky top-0 z-50">
+              <div className="flex h-[72px] items-center px-3 md:h-[76px] md:px-3.5">
+                <Logo priority tone="dark" />
               </div>
             </div>
           }

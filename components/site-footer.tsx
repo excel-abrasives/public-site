@@ -184,13 +184,7 @@ export function SiteFooter({ company, products, socials }: Props) {
           </div>
         </div>
 
-        <div className="footer-wordmark-wrap relative mt-14 overflow-hidden border-t border-chalk/15 pt-8 pb-1 select-none">
-          <p aria-hidden className="footer-wordmark display">
-            EXCEL ABRASIVES
-          </p>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3 border-t border-chalk/15 pt-6 text-[12px] text-chalk/70 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-chalk/15 pt-6 text-[12px] text-chalk/70 md:flex-row md:items-center md:justify-between">
           <p>© 2026 {company?.legalName ?? "Excel Abrasives"} · All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {company?.gstin && (
@@ -201,6 +195,14 @@ export function SiteFooter({ company, products, socials }: Props) {
             <span>Made for production</span>
           </div>
         </div>
+      </div>
+
+      {/* Giant wordmark — last element, flush with the footer bottom edge */}
+      <div
+        className="footer-wordmark-wrap relative w-full overflow-hidden select-none"
+        aria-hidden="true"
+      >
+        <p className="footer-wordmark">EXCEL ABRASIVES</p>
       </div>
     </footer>
   );

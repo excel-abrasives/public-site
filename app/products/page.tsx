@@ -196,7 +196,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
                       <Link
                         key={category.id}
                         href={`/products?category=${category.slug}`}
-                        className="group flex min-h-12 items-center justify-between gap-3 rounded-full border border-rule bg-surface px-5 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
+                        className="glass group flex min-h-12 items-center justify-between gap-3 rounded-full px-5 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
                       >
                         <span>{category.name}</span>
                         <span className="flex items-center gap-2 text-[12px] font-medium text-muted">

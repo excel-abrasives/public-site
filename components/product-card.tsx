@@ -15,7 +15,7 @@ export function ProductCard({ product, priority = false }: Props) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-card border border-rule bg-surface transition-[border-color,box-shadow] duration-300 hover:border-ink/30 hover:shadow-[0_18px_34px_-24px_rgba(0,0,0,0.45)]"
+      className="group glass flex h-full flex-col overflow-hidden rounded-card transition-[border-color,background-color] duration-300 hover:border-white hover:bg-white/75"
     >
       <div
         className={`relative aspect-[16/11] w-full shrink-0 border-b border-rule ${

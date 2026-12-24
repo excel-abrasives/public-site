@@ -79,7 +79,7 @@ export function PageHero({
           )}
 
           {aside && (
-            <div className="enter enter-delay mt-8 w-full max-w-2xl text-left [--focus-ring:var(--color-link)]">
+            <div className="enter enter-delay mt-8 w-full max-w-2xl text-left">
               {aside}
             </div>
           )}

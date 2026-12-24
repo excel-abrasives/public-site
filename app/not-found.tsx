@@ -56,7 +56,7 @@ export default function NotFound() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex min-h-10 items-center rounded-full border border-chalk/20 bg-chalk/10 px-4 text-[12px] font-semibold tracking-[0.06em] text-chalk uppercase transition-colors hover:border-chalk/40 hover:bg-chalk/20"
+                  className="glass glass--dark inline-flex min-h-11 items-center rounded-full px-4 text-[12px] font-semibold tracking-[0.06em] text-chalk uppercase transition-colors hover:border-chalk/40 hover:bg-chalk/15"
                 >
                   {link.label}
                 </Link>

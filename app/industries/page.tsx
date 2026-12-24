@@ -51,15 +51,15 @@ export default async function IndustriesPage() {
           {!industriesResult.ok ? (
             <ApiErrorState message={industriesResult.message} />
           ) : (
-            <ul className="border-t border-rule">
+            <ul className="grid gap-5">
               {industries.map((industry) => (
                 <li
                   key={industry.slug}
                   id={industry.slug}
-                  className="scroll-mt-24 border-b border-rule py-8 md:py-10"
+                  className="scroll-mt-24 glass rounded-[24px] p-2"
                 >
                   <div className="grid items-start gap-5 md:grid-cols-12 md:gap-8">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-card border border-rule bg-surface-2 md:col-span-4 md:aspect-[4/3]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-rule/70 bg-surface-2 md:col-span-4 md:aspect-[4/3]">
                       <Image
                         src={industry.image}
                         alt={industry.name}
@@ -68,7 +68,7 @@ export default async function IndustriesPage() {
                         className="object-cover"
                       />
                     </div>
-                    <div className="md:col-span-8">
+                    <div className="px-3 pb-4 pt-1 md:col-span-8 md:px-4 md:py-5">
                       <h2 className="text-[clamp(1.3rem,2vw,1.75rem)] leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:108%]">
                         {industry.name}
                       </h2>
@@ -84,7 +84,7 @@ export default async function IndustriesPage() {
                               <Link
                                 key={slug}
                                 href={`/products/${slug}`}
-                                className="inline-flex min-h-9 items-center rounded-full border border-rule bg-surface px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
+                                className="glass glass--strong inline-flex min-h-9 items-center rounded-full px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
                               >
                                 {product.name}
                               </Link>

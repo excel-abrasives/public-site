@@ -47,7 +47,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 96px;
-    scrollbar-color: #aab5b8 var(--color-paper);
+    scrollbar-color: #aab5b8 var(--color-ink-2);
+    background-color: var(--color-ink-2);
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -57,7 +59,7 @@
   }
 
   body {
-    background-color: var(--color-paper);
+    background-color: var(--color-ink-2);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
@@ -367,6 +369,76 @@
 }
 
 /* ------------------------------------------------------------------ *
+ * Liquid glass surfaces
+ * Light glass on paper/light sections, dark glass on dark bands.
+ * backdrop-filter is limited to small panels/cards (no huge lists).
+ * ------------------------------------------------------------------ */
+
+@layer components {
+  .glass {
+    background-color: rgb(255 255 255 / 0.62);
+    border: 1px solid rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(1.45);
+    backdrop-filter: blur(16px) saturate(1.45);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+
+  .glass--strong {
+    background-color: rgb(255 255 255 / 0.88);
+    border-color: rgb(255 255 255 / 0.82);
+  }
+
+  .glass--dark {
+    background-color: rgb(247 247 245 / 0.07);
+    border: 1px solid rgb(247 247 245 / 0.15);
+    color: var(--color-chalk);
+    box-shadow: inset 0 1px 0 rgb(247 247 245 / 0.14);
+  }
+
+  .glass--dark.glass--strong {
+    background-color: rgb(247 247 245 / 0.11);
+    border-color: rgb(247 247 245 / 0.2);
+  }
+
+  /* Same glass surface without backdrop-filter for repeated small tiles. */
+  .glass--flat {
+    background-color: rgb(255 255 255 / 0.7);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass--flat.glass--dark {
+    background-color: rgb(247 247 245 / 0.08);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background-color: var(--color-surface);
+    }
+
+    .glass--dark {
+      background-color: #141414;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background-color: var(--color-surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .glass--dark {
+      background-color: #141414;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * Motion — one authored entrance, visible by default
  * ------------------------------------------------------------------ */
 
@@ -402,6 +474,39 @@
 
 .marquee {
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .marquee {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 56px,
+      #000 calc(100% - 56px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 56px,
+      #000 calc(100% - 56px),
+      transparent 100%
+    );
+  }
 }
 
 .marquee-track {
@@ -529,9 +634,26 @@
 }
 
 .footer-wordmark {
-  color: var(--color-signal);
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
   font-size: 9.8cqw;
   line-height: 0.82;
-  letter-spacing: -0.02em;
+  text-transform: uppercase;
   white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-signal) 0%,
+    rgba(255, 225, 0, 0.5) 55%,
+    rgba(255, 225, 0, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.75;
+  user-select: none;
+  pointer-events: none;
 }

@@ -92,7 +92,7 @@ async function ProductContent({
         <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
           <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
             <div className="flex flex-1 flex-col items-center justify-center py-14 text-center">
-              <ApiErrorState title="Product details are unavailable." message={result.message} />
+              <ApiErrorState tone="dark" title="Product details are unavailable." message={result.message} />
               <div className="mt-8">
                 <Link href="/products" className="btn btn--outline">
                   Browse the range
@@ -273,7 +273,7 @@ async function ProductContent({
             )}
 
             {/* Framed plate: outer radius 24px, padding 8px → inner plate radius 16px = 24 − 8 */}
-            <div className="enter enter-delay mt-5 rounded-[24px] bg-chalk/10 p-2 ring-1 ring-chalk/15 md:mt-6">
+            <div className="glass glass--dark enter enter-delay mt-5 rounded-[24px] p-2 md:mt-6">
               <div
                 className={`plate relative aspect-square w-[160px] overflow-hidden md:w-[200px] ${
                   product.imageTone === "dark" ? "plate--dark" : ""
@@ -356,7 +356,7 @@ async function ProductContent({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-card border border-rule bg-surface p-6 lg:sticky lg:top-24">
+              <div className="glass rounded-card p-6 lg:sticky lg:top-24">
                 <h3 className="text-[18px] leading-snug font-bold tracking-[-0.012em] text-ink [font-stretch:106%]">
                   Typical applications
                 </h3>
@@ -406,7 +406,7 @@ async function ProductContent({
                   <a
                     key={variant.id}
                     href={`#${variant.variantKey}`}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rule bg-surface px-4 py-1.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
+                    className="glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
                   >
                     {variant.name}
                   </a>
@@ -498,16 +498,18 @@ async function ProductContent({
 
       {/* ---------------------------------------------------------- Close note */}
       {product.closeNote && (
-        <section className="on-dark bg-ink text-chalk">
-          <div className="shell py-10 md:py-12">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <p className="max-w-2xl text-[16px] leading-relaxed text-chalk">
-                {product.closeNote}
-              </p>
-              <Link href={enquiryHref} className="btn btn--signal shrink-0">
-                Send the details
-                <ArrowRight className="btn__arrow h-4 w-4" />
-              </Link>
+        <section className="on-dark bg-ink-2 text-chalk">
+          <div className="shell py-8 md:py-10">
+            <div className="glass glass--dark rounded-card px-6 py-7 md:px-9 md:py-8">
+              <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <p className="max-w-2xl text-[16px] leading-relaxed text-chalk">
+                  {product.closeNote}
+                </p>
+                <Link href={enquiryHref} className="btn btn--signal shrink-0">
+                  Send the details
+                  <ArrowRight className="btn__arrow h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -554,7 +556,7 @@ export default function ProductPage(props: PageProps<"/products/[slug]">) {
       fallback={
         <section className="on-dark relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
           <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
-            <ApiLoading label="Loading product…" />
+            <ApiLoading tone="dark" label="Loading product…" />
           </div>
         </section>
       }
@@ -566,7 +568,7 @@ export default function ProductPage(props: PageProps<"/products/[slug]">) {
 
 function SpecGroupList({ group }: { group: SpecGroup }) {
   return (
-    <div className="overflow-hidden rounded-card border border-rule bg-surface">
+    <div className="glass overflow-hidden rounded-card">
       {group.title && (
         <p className="border-b border-rule bg-surface-2 px-4 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-muted uppercase">
           {group.title}

@@ -18,12 +18,141 @@ type Props = {
   products: ProductCard[];
 };
 
+type Rgba = [number, number, number, number];
+
+const imageAverageCache = new Map<string, Rgba | null>();
+
+function channelLinear(value: number): number {
+  const c = value / 255;
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+
+function colorToRgba(ctx: CanvasRenderingContext2D, color: string): Rgba {
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = "#000";
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const data = ctx.getImageData(0, 0, 1, 1).data;
+  return [data[0], data[1], data[2], data[3] / 255];
+}
+
+function imageAverage(img: HTMLImageElement): Rgba | null {
+  const key = img.currentSrc || img.src;
+  if (!key) return null;
+  if (imageAverageCache.has(key)) return imageAverageCache.get(key) ?? null;
+  if (!img.complete || img.naturalWidth === 0) return null;
+  try {
+    const size = 24;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, size, size);
+    const data = ctx.getImageData(0, 0, size, size).data;
+    let sr = 0;
+    let sg = 0;
+    let sb = 0;
+    let sa = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const alpha = data[i + 3] / 255;
+      sr += data[i] * alpha;
+      sg += data[i + 1] * alpha;
+      sb += data[i + 2] * alpha;
+      sa += alpha;
+    }
+    const result: Rgba | null =
+      sa === 0 ? null : [sr / sa, sg / sa, sb / sa, sa / (size * size)];
+    imageAverageCache.set(key, result);
+    return result;
+  } catch {
+    imageAverageCache.set(key, null);
+    return null;
+  }
+}
+
+// Estimates the rendered brightness behind the bar centre by compositing the
+// elements at points under the bar (and its blur halo): background colours +
+// sampled <img> pixels, averaged in sRGB to model the blurred backdrop.
+function backdropLuminance(headerEl: HTMLElement, barEl: HTMLElement): number | null {
+  const rect = barEl.getBoundingClientRect();
+  const x = Math.min(window.innerWidth - 1, Math.max(0, rect.left + rect.width / 2));
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+
+  const samplePoint = (y: number): [number, number, number] | null => {
+    const stack = document
+      .elementsFromPoint(x, y)
+      .filter((el) => !headerEl.contains(el));
+    if (stack.length === 0) return null;
+    let current: [number, number, number] = [246, 247, 244];
+    let found = false;
+    // elementsFromPoint is topmost-first; paint bottom-to-top.
+    for (const el of stack.slice().reverse()) {
+      if (el instanceof HTMLImageElement) {
+        const avg = imageAverage(el);
+        if (avg) {
+          const [r, g, b, a] = avg;
+          current = [
+            r * a + current[0] * (1 - a),
+            g * a + current[1] * (1 - a),
+            b * a + current[2] * (1 - a),
+          ];
+          found = true;
+        }
+        continue;
+      }
+      const rgba = colorToRgba(ctx, getComputedStyle(el).backgroundColor);
+      if (rgba[3] > 0.02) {
+        const [r, g, b, a] = rgba;
+        current =
+          a >= 0.99
+            ? [r, g, b]
+            : [
+                r * a + current[0] * (1 - a),
+                g * a + current[1] * (1 - a),
+                b * a + current[2] * (1 - a),
+              ];
+        found = true;
+      }
+    }
+    return found ? current : null;
+  };
+
+  // Sample down the bar plus a 16px halo for the backdrop blur, then average
+  // the sRGB samples (matches how blur mixes dark/light boundaries).
+  const yStart = Math.max(0, rect.top - 16);
+  const yEnd = Math.min(window.innerHeight - 1, rect.bottom + 16);
+  const samples = 7;
+  const sum: [number, number, number] = [0, 0, 0];
+  let count = 0;
+  for (let i = 0; i < samples; i += 1) {
+    const y = yStart + ((yEnd - yStart) * i) / (samples - 1);
+    const color = samplePoint(y);
+    if (!color) continue;
+    sum[0] += color[0];
+    sum[1] += color[1];
+    sum[2] += color[2];
+    count += 1;
+  }
+  if (count === 0) return null;
+  return (
+    0.2126 * channelLinear(sum[0] / count) +
+    0.7152 * channelLinear(sum[1] / count) +
+    0.0722 * channelLinear(sum[2] / count)
+  );
+}
+
 export function SiteHeader({ company, categories, products }: Props) {
   const pathname = usePathname();
   const [mega, setMega] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overDark, setOverDark] = useState(true);
   const [preview, setPreview] = useState<ProductCard | null>(products[0] ?? null);
   const [lastPath, setLastPath] = useState(pathname);
   const closeTimer = useRef<number | null>(null);
@@ -91,11 +220,53 @@ export function SiteHeader({ company, categories, products }: Props) {
   useEffect(() => () => cancelClose(), [cancelClose]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    let raf: number | null = null;
+    const update = () => {
+      raf = null;
+      setScrolled(window.scrollY > 24);
+      const headerEl = header.current;
+      const barEl = headerEl?.querySelector<HTMLElement>("[data-header-bar]");
+      const lum = headerEl && barEl ? backdropLuminance(headerEl, barEl) : null;
+      if (lum !== null) {
+        setOverDark(lum < 0.18);
+        return;
+      }
+      // Fallback when sampling is unavailable: dark (chalk) at the top of dark
+      // heroes / dark bands, light (ink) once over paper sections.
+      const probeX = window.innerWidth / 2;
+      const probeY = 32;
+      const onDark =
+        window.scrollY < 40 ||
+        Array.from(document.querySelectorAll<HTMLElement>(".on-dark")).some((el) => {
+          const rect = el.getBoundingClientRect();
+          return (
+            rect.top <= probeY &&
+            rect.bottom >= probeY &&
+            rect.left <= probeX &&
+            rect.right >= probeX
+          );
+        });
+      setOverDark(onDark);
+    };
+    const schedule = () => {
+      if (raf !== null) return;
+      raf = window.requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    const t1 = window.setTimeout(schedule, 350);
+    const t2 = window.setTimeout(schedule, 1200);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      if (raf !== null) window.cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobile) return;
@@ -150,9 +321,9 @@ export function SiteHeader({ company, categories, products }: Props) {
   }, [mobile]);
 
   const productsActive = pathname.startsWith("/products");
-  // Every page opens on a dark full-screen hero, so the bar uses dark glass at
-  // the top of every route and light frosted glass once scrolled.
-  const darkGlass = !scrolled;
+  // No fill: blur only. Tone tracks the backdrop (dark hero/band → chalk,
+  // light section → ink) so contrast holds at every scroll position.
+  const darkTone = overDark;
 
   // Concentric geometry (see globals.css): controls share height h and the
   // gap g = (H − h) / 2 is the padding on all sides, so each control's pill
@@ -169,12 +340,12 @@ export function SiteHeader({ company, categories, products }: Props) {
   const navRadius = scrolled ? "rounded-[22px]" : "rounded-[24px]";
   const barRadius = scrolled ? "rounded-[28px]" : "rounded-none";
 
-  const itemActive = darkGlass
-    ? "bg-chalk/20 text-chalk shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
-    : "bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.14)]";
-  const itemIdle = darkGlass
+  const itemActive = darkTone
+    ? "bg-chalk/20 text-chalk"
+    : "bg-ink/10 text-ink";
+  const itemIdle = darkTone
     ? "text-chalk/80 hover:bg-chalk/10 hover:text-chalk"
-    : "text-ink/75 hover:bg-surface hover:text-ink";
+    : "text-ink/75 hover:bg-ink/5 hover:text-ink";
 
   return (
     <>
@@ -186,31 +357,30 @@ export function SiteHeader({ company, categories, products }: Props) {
             }`}
           >
             <div
-              className={`mx-auto grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 backdrop-blur-[18px] transition-[height,max-width,padding,border-radius,background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
-                darkGlass ? "[--focus-ring:var(--color-signal)]" : ""
+              data-header-bar
+              className={`mx-auto grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 backdrop-blur-[32px] transition-[height,max-width,padding,border-radius,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
+                darkTone
+                  ? "[--focus-ring:var(--color-signal)] text-chalk"
+                  : "text-ink"
               } ${
                 scrolled
                   ? "h-14 max-w-[1240px] px-1.5"
                   : "h-[72px] max-w-[100vw] px-3 md:h-[76px] md:px-3.5"
-              } ${barRadius} ${
-                darkGlass
-                  ? "bg-ink/40 text-chalk shadow-[inset_0_0_0_1px_rgba(247,247,245,0.15),0_20px_45px_-28px_rgba(0,0,0,0.7)]"
-                  : "bg-surface/85 text-ink shadow-[inset_0_0_0_1px_rgba(210,216,212,0.6),0_16px_36px_-26px_rgba(0,0,0,0.4)]"
-              }`}
+              } ${barRadius}`}
             >
               <Logo
                 priority
                 size={scrolled ? "xs" : "lg"}
-                tone={darkGlass ? "dark" : "light"}
-                className={`[&>span>span:last-child]:hidden sm:[&>span>span:last-child]:block ${
-                  darkGlass ? "" : "[&>span>span:last-child]:text-ink/70"
+                tone={darkTone ? "dark" : "light"}
+                className={`[&>span>span]:transition-colors [&>span>span]:duration-300 [&>span>span:last-child]:hidden sm:[&>span>span:last-child]:block ${
+                  darkTone
+                    ? "[&>span>span:last-child]:text-chalk"
+                    : "[&>span>span:last-child]:text-ink"
                 }`}
               />
 
               <nav
-                className={`hidden items-center gap-0.5 p-1 lg:flex ${controlHeight} ${navRadius} ${
-                  darkGlass ? "bg-chalk/10" : "bg-ink/5"
-                }`}
+                className={`hidden items-center gap-0.5 p-1 lg:flex ${controlHeight} ${navRadius}`}
                 aria-label="Primary"
               >
                 <div className="relative" onMouseEnter={openMega} onMouseLeave={scheduleClose}>
@@ -264,20 +434,14 @@ export function SiteHeader({ company, categories, products }: Props) {
                     <a
                       href={telHref(company.phone)}
                       className={`hidden min-h-10 items-center gap-2 text-[13px] font-semibold transition-colors xl:flex ${
-                        darkGlass ? "text-chalk hover:text-signal" : "text-ink hover:text-link"
+                        darkTone ? "text-chalk hover:text-signal" : "text-ink hover:text-link"
                       }`}
                     >
                       <Phone
-                        className={`h-3.5 w-3.5 ${darkGlass ? "text-signal" : "text-link"}`}
+                        className={`h-3.5 w-3.5 transition-colors ${darkTone ? "text-signal" : "text-link"}`}
                       />
                       <span className="tabular">{company.phone}</span>
                     </a>
-                    <span
-                      className={`hidden h-5 w-px xl:block ${
-                        darkGlass ? "bg-chalk/20" : "bg-rule"
-                      }`}
-                      aria-hidden
-                    />
                   </>
                 )}
                 <CtaButton
@@ -294,10 +458,8 @@ export function SiteHeader({ company, categories, products }: Props) {
                   aria-label="Open menu"
                   aria-expanded={mobile}
                   aria-controls="mobile-menu"
-                  className={`flex ${controlBox} items-center justify-center ${controlRadius} border transition-colors lg:hidden ${
-                    darkGlass
-                      ? "border-chalk/20 bg-chalk/10 text-chalk hover:bg-chalk/20"
-                      : "border-rule bg-surface/70 text-ink hover:border-ink hover:bg-paper"
+                  className={`flex ${controlBox} items-center justify-center ${controlRadius} transition-colors lg:hidden ${
+                    darkTone ? "text-chalk hover:bg-chalk/10" : "text-ink hover:bg-ink/10"
                   }`}
                 >
                   <Menu className="h-5 w-5" />
@@ -319,7 +481,7 @@ export function SiteHeader({ company, categories, products }: Props) {
             }`}
           >
             <div className="shell">
-              <div className="mx-auto max-h-[calc(100dvh-104px)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-2xl border border-rule bg-surface shadow-[0_28px_56px_-32px_rgba(0,0,0,0.5)]">
+              <div className="glass glass--strong mx-auto max-h-[calc(100dvh-104px)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-2xl">
                 {categories.length === 0 || products.length === 0 ? (
                   <div className="px-6 py-10">
                     <p className="text-[14px] text-muted">
@@ -347,7 +509,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                                 className="flex items-baseline justify-between gap-2 border-b border-rule pb-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase transition-colors hover:text-link"
                               >
                                 {category.name}
-                                <span className="font-mono text-[11px] font-medium text-muted-2 tabular">
+                                <span className="font-mono text-[11px] font-medium text-muted tabular">
                                   {items.length}
                                 </span>
                               </Link>
@@ -439,18 +601,18 @@ export function SiteHeader({ company, categories, products }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className={`absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col rounded-l-2xl border-l border-rule/60 bg-surface/90 shadow-[-24px_0_48px_-32px_rgba(0,0,0,0.5)] backdrop-blur-[18px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`glass glass--strong absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col rounded-l-2xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobile ? "translate-x-0" : "translate-x-full"
           }`}
         >
           <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-rule/70 px-5">
-            <Logo />
+            <Logo className="[&>span>span:last-child]:text-ink/80" />
             <button
               ref={menuClose}
               type="button"
               onClick={() => setMobile(false)}
               aria-label="Close menu"
-              className="flex h-11 w-11 items-center justify-center rounded-[22px] border border-rule bg-surface/80 text-ink transition-colors hover:border-ink hover:bg-paper"
+              className="glass glass--strong flex h-11 w-11 items-center justify-center rounded-[22px] text-ink transition-colors hover:border-ink"
             >
               <Close className="h-5 w-5" />
             </button>
@@ -487,7 +649,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                           <div key={category.id}>
                             <Link
                               href={`/products?category=${category.slug}`}
-                              className="flex items-center justify-between gap-2 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-muted-2 uppercase"
+                              className="flex items-center justify-between gap-2 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-muted uppercase"
                             >
                               {category.name}
                               <span className="font-mono text-[11px] font-medium tabular">
@@ -542,7 +704,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                     {item.label}
                     <ArrowUpRight
                       className={`ml-auto h-4 w-4 ${
-                        active ? "text-link" : "text-muted-2"
+                        active ? "text-link" : "text-muted"
                       }`}
                     />
                   </Link>
@@ -588,7 +750,7 @@ export function SiteHeader({ company, categories, products }: Props) {
               </div>
 
               <div className="mt-7 border-t border-rule/70 pt-5">
-                <p className="label text-muted-2">{shortName}</p>
+                <p className="label text-muted">{shortName}</p>
                 <p className="mt-2.5 text-[14px] leading-relaxed text-muted">
                   {company?.address ?? address.full}
                 </p>

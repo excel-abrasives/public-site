@@ -110,10 +110,10 @@ export function ProductFilters({
                 type="button"
                 onClick={() => selectCategory(filter.id)}
                 aria-pressed={isActive}
-                className={`flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200 ${
+                className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200 ${
                   isActive
-                    ? "border-ink/15 bg-signal text-ink"
-                    : "border-rule bg-surface text-muted hover:border-ink/35 hover:text-ink"
+                    ? "border border-ink/15 bg-signal text-ink"
+                    : "glass text-muted hover:border-ink/35 hover:text-ink"
                 }`}
               >
                 {filter.label}
@@ -151,7 +151,7 @@ export function ProductFilters({
       </p>
 
       {products.length === 0 ? (
-        <div className="mt-8 rounded-card border border-rule bg-surface px-6 py-14 text-center">
+        <div className="glass mt-8 rounded-card px-6 py-14 text-center">
           <p className="text-[17px] font-bold text-ink">No family matches that search.</p>
           <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-muted">
             Try &ldquo;honing&rdquo;, &ldquo;diamond&rdquo; or &ldquo;wheel&rdquo; — or tell

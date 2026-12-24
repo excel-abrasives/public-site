@@ -72,7 +72,7 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
     return (
       <section className="on-dark relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
         <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
-          <ApiErrorState title="This page is unavailable." message={result.message} />
+          <ApiErrorState tone="dark" title="This page is unavailable." message={result.message} />
           <div className="mt-8 text-center">
             <Link href="/" className="btn btn--outline">
               Back to home
@@ -146,7 +146,7 @@ export default function ContentPage(props: PageProps<"/pages/[slug]">) {
       fallback={
         <section className="on-dark relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
           <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
-            <ApiLoading label="Loading page…" />
+            <ApiLoading tone="dark" label="Loading page…" />
           </div>
         </section>
       }

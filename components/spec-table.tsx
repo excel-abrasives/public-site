@@ -21,7 +21,7 @@ export function SpecTable({ table, index }: Props) {
           </span>
         </figcaption>
       )}
-      <div className="spec-scroll rounded-card border border-rule bg-surface">
+      <div className="spec-scroll glass rounded-card">
         <table className="spec-table">
           <thead>
             <tr>

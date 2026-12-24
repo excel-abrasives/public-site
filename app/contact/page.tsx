@@ -103,14 +103,14 @@ export default async function ContactPage(props: PageProps<"/contact">) {
               {company?.phone && (
                 <a
                   href={telHref(company.phone)}
-                  className="group flex items-center gap-3 rounded-card border border-rule bg-surface px-4 py-3.5 transition-colors hover:border-link"
+                  className="group glass glass--dark flex items-center gap-3 rounded-card px-4 py-3.5 transition-colors hover:border-chalk/35"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-signal text-ink">
                     <Phone className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="label block text-muted-2">Call</span>
-                    <span className="mt-0.5 block text-[14px] leading-snug font-semibold break-words text-ink tabular group-hover:text-link">
+                    <span className="label block text-chalk/60">Call</span>
+                    <span className="mt-0.5 block text-[14px] leading-snug font-semibold break-words text-chalk tabular transition-colors group-hover:text-signal">
                       {company.phone}
                     </span>
                   </span>
@@ -119,14 +119,14 @@ export default async function ContactPage(props: PageProps<"/contact">) {
               {company?.email && (
                 <a
                   href={mailtoHref(company.email)}
-                  className="group flex items-center gap-3 rounded-card border border-rule bg-surface px-4 py-3.5 transition-colors hover:border-link"
+                  className="group glass glass--dark flex items-center gap-3 rounded-card px-4 py-3.5 transition-colors hover:border-chalk/35"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-signal text-ink">
                     <Mail className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="label block text-muted-2">Email</span>
-                    <span className="mt-0.5 block text-[14px] leading-snug font-semibold break-words text-ink group-hover:text-link">
+                    <span className="label block text-chalk/60">Email</span>
+                    <span className="mt-0.5 block text-[14px] leading-snug font-semibold break-words text-chalk transition-colors group-hover:text-signal">
                       {company.email}
                     </span>
                   </span>
@@ -155,7 +155,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                 {enquiryAvailable ? (
                   <Suspense
                     fallback={
-                      <div className="rounded-card border border-rule bg-surface p-6 md:p-8">
+                      <div className="glass rounded-card p-6 md:p-8">
                         <ApiLoading label="Loading enquiry form…" />
                       </div>
                     }
@@ -182,7 +182,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-card border border-rule bg-surface">
+              <div className="glass rounded-card">
                 <div className="border-b border-rule px-6 py-5">
                   <h3 className="text-[18px] leading-snug font-bold tracking-[-0.012em] text-ink [font-stretch:106%]">
                     {company?.legalName ?? shortName}
@@ -246,7 +246,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                 </ul>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-card border border-rule bg-surface">
+              <div className="glass mt-5 overflow-hidden rounded-card">
                 <div className="relative h-[240px] w-full bg-surface-2">
                   <iframe
                     title={`${company?.legalName ?? shortName} location — ${mapQuery}`}
@@ -257,7 +257,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     referrerPolicy="no-referrer-when-downgrade"
                     className="absolute inset-0 h-full w-full border-0"
                   />
-                  <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-rule bg-surface px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-ink uppercase">
+                  <span className="glass glass--strong pointer-events-none absolute top-3 left-3 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-ink uppercase">
                     Find the plant
                   </span>
                   <a
