@@ -9,19 +9,25 @@ type Props = {
   title: string;
   body?: string;
   primary?: { label: string; href: string };
+  fullHeight?: boolean;
 };
 
 export async function CtaBand({
   title,
   body = "Send a drawing, a sample or a description of the problem. Our application engineers reply with a specification and a trial plan — usually within one working day.",
   primary = { label: "Start an enquiry", href: "/contact" },
+  fullHeight = false,
 }: Props) {
   const site = await getSite();
   const company = site.ok ? site.data.company : null;
 
   return (
-    <section className="on-dark relative overflow-hidden bg-ink-2 text-chalk">
-      <div className="shell py-10 md:py-14">
+    <section
+      className={`on-dark relative overflow-hidden bg-ink-2 text-chalk ${
+        fullHeight ? "flex min-h-[100svh] items-center" : ""
+      }`}
+    >
+      <div className={`shell w-full ${fullHeight ? "py-14 md:py-20" : "py-10 md:py-14"}`}>
         <div className="glass glass--dark rounded-card px-6 py-8 md:px-10 md:py-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">

@@ -129,8 +129,8 @@ export default async function HomePage() {
       </section>
 
       {/* --------------------------------------------------------------- Range */}
-      <section className="border-b border-rule bg-surface">
-        <div className="shell py-14 md:py-20">
+      <section className="flex min-h-[100svh] items-center border-b border-rule bg-surface">
+        <div className="shell w-full py-14 md:py-20">
           <SectionHeading
             title={
               productsResult.ok
@@ -210,8 +210,8 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------------------------ How we specify */}
-      <section className="on-dark border-b border-rule bg-ink text-chalk">
-        <div className="shell py-14 md:py-24">
+      <section className="on-dark flex min-h-[100svh] items-center border-b border-rule bg-ink text-chalk">
+        <div className="shell w-full py-14 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <h2 className="h2 display max-w-[16ch] text-chalk">
@@ -289,8 +289,8 @@ export default async function HomePage() {
       </section>
 
       {/* ----------------------------------------------------------- Industries */}
-      <section id="industries" className="border-b border-rule bg-paper">
-        <div className="shell py-14 md:py-24">
+      <section id="industries" className="flex min-h-[100svh] items-center border-b border-rule bg-paper">
+        <div className="shell w-full py-14 md:py-24">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <h2 className="h2 display max-w-[18ch] text-ink">
               Where the tolerance is decided.
@@ -354,8 +354,8 @@ export default async function HomePage() {
       </section>
 
       {/* --------------------------------------------------------- Manufacturing */}
-      <section className="border-b border-rule bg-surface">
-        <div className="shell py-14 md:py-24">
+      <section className="flex min-h-[100svh] items-center border-b border-rule bg-surface">
+        <div className="shell w-full py-14 md:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <figure className="lg:col-span-6">
               <div className="plate plate--photo relative aspect-[4/3] w-full">
@@ -420,13 +420,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* --------------------------------------------------------- Testimonials */}
-      <section className="border-b border-rule bg-paper">
-        <div className="shell py-14 md:py-24">
-          <SectionHeading title="Judged on the line, not in the brochure." />
+      {/* ------------------------------------------------------------- Proof */}
+      <section className="flex min-h-[100svh] items-center border-b border-rule bg-paper">
+        <div className="shell w-full py-8 md:py-10">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 className="h2 display max-w-4xl text-ink">
+              Judged on the line, not in the brochure.
+            </h2>
+            <p className="max-w-sm text-[14px] leading-relaxed text-muted">
+              Automotive, bearings, defence, appliances, engineering and infrastructure — a
+              partner list built over more than two decades of repeat orders.
+            </p>
+          </div>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-12">
-            <figure className="glass flex flex-col justify-between gap-8 rounded-card p-7 md:p-10 lg:col-span-7">
+          <div className="mt-6 grid gap-5 lg:grid-cols-12">
+            <figure className="glass flex flex-col justify-between gap-6 rounded-card p-7 md:p-8 lg:col-span-7">
               <span aria-hidden className="h-1.5 w-10 bg-signal" />
               <blockquote className="text-[clamp(1.2rem,2.2vw,1.75rem)] leading-[1.35] font-bold tracking-[-0.022em] text-ink">
                 &ldquo;{testimonials[0].quote}&rdquo;
@@ -442,16 +450,13 @@ export default async function HomePage() {
               </figcaption>
             </figure>
 
-            <div className="grid gap-5 lg:col-span-5">
+            <div className="grid gap-4 lg:col-span-5">
               {testimonials.slice(1).map((item) => (
-                <figure
-                  key={item.name}
-                  className="glass flex flex-col rounded-card p-6"
-                >
+                <figure key={item.name} className="glass flex flex-col rounded-card p-5">
                   <blockquote className="text-[14px] leading-relaxed text-ink">
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>
-                  <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-t border-rule pt-4">
+                  <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-t border-rule pt-3">
                     <span className="text-[13px] font-semibold text-ink">{item.name}</span>
                     <span className="text-[12px] text-muted">{item.context}</span>
                   </figcaption>
@@ -459,28 +464,20 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* -------------------------------------------------------- Partner strip */}
-      <section className="border-b border-rule bg-surface-2">
-        <div className="shell py-12 md:py-16">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="h2 display max-w-[22ch] text-ink">
+          <div className="mt-6 border-t border-rule pt-6">
+            <h3 className="h3 max-w-2xl text-ink">
               Specified into the lines of India&rsquo;s manufacturers.
-            </h2>
-            <p className="max-w-sm text-[14px] leading-relaxed text-muted">
-              Automotive, bearings, defence, appliances, engineering and infrastructure — a
-              partner list built over more than two decades of repeat orders.
-            </p>
-          </div>
-          <div className="mt-8">
-            <PartnerStrip />
+            </h3>
+            <div className="mt-5">
+              <PartnerStrip />
+            </div>
           </div>
         </div>
       </section>
 
       <CtaBand
+        fullHeight
         title="Tell us what you are grinding."
         primary={{ label: "Start an enquiry", href: "/contact" }}
       />

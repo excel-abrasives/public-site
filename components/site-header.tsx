@@ -358,7 +358,7 @@ export function SiteHeader({ company, categories, products }: Props) {
           >
             <div
               data-header-bar
-              className={`mx-auto grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 backdrop-blur-[32px] transition-[height,max-width,padding,border-radius,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
+              className={`mx-auto grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 backdrop-blur-[32px] transition-[height,max-width,padding,border-radius,background-color,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
                 darkTone
                   ? "[--focus-ring:var(--color-signal)] text-chalk"
                   : "text-ink"
@@ -366,6 +366,8 @@ export function SiteHeader({ company, categories, products }: Props) {
                 scrolled
                   ? "h-14 max-w-[1240px] px-1.5"
                   : "h-[72px] max-w-[100vw] px-3 md:h-[76px] md:px-3.5"
+              } ${
+                scrolled ? (darkTone ? "bg-white/[0.08]" : "bg-white/40") : "bg-transparent"
               } ${barRadius}`}
             >
               <Logo

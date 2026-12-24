@@ -8,7 +8,7 @@ export function PartnerStrip() {
       {partnerLogos.map((logo) => (
         <li
           key={logo.src}
-          className="glass glass--flat flex items-center justify-center rounded-card px-2.5 py-3"
+          className="glass glass--flat flex items-center justify-center rounded-card px-2.5 py-2.5"
         >
           <Image
             src={logo.src}
