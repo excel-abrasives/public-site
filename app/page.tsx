@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ApiErrorState } from "@/components/api-error";
+import { BrandMarquee } from "@/components/brand-marquee";
 import { CtaBand } from "@/components/cta-band";
-import { ArrowRight, ArrowUpRight, Check, Phone, WhatsApp } from "@/components/icons";
+import { CtaButton } from "@/components/cta-button";
+import { ArrowUpRight, Check, Phone, WhatsApp } from "@/components/icons";
 import { PartnerStrip } from "@/components/partner-strip";
 import { SectionHeading } from "@/components/section-heading";
 import { getAllProducts, getCategories, getIndustries, getSite } from "@/lib/api";
@@ -39,80 +41,72 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="border-b border-rule bg-paper">
-        <div className="shell py-14 md:py-20 lg:py-24">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-x-16 lg:gap-y-0">
-            <div className="lg:col-span-5">
-              <h1 className="h1 display max-w-[13ch] text-balance text-ink">
-                Abrasives specified for the <span className="mark">work.</span>
-              </h1>
-              <p className="lede mt-7 max-w-[30ch] text-muted">
-                {company ? company.tagline : "Precision abrasives, engineered to the application."}
-              </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-3">
-                <Link href="/products" className="btn btn--signal">
-                  Explore the range
-                  <ArrowRight className="btn__arrow h-4 w-4" />
-                </Link>
-                <Link href="/contact" className="btn btn--outline">
-                  Talk to an engineer
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
+      <section className="overflow-hidden border-b border-rule bg-paper">
+        <div className="shell pt-14 pb-12 md:pt-20 md:pb-16 lg:pt-24 lg:pb-20">
+          <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
+            <h1 className="h1 display enter text-balance text-ink">
+              Abrasives specified
+              <br className="hidden sm:block" />{" "}
+              for the <span className="mark">work.</span>
+            </h1>
+            <p className="lede enter enter-delay mt-6 max-w-2xl text-balance">
+              {company ? company.tagline : "Precision abrasives, engineered to the application."}
+            </p>
+            <div className="enter enter-delay mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
+              <CtaButton href="/products">Explore the range</CtaButton>
+              <Link href="/contact" className="link-action">
+                Talk to an engineer
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-
-            <div className="lg:col-span-7">
-              <figure className="plate plate--dark relative aspect-[4/3] w-full overflow-hidden rounded-chip">
-                <Image
-                  src="/images/sections/diamond-tooling.jpg"
-                  alt="EXCEL diamond and CBN tooling — cup wheels, cutting blades and core drills"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover object-center"
-                />
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* ----------------------------------------------------------- Proof line */}
-      <section aria-label="Company at a glance" className="border-b border-rule bg-surface">
-        <div className="shell py-4">
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] leading-relaxed text-muted">
-            <span>
+            <p className="enter enter-delay mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] leading-relaxed text-muted">
               <span className="font-semibold text-ink">Founded {founded}</span>
-            </span>
-            <span aria-hidden className="text-muted-2">
-              &middot;
-            </span>
-            <span>
-              <span className="font-semibold text-ink tabular">
-                {productsResult.ok ? products.length : "—"}
-              </span>{" "}
-              product families
-            </span>
-            <span aria-hidden className="text-muted-2">
-              &middot;
-            </span>
-            <span>
-              <span className="font-semibold text-ink tabular">{partnerLogos.length}</span> OEM
-              partners
-            </span>
-            <span aria-hidden className="text-muted-2">
-              &middot;
-            </span>
-            <span>
-              <span className="font-semibold text-ink tabular">
-                {industriesResult.ok ? industries.length : "—"}
-              </span>{" "}
-              industries served
-            </span>
-            <span aria-hidden className="text-muted-2">
-              &middot;
-            </span>
-            <span className="font-semibold text-ink">Faridabad, Haryana</span>
-          </p>
+              <span aria-hidden className="text-muted-2">
+                &middot;
+              </span>
+              <span>
+                <span className="font-semibold text-ink tabular">
+                  {productsResult.ok ? products.length : "—"}
+                </span>{" "}
+                product families
+              </span>
+              <span aria-hidden className="text-muted-2">
+                &middot;
+              </span>
+              <span>
+                <span className="font-semibold text-ink tabular">{partnerLogos.length}</span> OEM
+                partners
+              </span>
+              <span aria-hidden className="text-muted-2">
+                &middot;
+              </span>
+              <span>
+                <span className="font-semibold text-ink tabular">
+                  {industriesResult.ok ? industries.length : "—"}
+                </span>{" "}
+                industries served
+              </span>
+            </p>
+          </div>
+
+          {industriesResult.ok && industries.length > 0 && (
+            <div className="mt-14 md:mt-20">
+              <div className="flex items-center justify-center gap-4">
+                <span aria-hidden className="h-px min-w-4 flex-1 bg-rule" />
+                <p className="text-center text-[12px] leading-relaxed font-medium text-muted">
+                  Specifying for{" "}
+                  <span className="font-semibold text-ink tabular">{industries.length}</span>{" "}
+                  {industries.length === 1 ? "industry" : "industries"} since{" "}
+                  <span className="font-semibold text-ink tabular">{founded}</span>
+                </p>
+                <span aria-hidden className="h-px min-w-4 flex-1 bg-rule" />
+              </div>
+              <BrandMarquee
+                items={industries.map((industry) => industry.name)}
+                className="mt-4"
+              />
+            </div>
+          )}
         </div>
       </section>
 
