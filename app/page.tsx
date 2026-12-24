@@ -8,6 +8,7 @@ import { CtaButton } from "@/components/cta-button";
 import { ArrowUpRight, Check, Phone, WhatsApp } from "@/components/icons";
 import { PartnerStrip } from "@/components/partner-strip";
 import { SectionHeading } from "@/components/section-heading";
+import { ScribbleMark } from "@/components/scribble-mark";
 import { getAllProducts, getCategories, getIndustries, getSite } from "@/lib/api";
 import {
   differentiators,
@@ -41,11 +42,11 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
+      <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/images/sections/grinding-sparks.jpg"
-            alt="A white grinding wheel throwing sparks across a dark workshop floor"
+            src="/images/sections/hero-sparks.jpg"
+            alt="Bright sparks streaming from a grinding wheel in a dark workshop"
             fill
             priority
             sizes="100vw"
@@ -64,7 +65,7 @@ export default async function HomePage() {
             <h1 className="h1 display enter text-balance text-chalk">
               Abrasives specified
               <br className="hidden sm:block" />{" "}
-              for the <span className="mark">work.</span>
+              for the <ScribbleMark>work.</ScribbleMark>
             </h1>
             <p className="lede enter enter-delay mt-6 max-w-2xl text-balance text-chalk/80">
               {company ? company.tagline : "Precision abrasives, engineered to the application."}

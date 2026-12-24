@@ -151,21 +151,23 @@ export function SiteHeader({ company, categories, products }: Props) {
 
   const productsActive = pathname.startsWith("/products");
   // Every page opens on a dark full-screen hero, so the bar uses dark glass at
-  // the top of any route and light frosted glass once scrolled.
+  // the top of every route and light frosted glass once scrolled.
   const darkGlass = !scrolled;
 
-  // Concentric geometry (see globals.css): outer bar radius R = H / 2, all end
-  // controls share height h, and inline padding g = (H − h) / 2, so each
-  // control's pill radius is h / 2 = R − g. Top: H 64, h 48, g 8.
-  // Scrolled: H 56, h 44, g 6. Nav p-1 (4px): inner item height = h − 8,
-  // item radius = navRadius − 4.
+  // Concentric geometry (see globals.css): controls share height h and the
+  // gap g = (H − h) / 2 is the padding on all sides, so each control's pill
+  // radius is h / 2. At top the bar is full-width/flush:
+  //   mobile H 72, h 48, g 12; md+ H 76, h 48, g 14.
+  // Scrolled it condenses to the floating pill:
+  //   H 56, h 44, g 6, bar radius 28 = h/2 + g.
+  // Nav p-1 (4px): inner item height = h − 8, item radius = navRadius − 4.
   const controlHeight = scrolled ? "h-11" : "h-12";
   const controlBox = scrolled ? "h-11 w-11" : "h-12 w-12";
   const controlRadius = scrolled ? "rounded-[22px]" : "rounded-[24px]";
   const navItemHeight = scrolled ? "h-9" : "h-10";
   const navItemRadius = scrolled ? "rounded-[18px]" : "rounded-[20px]";
   const navRadius = scrolled ? "rounded-[22px]" : "rounded-[24px]";
-  const barRadius = scrolled ? "rounded-[28px]" : "rounded-[32px]";
+  const barRadius = scrolled ? "rounded-[28px]" : "rounded-none";
 
   const itemActive = darkGlass
     ? "bg-chalk/20 text-chalk shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
@@ -178,10 +180,18 @@ export function SiteHeader({ company, categories, products }: Props) {
     <>
       <header ref={header} className="sticky top-0 z-50">
         <div className="relative">
-          <div className="shell flex h-[72px] items-center md:h-[76px]">
+          <div
+            className={`flex h-[72px] items-center transition-[padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-[76px] ${
+              scrolled ? "px-5 md:px-[34px] xl:px-[52px]" : "px-0"
+            }`}
+          >
             <div
-              className={`mx-auto grid w-full max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 backdrop-blur-[18px] transition-[height,padding,border-radius,background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
-                scrolled ? "h-14 px-1.5" : "h-16 px-2"
+              className={`mx-auto grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 backdrop-blur-[18px] transition-[height,max-width,padding,border-radius,background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
+                darkGlass ? "[--focus-ring:var(--color-signal)]" : ""
+              } ${
+                scrolled
+                  ? "h-14 max-w-[1240px] px-1.5"
+                  : "h-[72px] max-w-[100vw] px-3 md:h-[76px] md:px-3.5"
               } ${barRadius} ${
                 darkGlass
                   ? "bg-ink/40 text-chalk shadow-[inset_0_0_0_1px_rgba(247,247,245,0.15),0_20px_45px_-28px_rgba(0,0,0,0.7)]"
@@ -192,7 +202,9 @@ export function SiteHeader({ company, categories, products }: Props) {
                 priority
                 size={scrolled ? "xs" : "lg"}
                 tone={darkGlass ? "dark" : "light"}
-                className={darkGlass ? "" : "[&>span>span:last-child]:text-ink/70"}
+                className={`[&>span>span:last-child]:hidden sm:[&>span>span:last-child]:block ${
+                  darkGlass ? "" : "[&>span>span:last-child]:text-ink/70"
+                }`}
               />
 
               <nav
@@ -584,7 +596,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                   <a
                     href={mailtoHref(company.email)}
                     onClick={() => setMobile(false)}
-                    className="mt-2.5 inline-flex items-center gap-2 text-[14px] font-medium text-link underline underline-offset-4 hover:text-link-deep"
+                    className="mt-2.5 inline-flex min-h-11 items-center gap-2 py-2 text-[14px] font-medium text-link underline underline-offset-4 hover:text-link-deep"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     {company.email}

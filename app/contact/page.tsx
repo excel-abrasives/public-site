@@ -5,6 +5,7 @@ import { ApiErrorState, ApiLoading } from "@/components/api-error";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
+import { ScribbleMark } from "@/components/scribble-mark";
 import type { ProductCard, SiteCompany } from "@/lib/api";
 import { getAllProducts, getSite } from "@/lib/api";
 import { address, mailtoHref, shortName, telHref } from "@/lib/site";
@@ -90,7 +91,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
         title={
           <>
             Send the drawing. We will send a{" "}
-            <span className="mark">specification</span>.
+            <ScribbleMark>specification</ScribbleMark>.
           </>
         }
         body="Material, machine, stock allowance, finish target — the more of that you can share, the sharper the recommendation. Drawings, photographs and samples all help."

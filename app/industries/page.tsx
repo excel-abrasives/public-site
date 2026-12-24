@@ -6,6 +6,7 @@ import { ApiErrorState } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
+import { ScribbleMark } from "@/components/scribble-mark";
 import { getAllProducts, getIndustries } from "@/lib/api";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default async function IndustriesPage() {
       <PageHero
         title={
           <>
-            Where the tolerance is <span className="mark">decided</span>.
+            Where the tolerance is <ScribbleMark>decided</ScribbleMark>.
           </>
         }
         body="The same abrasive behaves differently in a cylinder bore, a bearing race and a granite slab. These are the industries we have specified for, most of them for decades."

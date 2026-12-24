@@ -27,7 +27,7 @@ export function PageHero({
   imageAlt = DEFAULT_IMAGE_ALT,
 }: Props) {
   return (
-    <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
+    <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
       <div className="absolute inset-0 -z-10">
         <Image
           src={image}
@@ -79,7 +79,9 @@ export function PageHero({
           )}
 
           {aside && (
-            <div className="enter enter-delay mt-8 w-full max-w-2xl text-left">{aside}</div>
+            <div className="enter enter-delay mt-8 w-full max-w-2xl text-left [--focus-ring:var(--color-link)]">
+              {aside}
+            </div>
           )}
 
           {meta && meta.length > 0 && (

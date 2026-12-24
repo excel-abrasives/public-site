@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight, Check } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { ProductFilters } from "@/components/product-filters";
+import { ScribbleMark } from "@/components/scribble-mark";
 import type { Category } from "@/lib/api";
 import { getAllProducts, getCategories, getProducts } from "@/lib/api";
 
@@ -104,7 +105,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
       <PageHero
         title={
           <>
-            Every family, specified to the <span className="mark">application</span>.
+            Every family, specified to the <ScribbleMark>application</ScribbleMark>.
           </>
         }
         body="Not a stock list. Each family is a set of variables — grain, grit, hardness, bond, geometry, mounting — that we resolve against your part, your machine and your finish target."

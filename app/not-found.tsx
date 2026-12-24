@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { CtaButton } from "@/components/cta-button";
+import { ScribbleMark } from "@/components/scribble-mark";
 import { founded } from "@/lib/site";
 
 const quickLinks = [
@@ -12,7 +13,7 @@ const quickLinks = [
 
 export default function NotFound() {
   return (
-    <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
+    <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
       <div className="absolute inset-0 -z-10">
         <Image
           src="/images/sections/hero-sparks.jpg"
@@ -33,7 +34,7 @@ export default function NotFound() {
       <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center md:py-14">
           <h1 className="h1 display enter max-w-4xl text-balance text-chalk">
-            This page is out of <span className="mark">specification</span>.
+            This page is out of <ScribbleMark>specification</ScribbleMark>.
           </h1>
 
           <p className="lede enter enter-delay mt-6 max-w-2xl text-balance text-chalk/80">

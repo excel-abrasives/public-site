@@ -70,7 +70,7 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
     }
 
     return (
-      <section className="relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
+      <section className="on-dark relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
         <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
           <ApiErrorState title="This page is unavailable." message={result.message} />
           <div className="mt-8 text-center">
@@ -144,7 +144,7 @@ export default function ContentPage(props: PageProps<"/pages/[slug]">) {
   return (
     <Suspense
       fallback={
-        <section className="relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
+        <section className="on-dark relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
           <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
             <ApiLoading label="Loading page…" />
           </div>

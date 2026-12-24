@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight, Check } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { PartnerWall } from "@/components/partner-strip";
+import { ScribbleMark } from "@/components/scribble-mark";
 import { getAllProducts, getCategories, getSite } from "@/lib/api";
 import { address, founded, partnerLogos, testimonials, values } from "@/lib/site";
 
@@ -52,7 +53,7 @@ export default async function AboutPage() {
       <PageHero
         title={
           <>
-            Built on the shop floor, since <span className="mark">{founded}</span>.
+            Built on the shop floor, since <ScribbleMark>{founded}</ScribbleMark>.
           </>
         }
         body="Excel Abrasives manufactures diamond, CBN, bonded and coated abrasives from a single plant in Faridabad, Haryana. We are a specification business: the tool is designed around the part, then made in-house so the specification stays honest."

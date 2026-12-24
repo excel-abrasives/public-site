@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { Suspense } from "react";
 
@@ -22,6 +22,14 @@ const archivo = Archivo({
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-display-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -177,12 +185,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${jetbrains.variable} h-full`}
+      className={`${archivo.variable} ${jetbrains.variable} ${instrumentSerif.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink antialiased">
         <a
           href="#main"
-          className="fixed top-4 left-4 z-[100] -translate-y-24 rounded-chip bg-signal px-4 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase focus:translate-y-0"
+          className="fixed top-4 left-4 z-[100] -translate-y-24 rounded-chip bg-signal px-4 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase [--focus-ring:var(--color-signal)] focus:translate-y-0"
         >
           Skip to content
         </a>

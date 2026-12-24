@@ -89,7 +89,7 @@ async function ProductContent({
 
     return (
       <>
-        <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
+        <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
           <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
             <div className="flex flex-1 flex-col items-center justify-center py-14 text-center">
               <ApiErrorState title="Product details are unavailable." message={result.message} />
@@ -175,7 +175,7 @@ async function ProductContent({
       />
 
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
+      <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
         <div className="absolute inset-0 -z-10">
           <Image
             src="/images/sections/diamond-tooling.jpg"
@@ -552,7 +552,7 @@ export default function ProductPage(props: PageProps<"/products/[slug]">) {
   return (
     <Suspense
       fallback={
-        <section className="relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
+        <section className="on-dark relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
           <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
             <ApiLoading label="Loading product…" />
           </div>
