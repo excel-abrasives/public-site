@@ -18,10 +18,10 @@ function MarqueeList({ items, decorative = false }: { items: string[]; decorativ
           key={name}
           className="flex shrink-0 items-center gap-5 pr-5 md:gap-8 md:pr-8"
         >
-          <span className="text-[15px] leading-none font-bold tracking-[-0.012em] text-ink [font-stretch:108%] md:text-[17px]">
+          <span className="text-[15px] leading-none font-bold tracking-[-0.012em] text-chalk [font-stretch:108%] md:text-[17px]">
             {name}
           </span>
-          <Plus className="h-3 w-3 shrink-0 text-muted-2" />
+          <Plus className="h-3 w-3 shrink-0 text-chalk/40" />
         </li>
       ))}
     </ul>

@@ -103,7 +103,28 @@ export function SiteHeader({ company, categories, products }: Props) {
     document.body.style.overflow = "hidden";
     menuClose.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobile(false);
+      if (event.key === "Escape") {
+        setMobile(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = document.getElementById("mobile-menu");
+      if (!dialog) return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), summary, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null && !el.hasAttribute("inert"));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     const onResize = () => {
       if (window.innerWidth >= 1024) setMobile(false);
@@ -129,6 +150,16 @@ export function SiteHeader({ company, categories, products }: Props) {
   }, [mobile]);
 
   const productsActive = pathname.startsWith("/products");
+  // Dark glass over the home hero at the top; light frosted glass once
+  // scrolled and on every inner page.
+  const darkGlass = pathname === "/" && !scrolled;
+
+  const itemActive = darkGlass
+    ? "bg-chalk/20 text-chalk shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+    : "bg-surface text-ink shadow-[0_1px_2px_rgba(18,35,46,0.14)]";
+  const itemIdle = darkGlass
+    ? "text-chalk/80 hover:bg-chalk/10 hover:text-chalk"
+    : "text-ink/75 hover:bg-surface hover:text-ink";
 
   return (
     <>
@@ -136,16 +167,24 @@ export function SiteHeader({ company, categories, products }: Props) {
         <div className="relative">
           <div className="shell flex h-[72px] items-center md:h-[76px]">
             <div
-              className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-card border transition-[height,background-color,border-color,box-shadow,padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
-                scrolled
-                  ? "h-[60px] border-rule bg-surface px-3 shadow-[0_10px_24px_-20px_rgba(18,35,46,0.45)] md:px-4"
-                  : "h-full border-transparent bg-paper px-0"
+              className={`mx-auto grid w-full max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-full border pl-2.5 pr-2.5 backdrop-blur-[18px] transition-[height,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:pl-3 md:pr-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
+                scrolled ? "h-[54px] md:h-[56px]" : "h-[60px] md:h-[64px]"
+              } ${
+                darkGlass
+                  ? "border-chalk/15 bg-ink/40 text-chalk shadow-[0_20px_45px_-28px_rgba(0,0,0,0.7)]"
+                  : "border-rule/60 bg-surface/85 text-ink shadow-[0_16px_36px_-26px_rgba(18,35,46,0.4)]"
               }`}
             >
-              <Logo priority />
+              <Logo
+                priority
+                tone={darkGlass ? "dark" : "light"}
+                className={darkGlass ? "" : "[&>span>span:last-child]:text-ink/70"}
+              />
 
               <nav
-                className="hidden items-center gap-0.5 rounded-chip border border-rule bg-surface-2 p-1 lg:flex"
+                className={`hidden items-center gap-0.5 rounded-full border p-1 lg:flex ${
+                  darkGlass ? "border-chalk/15 bg-chalk/10" : "border-rule/60 bg-ink/5"
+                }`}
                 aria-label="Primary"
               >
                 <div className="relative" onMouseEnter={openMega} onMouseLeave={scheduleClose}>
@@ -163,10 +202,8 @@ export function SiteHeader({ company, categories, products }: Props) {
                       setPinned(true);
                       setMega(true);
                     }}
-                    className={`relative flex h-9 items-center gap-1.5 rounded-chip px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
-                      mega || productsActive
-                        ? "bg-surface text-ink shadow-[0_1px_2px_rgba(18,35,46,0.14)]"
-                        : "text-muted hover:bg-surface hover:text-ink"
+                    className={`relative flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
+                      mega || productsActive ? itemActive : itemIdle
                     }`}
                   >
                     Products
@@ -185,10 +222,8 @@ export function SiteHeader({ company, categories, products }: Props) {
                       key={item.href}
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative flex h-9 items-center rounded-chip px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
-                        active
-                          ? "bg-surface text-ink shadow-[0_1px_2px_rgba(18,35,46,0.14)]"
-                          : "text-muted hover:bg-surface hover:text-ink"
+                      className={`relative flex h-9 items-center rounded-full px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
+                        active ? itemActive : itemIdle
                       }`}
                     >
                       {item.label}
@@ -202,12 +237,21 @@ export function SiteHeader({ company, categories, products }: Props) {
                   <>
                     <a
                       href={telHref(company.phone)}
-                      className="hidden min-h-10 items-center gap-2 text-[13px] font-semibold text-ink transition-colors hover:text-link xl:flex"
+                      className={`hidden min-h-10 items-center gap-2 text-[13px] font-semibold transition-colors xl:flex ${
+                        darkGlass ? "text-chalk hover:text-signal" : "text-ink hover:text-link"
+                      }`}
                     >
-                      <Phone className="h-3.5 w-3.5 text-link" />
+                      <Phone
+                        className={`h-3.5 w-3.5 ${darkGlass ? "text-signal" : "text-link"}`}
+                      />
                       <span className="tabular">{company.phone}</span>
                     </a>
-                    <span className="hidden h-5 w-px bg-rule xl:block" aria-hidden />
+                    <span
+                      className={`hidden h-5 w-px xl:block ${
+                        darkGlass ? "bg-chalk/20" : "bg-rule"
+                      }`}
+                      aria-hidden
+                    />
                   </>
                 )}
                 <CtaButton
@@ -224,7 +268,11 @@ export function SiteHeader({ company, categories, products }: Props) {
                   aria-label="Open menu"
                   aria-expanded={mobile}
                   aria-controls="mobile-menu"
-                  className="flex h-11 w-11 items-center justify-center rounded-chip border border-rule bg-surface text-ink transition-colors hover:border-ink hover:bg-paper lg:hidden"
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
+                    darkGlass
+                      ? "border-chalk/20 bg-chalk/10 text-chalk hover:bg-chalk/20"
+                      : "border-rule bg-surface/70 text-ink hover:border-ink hover:bg-paper"
+                  }`}
                 >
                   <Menu className="h-5 w-5" />
                 </button>
@@ -238,104 +286,108 @@ export function SiteHeader({ company, categories, products }: Props) {
             inert={!mega}
             onMouseEnter={openMega}
             onMouseLeave={scheduleClose}
-            className={`absolute inset-x-0 top-full hidden max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-y border-rule bg-surface shadow-[0_28px_48px_-30px_rgba(18,35,46,0.4)] transition-[opacity,transform] duration-200 lg:block ${
+            className={`absolute inset-x-0 top-full hidden transition-[opacity,transform] duration-200 lg:block ${
               mega
                 ? "pointer-events-auto translate-y-0 opacity-100"
                 : "pointer-events-none -translate-y-1 opacity-0"
             }`}
           >
-            {categories.length === 0 || products.length === 0 ? (
-              <div className="shell py-10">
-                <p className="text-[14px] text-muted">
-                  The product catalogue is temporarily unavailable.{" "}
-                  <Link
-                    href="/products"
-                    className="text-link underline underline-offset-4 hover:text-link-deep"
-                  >
-                    Open products
-                  </Link>
-                </p>
-              </div>
-            ) : (
-              <>
-                <div className="shell grid grid-cols-12 gap-10 py-9">
-                  <div className="col-span-8 grid grid-cols-3 gap-8">
-                    {categories.map((category) => {
-                      const items = products.filter(
-                        (product) => product.category.slug === category.slug,
-                      );
-                      return (
-                        <div key={category.id}>
-                          <Link
-                            href={`/products?category=${category.slug}`}
-                            className="flex items-baseline justify-between gap-2 border-b border-rule pb-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase transition-colors hover:text-link"
-                          >
-                            {category.name}
-                            <span className="font-mono text-[11px] font-medium text-muted-2 tabular">
-                              {items.length}
-                            </span>
-                          </Link>
-                          <ul className="mt-2.5 space-y-0.5">
-                            {items.map((product) => (
-                              <li key={product.slug}>
-                                <Link
-                                  href={`/products/${product.slug}`}
-                                  onMouseEnter={() => setPreview(product)}
-                                  onFocus={() => setPreview(product)}
-                                  className="group flex items-center justify-between gap-3 rounded-chip px-2 py-2 text-[14px] leading-snug font-medium text-muted transition-colors hover:bg-paper hover:text-link-deep"
-                                >
-                                  {product.name}
-                                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-link opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  <div className="col-span-4 border-l border-rule pl-8">
-                    {preview && (
-                      <Link href={`/products/${preview.slug}`} className="group block">
-                        <div
-                          className={`plate aspect-[16/11] w-full ${
-                            preview.imageTone === "dark" ? "plate--dark" : ""
-                          }`}
-                        >
-                          <Image
-                            src={preview.image}
-                            alt={preview.name}
-                            fill
-                            sizes="320px"
-                            className="object-contain p-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                          />
-                        </div>
-                        <p className="mt-3.5 text-[15px] font-bold tracking-[-0.01em] text-ink [font-stretch:106%] group-hover:text-link-deep">
-                          {preview.name}
-                        </p>
-                        <p className="mt-1 text-[13px] leading-snug font-semibold text-signal-ink">
-                          {preview.tagline}
-                        </p>
-                        <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                          {preview.summary}
-                        </p>
+            <div className="shell">
+              <div className="mx-auto max-h-[calc(100dvh-104px)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-2xl border border-rule bg-surface shadow-[0_28px_56px_-32px_rgba(18,35,46,0.5)]">
+                {categories.length === 0 || products.length === 0 ? (
+                  <div className="px-6 py-10">
+                    <p className="text-[14px] text-muted">
+                      The product catalogue is temporarily unavailable.{" "}
+                      <Link
+                        href="/products"
+                        className="text-link underline underline-offset-4 hover:text-link-deep"
+                      >
+                        Open products
                       </Link>
-                    )}
+                    </p>
                   </div>
-                </div>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-12 gap-10 px-6 py-7">
+                      <div className="col-span-8 grid grid-cols-3 gap-8">
+                        {categories.map((category) => {
+                          const items = products.filter(
+                            (product) => product.category.slug === category.slug,
+                          );
+                          return (
+                            <div key={category.id}>
+                              <Link
+                                href={`/products?category=${category.slug}`}
+                                className="flex items-baseline justify-between gap-2 border-b border-rule pb-2.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase transition-colors hover:text-link"
+                              >
+                                {category.name}
+                                <span className="font-mono text-[11px] font-medium text-muted-2 tabular">
+                                  {items.length}
+                                </span>
+                              </Link>
+                              <ul className="mt-2.5 space-y-0.5">
+                                {items.map((product) => (
+                                  <li key={product.slug}>
+                                    <Link
+                                      href={`/products/${product.slug}`}
+                                      onMouseEnter={() => setPreview(product)}
+                                      onFocus={() => setPreview(product)}
+                                      className="group flex items-center justify-between gap-3 rounded-lg px-2 py-2 text-[14px] leading-snug font-medium text-muted transition-colors hover:bg-paper hover:text-link-deep"
+                                    >
+                                      {product.name}
+                                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-link opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
 
-                <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule py-4">
-                  <Link href="/products" className="link-action">
-                    All {products.length} product families
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <p className="text-[13px] text-muted">
-                    Custom grain, grit and bond formulations available.
-                  </p>
-                </div>
-              </>
-            )}
+                      <div className="col-span-4 border-l border-rule pl-8">
+                        {preview && (
+                          <Link href={`/products/${preview.slug}`} className="group block">
+                            <div
+                              className={`plate aspect-[16/11] w-full ${
+                                preview.imageTone === "dark" ? "plate--dark" : ""
+                              }`}
+                            >
+                              <Image
+                                src={preview.image}
+                                alt={preview.name}
+                                fill
+                                sizes="320px"
+                                className="object-contain p-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                              />
+                            </div>
+                            <p className="mt-3.5 text-[15px] font-bold tracking-[-0.01em] text-ink [font-stretch:106%] group-hover:text-link-deep">
+                              {preview.name}
+                            </p>
+                            <p className="mt-1 text-[13px] leading-snug font-semibold text-signal-ink">
+                              {preview.tagline}
+                            </p>
+                            <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                              {preview.summary}
+                            </p>
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule px-6 py-4">
+                      <Link href="/products" className="link-action">
+                        All {products.length} product families
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <p className="text-[13px] text-muted">
+                        Custom grain, grit and bond formulations available.
+                      </p>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </header>
@@ -352,7 +404,7 @@ export function SiteHeader({ company, categories, products }: Props) {
           type="button"
           aria-label="Close menu"
           onClick={() => setMobile(false)}
-          className={`absolute inset-0 cursor-pointer border-0 bg-ink/45 transition-opacity duration-300 ${
+          className={`absolute inset-0 cursor-pointer border-0 bg-ink/60 transition-opacity duration-300 ${
             mobile ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -361,18 +413,18 @@ export function SiteHeader({ company, categories, products }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className={`absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col border-l border-rule bg-surface shadow-[-24px_0_48px_-32px_rgba(18,35,46,0.45)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col rounded-l-2xl border-l border-rule/60 bg-surface/90 shadow-[-24px_0_48px_-32px_rgba(18,35,46,0.5)] backdrop-blur-[18px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobile ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-rule px-5">
+          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-rule/70 px-5">
             <Logo />
             <button
               ref={menuClose}
               type="button"
               onClick={() => setMobile(false)}
               aria-label="Close menu"
-              className="flex h-11 w-11 items-center justify-center rounded-chip border border-rule bg-surface text-ink transition-colors hover:border-ink hover:bg-paper"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-rule bg-surface/80 text-ink transition-colors hover:border-ink hover:bg-paper"
             >
               <Close className="h-5 w-5" />
             </button>
@@ -380,7 +432,7 @@ export function SiteHeader({ company, categories, products }: Props) {
 
           <div className="flex flex-1 flex-col overflow-y-auto px-5 py-4">
             <nav aria-label="Mobile" className="flex flex-col">
-              <details className="group border-b border-rule">
+              <details className="group border-b border-rule/70">
                 <summary className="flex list-none items-center justify-between py-4 [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-3 text-[20px] leading-none font-bold tracking-[-0.015em] text-ink [font-stretch:108%]">
                     <span
@@ -453,7 +505,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className="group flex items-center gap-3 border-b border-rule py-4 text-[20px] leading-none font-bold tracking-[-0.015em] text-ink [font-stretch:108%]"
+                    className="group flex items-center gap-3 border-b border-rule/70 py-4 text-[20px] leading-none font-bold tracking-[-0.015em] text-ink [font-stretch:108%]"
                   >
                     <span
                       aria-hidden
@@ -487,7 +539,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                       <a
                         href={telHref(company.phone)}
                         onClick={() => setMobile(false)}
-                        className="btn btn--outline h-12 gap-2 px-4"
+                        className="btn btn--outline h-12 gap-2 rounded-full px-4"
                       >
                         <Phone className="h-3.5 w-3.5 text-link" />
                         Call us
@@ -497,7 +549,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                       <a
                         href={company.whatsapp}
                         onClick={() => setMobile(false)}
-                        className="btn btn--outline h-12 gap-2 px-4"
+                        className="btn btn--outline h-12 gap-2 rounded-full px-4"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -509,7 +561,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                 ) : null}
               </div>
 
-              <div className="mt-7 border-t border-rule pt-5">
+              <div className="mt-7 border-t border-rule/70 pt-5">
                 <p className="label text-muted-2">{shortName}</p>
                 <p className="mt-2.5 text-[14px] leading-relaxed text-muted">
                   {company?.address ?? address.full}

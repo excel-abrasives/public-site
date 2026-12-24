@@ -41,47 +41,64 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="overflow-hidden border-b border-rule bg-paper">
-        <div className="shell pt-14 pb-12 md:pt-20 md:pb-16 lg:pt-24 lg:pb-20">
-          <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
-            <h1 className="h1 display enter text-balance text-ink">
+      <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-ink text-chalk md:-mt-[76px]">
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/images/sections/grinding-sparks.jpg"
+            alt="A white grinding wheel throwing sparks across a dark workshop floor"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div aria-hidden className="absolute inset-0 bg-ink/70" />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,26,34,0.05)_10%,rgba(13,26,34,0.78)_70%,rgba(13,26,34,0.95)_100%)]"
+          />
+          <div aria-hidden className="absolute inset-0 bg-linear-to-b from-ink/85 via-ink/10 to-ink" />
+        </div>
+
+        <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center md:py-14">
+            <h1 className="h1 display enter text-balance text-chalk">
               Abrasives specified
               <br className="hidden sm:block" />{" "}
               for the <span className="mark">work.</span>
             </h1>
-            <p className="lede enter enter-delay mt-6 max-w-2xl text-balance">
+            <p className="lede enter enter-delay mt-6 max-w-2xl text-balance text-chalk/80">
               {company ? company.tagline : "Precision abrasives, engineered to the application."}
             </p>
             <div className="enter enter-delay mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
               <CtaButton href="/products">Explore the range</CtaButton>
-              <Link href="/contact" className="link-action">
+              <Link href="/contact" className="link-action link-action--on-dark">
                 Talk to an engineer
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <p className="enter enter-delay mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] leading-relaxed text-muted">
-              <span className="font-semibold text-ink">Founded {founded}</span>
-              <span aria-hidden className="text-muted-2">
+            <p className="enter enter-delay mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70">
+              <span className="font-semibold text-chalk">Founded {founded}</span>
+              <span aria-hidden className="text-chalk/30">
                 &middot;
               </span>
               <span>
-                <span className="font-semibold text-ink tabular">
+                <span className="font-semibold text-chalk tabular">
                   {productsResult.ok ? products.length : "—"}
                 </span>{" "}
                 product families
               </span>
-              <span aria-hidden className="text-muted-2">
+              <span aria-hidden className="text-chalk/30">
                 &middot;
               </span>
               <span>
-                <span className="font-semibold text-ink tabular">{partnerLogos.length}</span> OEM
+                <span className="font-semibold text-chalk tabular">{partnerLogos.length}</span> OEM
                 partners
               </span>
-              <span aria-hidden className="text-muted-2">
+              <span aria-hidden className="text-chalk/30">
                 &middot;
               </span>
               <span>
-                <span className="font-semibold text-ink tabular">
+                <span className="font-semibold text-chalk tabular">
                   {industriesResult.ok ? industries.length : "—"}
                 </span>{" "}
                 industries served
@@ -90,16 +107,16 @@ export default async function HomePage() {
           </div>
 
           {industriesResult.ok && industries.length > 0 && (
-            <div className="mt-14 md:mt-20">
+            <div className="pb-7 md:pb-9">
               <div className="flex items-center justify-center gap-4">
-                <span aria-hidden className="h-px min-w-4 flex-1 bg-rule" />
-                <p className="text-center text-[12px] leading-relaxed font-medium text-muted">
+                <span aria-hidden className="h-px min-w-4 flex-1 bg-chalk/20" />
+                <p className="text-center text-[12px] leading-relaxed font-medium text-chalk/75">
                   Specifying for{" "}
-                  <span className="font-semibold text-ink tabular">{industries.length}</span>{" "}
+                  <span className="font-semibold text-chalk tabular">{industries.length}</span>{" "}
                   {industries.length === 1 ? "industry" : "industries"} since{" "}
-                  <span className="font-semibold text-ink tabular">{founded}</span>
+                  <span className="font-semibold text-chalk tabular">{founded}</span>
                 </p>
-                <span aria-hidden className="h-px min-w-4 flex-1 bg-rule" />
+                <span aria-hidden className="h-px min-w-4 flex-1 bg-chalk/20" />
               </div>
               <BrandMarquee
                 items={industries.map((industry) => industry.name)}

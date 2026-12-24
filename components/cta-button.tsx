@@ -19,7 +19,7 @@ const sizes = {
 export function CtaButton({ href, children, size = "md", className = "" }: Props) {
   const s = sizes[size];
   return (
-    <Link href={href} className={`btn btn--signal group ${s.link} ${className}`}>
+    <Link href={href} className={`btn btn--signal group rounded-full ${s.link} ${className}`}>
       <span>{children}</span>
       <span
         aria-hidden="true"
