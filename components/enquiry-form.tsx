@@ -284,7 +284,7 @@ export function EnquiryForm({
     return (
       <div
         ref={panel}
-        className="rounded-card border border-rule bg-surface p-7 shadow-[0_20px_40px_-34px_rgba(18,35,46,0.4)] md:p-10"
+        className="rounded-card border border-rule bg-surface p-7 shadow-[0_20px_40px_-34px_rgba(0,0,0,0.4)] md:p-10"
       >
         <span className="flex h-11 w-11 items-center justify-center rounded-chip bg-signal text-ink">
           <Check className="h-5 w-5" />
@@ -351,7 +351,7 @@ export function EnquiryForm({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-card border border-rule bg-surface p-5 shadow-[0_20px_40px_-36px_rgba(18,35,46,0.35)] sm:p-7 md:p-8"
+      className="rounded-card border border-rule bg-surface p-5 shadow-[0_20px_40px_-36px_rgba(0,0,0,0.35)] sm:p-7 md:p-8"
     >
       <input
         name="website"

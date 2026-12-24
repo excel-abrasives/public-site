@@ -56,6 +56,8 @@ export default async function AboutPage() {
           </>
         }
         body="Excel Abrasives manufactures diamond, CBN, bonded and coated abrasives from a single plant in Faridabad, Haryana. We are a specification business: the tool is designed around the part, then made in-house so the specification stays honest."
+        image="/images/sections/hero-sparks.jpg"
+        imageAlt="Sparks streaming from a grinding wheel in a dark workshop"
         meta={[
           { label: "Founded", value: String(founded) },
           { label: "Plant", value: company?.address ?? address.region },

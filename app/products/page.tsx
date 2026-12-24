@@ -108,6 +108,8 @@ export default async function ProductsPage(props: PageProps<"/products">) {
           </>
         }
         body="Not a stock list. Each family is a set of variables — grain, grit, hardness, bond, geometry, mounting — that we resolve against your part, your machine and your finish target."
+        image="/images/sections/diamond-tooling.jpg"
+        imageAlt="Diamond and CBN tooling — cup wheels, profile wheels, cutters and core drills on a dark surface"
         meta={[
           {
             label: "Product families",
@@ -193,7 +195,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
                       <Link
                         key={category.id}
                         href={`/products?category=${category.slug}`}
-                        className="group flex min-h-12 items-center justify-between gap-3 rounded-chip border border-rule bg-surface px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
+                        className="group flex min-h-12 items-center justify-between gap-3 rounded-full border border-rule bg-surface px-5 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
                       >
                         <span>{category.name}</span>
                         <span className="flex items-center gap-2 text-[12px] font-medium text-muted">

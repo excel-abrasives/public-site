@@ -36,7 +36,7 @@ export function SectionHeading({
       {link && (
         <Link
           href={link.href}
-          className={`link-action shrink-0 ${dark ? "text-signal hover:text-chalk" : ""}`}
+          className={`link-action shrink-0 ${dark ? "link-action--on-dark" : ""}`}
         >
           {link.label}
           <ArrowUpRight className="h-3.5 w-3.5" />

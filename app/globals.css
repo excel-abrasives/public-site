@@ -7,12 +7,12 @@
   --color-surface-2: #e8ece8;
   --color-rule: #d2d8d4;
 
-  /* Ink and text */
-  --color-ink: #12232e;
-  --color-ink-2: #0d1a22;
-  --color-muted: #4b5b66;
-  --color-muted-2: #62727d;
-  --color-chalk: #f4f7f4;
+  /* Ink and text — neutral blacks and greys, no navy cast */
+  --color-ink: #0a0a0a;
+  --color-ink-2: #000000;
+  --color-muted: #54565a;
+  --color-muted-2: #6d7075;
+  --color-chalk: #f7f7f5;
 
   /* Brand */
   --color-signal: #ffe100;
@@ -28,8 +28,11 @@
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  --radius-card: 4px;
-  --radius-chip: 3px;
+  /* Soft corners. Concentric nesting formula: inner radius = outer radius − gap,
+     with equal gap/padding on all sides. Pills: radius = height / 2; a badge inside
+     a pill cap has diameter = pillHeight − 2·gap and the same gap at the cap. */
+  --radius-card: 16px;
+  --radius-chip: 12px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -209,7 +212,7 @@
     height: 48px;
     padding-inline: 22px;
     border: 1px solid transparent;
-    border-radius: var(--radius-chip);
+    border-radius: 9999px;
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
@@ -243,7 +246,7 @@
 
   .btn--signal:hover:not(:disabled) {
     background: var(--color-signal-deep);
-    box-shadow: 0 8px 18px -12px rgb(18 35 46 / 0.55);
+    box-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.55);
   }
 
   .btn--ink {
@@ -253,18 +256,18 @@
 
   .btn--ink:hover:not(:disabled) {
     background: var(--color-ink-2);
-    box-shadow: 0 8px 18px -12px rgb(18 35 46 / 0.55);
+    box-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.55);
   }
 
   .btn--outline {
-    border-color: rgb(18 35 46 / 0.28);
+    border-color: rgb(10 10 10 / 0.28);
     background: var(--color-surface);
     color: var(--color-ink);
   }
 
   .btn--outline:hover:not(:disabled) {
     border-color: var(--color-ink);
-    box-shadow: 0 8px 18px -12px rgb(18 35 46 / 0.4);
+    box-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.4);
   }
 
   .btn__arrow {
@@ -280,6 +283,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  border-radius: 9999px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -301,7 +305,7 @@
 
 .link-action--on-dark {
   color: var(--color-chalk);
-  text-decoration-color: rgb(244 247 244 / 0.4);
+  text-decoration-color: rgb(247 247 245 / 0.4);
 }
 
 .link-action--on-dark:hover {
@@ -330,7 +334,7 @@
 }
 
 .plate--dark {
-  border-color: rgb(244 247 244 / 0.14);
+  border-color: rgb(247 247 245 / 0.14);
   background: var(--color-ink-2);
 }
 

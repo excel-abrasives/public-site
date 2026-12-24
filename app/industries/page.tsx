@@ -33,6 +33,8 @@ export default async function IndustriesPage() {
           </>
         }
         body="The same abrasive behaves differently in a cylinder bore, a bearing race and a granite slab. These are the industries we have specified for, most of them for decades."
+        image="/images/sections/grinding-sparks.jpg"
+        imageAlt="A grinding wheel throwing sparks across a dark workshop floor"
         meta={[
           {
             label: "Industries",
@@ -81,7 +83,7 @@ export default async function IndustriesPage() {
                               <Link
                                 key={slug}
                                 href={`/products/${slug}`}
-                                className="inline-flex min-h-9 items-center rounded-chip border border-rule bg-surface px-3 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
+                                className="inline-flex min-h-9 items-center rounded-full border border-rule bg-surface px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
                               >
                                 {product.name}
                               </Link>

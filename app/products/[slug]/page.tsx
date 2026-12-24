@@ -6,6 +6,7 @@ import { Suspense } from "react";
 
 import { ApiErrorState, ApiLoading } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
+import { CtaButton } from "@/components/cta-button";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import { ProductCard } from "@/components/product-card";
 import { SpecTable } from "@/components/spec-table";
@@ -88,14 +89,16 @@ async function ProductContent({
 
     return (
       <>
-        <section className="border-b border-rule bg-paper">
-          <div className="shell py-14 md:py-20">
-            <ApiErrorState title="Product details are unavailable." message={result.message} />
-            <div className="mt-8">
-              <Link href="/products" className="btn btn--outline">
-                Browse the range
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+        <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
+          <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
+            <div className="flex flex-1 flex-col items-center justify-center py-14 text-center">
+              <ApiErrorState title="Product details are unavailable." message={result.message} />
+              <div className="mt-8">
+                <Link href="/products" className="btn btn--outline">
+                  Browse the range
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -172,60 +175,107 @@ async function ProductContent({
       />
 
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="border-b border-rule bg-paper">
-        <div className="shell py-7 md:py-10">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 text-[12px] text-muted">
-              <li>
-                <Link
-                  href="/"
-                  className="underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-current"
-                >
-                  Home
-                </Link>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-muted-2" aria-hidden>
-                  /
-                </span>
-                <Link
-                  href="/products"
-                  className="underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-current"
-                >
-                  Products
-                </Link>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-muted-2" aria-hidden>
-                  /
-                </span>
-                <Link
-                  href={`/products?category=${category.slug}`}
-                  className="underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-current"
-                >
-                  {category.name}
-                </Link>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-muted-2" aria-hidden>
-                  /
-                </span>
-                <span className="text-ink">{product.name}</span>
-              </li>
-            </ol>
-          </nav>
+      <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/images/sections/diamond-tooling.jpg"
+            alt="Diamond and CBN tooling — cup wheels, profile wheels, cutters and core drills on a dark surface"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div aria-hidden className="absolute inset-0 bg-black/75" />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.05)_10%,rgba(0,0,0,0.82)_70%,rgba(0,0,0,0.96)_100%)]"
+          />
+          <div aria-hidden className="absolute inset-0 bg-linear-to-b from-black/85 via-black/10 to-black" />
+        </div>
 
-          <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-6">
-            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
-              <h1 className="h1 display max-w-[16ch] text-ink">{product.name}</h1>
-              <p className="mt-4 text-[15px] leading-snug font-semibold text-signal-ink">
-                {product.tagline}
-              </p>
+        <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
+          <div className="flex flex-1 flex-col items-center justify-center py-6 text-center md:py-8">
+            <nav aria-label="Breadcrumb" className="enter">
+              <ol className="flex flex-wrap items-center justify-center gap-2 text-[12px] text-chalk/60">
+                <li>
+                  <Link
+                    href="/"
+                    className="underline decoration-transparent underline-offset-4 transition-colors hover:text-chalk hover:decoration-current"
+                  >
+                    Home
+                  </Link>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-chalk/30" aria-hidden>
+                    /
+                  </span>
+                  <Link
+                    href="/products"
+                    className="underline decoration-transparent underline-offset-4 transition-colors hover:text-chalk hover:decoration-current"
+                  >
+                    Products
+                  </Link>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-chalk/30" aria-hidden>
+                    /
+                  </span>
+                  <Link
+                    href={`/products?category=${category.slug}`}
+                    className="underline decoration-transparent underline-offset-4 transition-colors hover:text-chalk hover:decoration-current"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-chalk/30" aria-hidden>
+                    /
+                  </span>
+                  <span aria-current="page" className="text-chalk/80">
+                    {product.name}
+                  </span>
+                </li>
+              </ol>
+            </nav>
+
+            <h1 className="h1 display enter mt-5 max-w-5xl text-balance text-chalk">
+              {product.name}
+            </h1>
+            <p className="enter enter-delay mt-3 text-[15px] leading-snug font-semibold text-signal">
+              {product.tagline}
+            </p>
+            <p className="lede enter enter-delay mt-4 max-w-2xl text-balance text-chalk/80">
+              {product.summary}
+            </p>
+
+            <div className="enter enter-delay mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
+              <CtaButton href={enquiryHref}>Request a quote</CtaButton>
+              <Link href="/products" className="link-action link-action--on-dark">
+                All families
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+            {product.facts.length > 0 && (
+              <dl className="enter enter-delay mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70">
+                {product.facts.map((fact, index) => (
+                  <div key={fact.label} className="flex items-baseline gap-2">
+                    {index > 0 && (
+                      <span aria-hidden className="text-chalk/30">
+                        &middot;
+                      </span>
+                    )}
+                    <dt>{fact.label}</dt>
+                    <dd className="font-semibold text-chalk tabular">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {/* Framed plate: outer radius 24px, padding 8px → inner plate radius 16px = 24 − 8 */}
+            <div className="enter enter-delay mt-5 rounded-[24px] bg-chalk/10 p-2 ring-1 ring-chalk/15 md:mt-6">
               <div
-                className={`plate relative aspect-square w-full ${
+                className={`plate relative aspect-square w-[160px] overflow-hidden md:w-[200px] ${
                   product.imageTone === "dark" ? "plate--dark" : ""
                 }`}
               >
@@ -234,43 +284,20 @@ async function ProductContent({
                   alt={product.name}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-contain p-7 md:p-9"
+                  sizes="200px"
+                  className="object-contain p-4"
                 />
               </div>
-              <p className="mt-3 flex items-center justify-between gap-4 text-[12px] text-muted">
-                <span>{product.name}</span>
-                <span>Excel Abrasives</span>
-              </p>
             </div>
+          </div>
 
-            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2">
-              <p className="lede max-w-xl">{product.summary}</p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href={enquiryHref} className="btn btn--signal">
-                  Request a quote
-                  <ArrowRight className="btn__arrow h-4 w-4" />
-                </Link>
-                <Link href="/products" className="btn btn--outline">
-                  All families
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <dl className="mt-8 grid border-b border-rule sm:grid-cols-2">
-                {product.facts.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="border-t border-rule py-3.5 sm:odd:border-r sm:odd:pr-5 sm:even:pl-5"
-                  >
-                    <dt className="label text-muted-2">{fact.label}</dt>
-                    <dd className="mt-1.5 text-[14px] leading-snug font-medium text-ink">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+          <div className="pb-5 md:pb-7">
+            <div className="flex items-center justify-center gap-4">
+              <span aria-hidden className="h-px min-w-4 flex-1 bg-chalk/20" />
+              <p className="text-center text-[12px] leading-relaxed font-medium text-chalk/75">
+                Product family · <span className="font-semibold text-chalk">{category.name}</span>
+              </p>
+              <span aria-hidden className="h-px min-w-4 flex-1 bg-chalk/20" />
             </div>
           </div>
         </div>
@@ -379,7 +406,7 @@ async function ProductContent({
                   <a
                     key={variant.id}
                     href={`#${variant.variantKey}`}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-chip border border-rule bg-surface px-3.5 py-1.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rule bg-surface px-4 py-1.5 text-[13px] font-semibold text-ink transition-colors hover:border-link hover:text-link"
                   >
                     {variant.name}
                   </a>
@@ -525,8 +552,8 @@ export default function ProductPage(props: PageProps<"/products/[slug]">) {
   return (
     <Suspense
       fallback={
-        <section className="border-b border-rule bg-paper">
-          <div className="shell py-14 md:py-20">
+        <section className="relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
+          <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
             <ApiLoading label="Loading product…" />
           </div>
         </section>
@@ -539,7 +566,7 @@ export default function ProductPage(props: PageProps<"/products/[slug]">) {
 
 function SpecGroupList({ group }: { group: SpecGroup }) {
   return (
-    <div className="overflow-hidden rounded-chip border border-rule bg-surface">
+    <div className="overflow-hidden rounded-card border border-rule bg-surface">
       {group.title && (
         <p className="border-b border-rule bg-surface-2 px-4 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-muted uppercase">
           {group.title}

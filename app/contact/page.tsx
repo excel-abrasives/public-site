@@ -94,6 +94,8 @@ export default async function ContactPage(props: PageProps<"/contact">) {
           </>
         }
         body="Material, machine, stock allowance, finish target — the more of that you can share, the sharper the recommendation. Drawings, photographs and samples all help."
+        image="/images/sections/diamond-tooling.jpg"
+        imageAlt="Diamond and CBN tooling — cup wheels, profile wheels, cutters and core drills on a dark surface"
         aside={
           company?.phone || company?.email ? (
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -102,7 +104,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                   href={telHref(company.phone)}
                   className="group flex items-center gap-3 rounded-card border border-rule bg-surface px-4 py-3.5 transition-colors hover:border-link"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-chip bg-signal text-ink">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-signal text-ink">
                     <Phone className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
@@ -118,7 +120,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                   href={mailtoHref(company.email)}
                   className="group flex items-center gap-3 rounded-card border border-rule bg-surface px-4 py-3.5 transition-colors hover:border-link"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-chip bg-signal text-ink">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-signal text-ink">
                     <Mail className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
@@ -254,7 +256,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     referrerPolicy="no-referrer-when-downgrade"
                     className="absolute inset-0 h-full w-full border-0"
                   />
-                  <span className="pointer-events-none absolute top-3 left-3 rounded-chip border border-rule bg-surface px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-ink uppercase">
+                  <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-rule bg-surface px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-ink uppercase">
                     Find the plant
                   </span>
                   <a
@@ -263,7 +265,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute right-3 bottom-3 inline-flex min-h-9 items-center gap-2 rounded-chip bg-ink px-3 py-2 text-[11px] font-semibold tracking-[0.06em] text-chalk uppercase transition-colors hover:bg-ink-2 hover:text-signal"
+                    className="absolute right-3 bottom-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-[11px] font-semibold tracking-[0.06em] text-chalk uppercase transition-colors hover:bg-ink-2 hover:text-signal"
                   >
                     Open in Maps
                     <ArrowUpRight className="h-3 w-3" />

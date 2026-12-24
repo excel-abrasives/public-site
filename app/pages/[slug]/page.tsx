@@ -70,10 +70,10 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
     }
 
     return (
-      <section className="border-b border-rule bg-paper">
-        <div className="shell py-14 md:py-20">
+      <section className="relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
+        <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
           <ApiErrorState title="This page is unavailable." message={result.message} />
-          <div className="mt-8">
+          <div className="mt-8 text-center">
             <Link href="/" className="btn btn--outline">
               Back to home
               <ArrowUpRight className="h-4 w-4" />
@@ -94,6 +94,8 @@ async function PageContent({ params }: Pick<PageProps<"/pages/[slug]">, "params"
     <>
       <PageHero
         title={page.title}
+        image="/images/sections/grinding-sparks.jpg"
+        imageAlt="A grinding wheel throwing sparks across a dark workshop floor"
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: page.title, href: `/pages/${page.slug}` },
@@ -142,8 +144,8 @@ export default function ContentPage(props: PageProps<"/pages/[slug]">) {
   return (
     <Suspense
       fallback={
-        <section className="border-b border-rule bg-paper">
-          <div className="shell py-14 md:py-20">
+        <section className="relative -mt-[72px] flex min-h-[100svh] flex-col bg-black text-chalk md:-mt-[76px]">
+          <div className="shell flex flex-1 flex-col justify-center pt-[72px] pb-14 md:pt-[76px]">
             <ApiLoading label="Loading page…" />
           </div>
         </section>

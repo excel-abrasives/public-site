@@ -8,7 +8,7 @@ export function PartnerStrip() {
       {partnerLogos.map((logo) => (
         <li
           key={logo.src}
-          className="flex items-center justify-center rounded-chip border border-rule bg-surface px-2.5 py-3"
+          className="flex items-center justify-center rounded-card border border-rule bg-surface px-2.5 py-3"
         >
           <Image
             src={logo.src}
@@ -30,7 +30,7 @@ export function PartnerWall() {
       {partnerLogos.map((logo) => (
         <li
           key={logo.src}
-          className="flex items-center justify-center rounded-chip border border-rule bg-surface px-4 py-4"
+          className="flex items-center justify-center rounded-card border border-rule bg-surface px-4 py-4"
         >
           <Image
             src={logo.src}

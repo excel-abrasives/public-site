@@ -41,7 +41,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-ink text-chalk md:-mt-[76px]">
+      <section className="relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
         <div className="absolute inset-0 -z-10">
           <Image
             src="/images/sections/grinding-sparks.jpg"
@@ -51,12 +51,12 @@ export default async function HomePage() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div aria-hidden className="absolute inset-0 bg-ink/70" />
+          <div aria-hidden className="absolute inset-0 bg-black/70" />
           <div
             aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,26,34,0.05)_10%,rgba(13,26,34,0.78)_70%,rgba(13,26,34,0.95)_100%)]"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.05)_10%,rgba(0,0,0,0.78)_70%,rgba(0,0,0,0.95)_100%)]"
           />
-          <div aria-hidden className="absolute inset-0 bg-linear-to-b from-ink/85 via-ink/10 to-ink" />
+          <div aria-hidden className="absolute inset-0 bg-linear-to-b from-black/85 via-black/10 to-black" />
         </div>
 
         <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
@@ -206,7 +206,7 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------------------------ How we specify */}
-      <section className="on-dark border-b border-ink-2 bg-ink text-chalk">
+      <section className="on-dark border-b border-rule bg-ink text-chalk">
         <div className="shell py-14 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -333,7 +333,7 @@ export default async function HomePage() {
                         <Link
                           key={slug}
                           href={`/products/${slug}`}
-                          className="inline-flex min-h-9 items-center rounded-chip border border-rule bg-surface px-3 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
+                          className="inline-flex min-h-9 items-center rounded-full border border-rule bg-surface px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
                         >
                           {product.name}
                         </Link>
@@ -426,7 +426,7 @@ export default async function HomePage() {
                 &ldquo;{testimonials[0].quote}&rdquo;
               </blockquote>
               <figcaption className="flex items-center gap-3.5 border-t border-rule pt-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-chip bg-signal text-[13px] font-bold text-ink">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-signal text-[13px] font-bold text-ink">
                   {testimonials[0].name.charAt(0)}
                 </span>
                 <div>

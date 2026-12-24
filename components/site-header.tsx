@@ -150,13 +150,26 @@ export function SiteHeader({ company, categories, products }: Props) {
   }, [mobile]);
 
   const productsActive = pathname.startsWith("/products");
-  // Dark glass over the home hero at the top; light frosted glass once
-  // scrolled and on every inner page.
-  const darkGlass = pathname === "/" && !scrolled;
+  // Every page opens on a dark full-screen hero, so the bar uses dark glass at
+  // the top of any route and light frosted glass once scrolled.
+  const darkGlass = !scrolled;
+
+  // Concentric geometry (see globals.css): outer bar radius R = H / 2, all end
+  // controls share height h, and inline padding g = (H − h) / 2, so each
+  // control's pill radius is h / 2 = R − g. Top: H 64, h 48, g 8.
+  // Scrolled: H 56, h 44, g 6. Nav p-1 (4px): inner item height = h − 8,
+  // item radius = navRadius − 4.
+  const controlHeight = scrolled ? "h-11" : "h-12";
+  const controlBox = scrolled ? "h-11 w-11" : "h-12 w-12";
+  const controlRadius = scrolled ? "rounded-[22px]" : "rounded-[24px]";
+  const navItemHeight = scrolled ? "h-9" : "h-10";
+  const navItemRadius = scrolled ? "rounded-[18px]" : "rounded-[20px]";
+  const navRadius = scrolled ? "rounded-[22px]" : "rounded-[24px]";
+  const barRadius = scrolled ? "rounded-[28px]" : "rounded-[32px]";
 
   const itemActive = darkGlass
     ? "bg-chalk/20 text-chalk shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
-    : "bg-surface text-ink shadow-[0_1px_2px_rgba(18,35,46,0.14)]";
+    : "bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.14)]";
   const itemIdle = darkGlass
     ? "text-chalk/80 hover:bg-chalk/10 hover:text-chalk"
     : "text-ink/75 hover:bg-surface hover:text-ink";
@@ -167,23 +180,24 @@ export function SiteHeader({ company, categories, products }: Props) {
         <div className="relative">
           <div className="shell flex h-[72px] items-center md:h-[76px]">
             <div
-              className={`mx-auto grid w-full max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-full border pl-2.5 pr-2.5 backdrop-blur-[18px] transition-[height,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:pl-3 md:pr-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
-                scrolled ? "h-[54px] md:h-[56px]" : "h-[60px] md:h-[64px]"
-              } ${
+              className={`mx-auto grid w-full max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 backdrop-blur-[18px] transition-[height,padding,border-radius,background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
+                scrolled ? "h-14 px-1.5" : "h-16 px-2"
+              } ${barRadius} ${
                 darkGlass
-                  ? "border-chalk/15 bg-ink/40 text-chalk shadow-[0_20px_45px_-28px_rgba(0,0,0,0.7)]"
-                  : "border-rule/60 bg-surface/85 text-ink shadow-[0_16px_36px_-26px_rgba(18,35,46,0.4)]"
+                  ? "bg-ink/40 text-chalk shadow-[inset_0_0_0_1px_rgba(247,247,245,0.15),0_20px_45px_-28px_rgba(0,0,0,0.7)]"
+                  : "bg-surface/85 text-ink shadow-[inset_0_0_0_1px_rgba(210,216,212,0.6),0_16px_36px_-26px_rgba(0,0,0,0.4)]"
               }`}
             >
               <Logo
                 priority
+                size={scrolled ? "xs" : "lg"}
                 tone={darkGlass ? "dark" : "light"}
                 className={darkGlass ? "" : "[&>span>span:last-child]:text-ink/70"}
               />
 
               <nav
-                className={`hidden items-center gap-0.5 rounded-full border p-1 lg:flex ${
-                  darkGlass ? "border-chalk/15 bg-chalk/10" : "border-rule/60 bg-ink/5"
+                className={`hidden items-center gap-0.5 p-1 lg:flex ${controlHeight} ${navRadius} ${
+                  darkGlass ? "bg-chalk/10" : "bg-ink/5"
                 }`}
                 aria-label="Primary"
               >
@@ -202,7 +216,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                       setPinned(true);
                       setMega(true);
                     }}
-                    className={`relative flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
+                    className={`relative flex ${navItemHeight} items-center gap-1.5 ${navItemRadius} px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
                       mega || productsActive ? itemActive : itemIdle
                     }`}
                   >
@@ -222,7 +236,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                       key={item.href}
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative flex h-9 items-center rounded-full px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
+                      className={`relative flex ${navItemHeight} items-center ${navItemRadius} px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors ${
                         active ? itemActive : itemIdle
                       }`}
                     >
@@ -256,7 +270,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                 )}
                 <CtaButton
                   href="/contact"
-                  size="sm"
+                  size={scrolled ? "sm" : "md"}
                   className="hidden sm:inline-flex"
                 >
                   Get a quote
@@ -268,7 +282,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                   aria-label="Open menu"
                   aria-expanded={mobile}
                   aria-controls="mobile-menu"
-                  className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
+                  className={`flex ${controlBox} items-center justify-center ${controlRadius} border transition-colors lg:hidden ${
                     darkGlass
                       ? "border-chalk/20 bg-chalk/10 text-chalk hover:bg-chalk/20"
                       : "border-rule bg-surface/70 text-ink hover:border-ink hover:bg-paper"
@@ -293,7 +307,7 @@ export function SiteHeader({ company, categories, products }: Props) {
             }`}
           >
             <div className="shell">
-              <div className="mx-auto max-h-[calc(100dvh-104px)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-2xl border border-rule bg-surface shadow-[0_28px_56px_-32px_rgba(18,35,46,0.5)]">
+              <div className="mx-auto max-h-[calc(100dvh-104px)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-2xl border border-rule bg-surface shadow-[0_28px_56px_-32px_rgba(0,0,0,0.5)]">
                 {categories.length === 0 || products.length === 0 ? (
                   <div className="px-6 py-10">
                     <p className="text-[14px] text-muted">
@@ -332,7 +346,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                                       href={`/products/${product.slug}`}
                                       onMouseEnter={() => setPreview(product)}
                                       onFocus={() => setPreview(product)}
-                                      className="group flex items-center justify-between gap-3 rounded-lg px-2 py-2 text-[14px] leading-snug font-medium text-muted transition-colors hover:bg-paper hover:text-link-deep"
+                                      className="group flex items-center justify-between gap-3 rounded-chip px-2 py-2 text-[14px] leading-snug font-medium text-muted transition-colors hover:bg-paper hover:text-link-deep"
                                     >
                                       {product.name}
                                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-link opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -413,7 +427,7 @@ export function SiteHeader({ company, categories, products }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className={`absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col rounded-l-2xl border-l border-rule/60 bg-surface/90 shadow-[-24px_0_48px_-32px_rgba(18,35,46,0.5)] backdrop-blur-[18px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col rounded-l-2xl border-l border-rule/60 bg-surface/90 shadow-[-24px_0_48px_-32px_rgba(0,0,0,0.5)] backdrop-blur-[18px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobile ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -424,7 +438,7 @@ export function SiteHeader({ company, categories, products }: Props) {
               type="button"
               onClick={() => setMobile(false)}
               aria-label="Close menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-rule bg-surface/80 text-ink transition-colors hover:border-ink hover:bg-paper"
+              className="flex h-11 w-11 items-center justify-center rounded-[22px] border border-rule bg-surface/80 text-ink transition-colors hover:border-ink hover:bg-paper"
             >
               <Close className="h-5 w-5" />
             </button>
@@ -539,7 +553,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                       <a
                         href={telHref(company.phone)}
                         onClick={() => setMobile(false)}
-                        className="btn btn--outline h-12 gap-2 rounded-full px-4"
+                        className="btn btn--outline h-12 gap-2 rounded-[24px] px-4"
                       >
                         <Phone className="h-3.5 w-3.5 text-link" />
                         Call us
@@ -549,7 +563,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                       <a
                         href={company.whatsapp}
                         onClick={() => setMobile(false)}
-                        className="btn btn--outline h-12 gap-2 rounded-full px-4"
+                        className="btn btn--outline h-12 gap-2 rounded-[24px] px-4"
                         target="_blank"
                         rel="noopener noreferrer"
                       >

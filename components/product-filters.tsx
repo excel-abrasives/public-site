@@ -110,7 +110,7 @@ export function ProductFilters({
                 type="button"
                 onClick={() => selectCategory(filter.id)}
                 aria-pressed={isActive}
-                className={`flex h-10 shrink-0 items-center gap-2 rounded-chip border px-3.5 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200 ${
+                className={`flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors duration-200 ${
                   isActive
                     ? "border-ink/15 bg-signal text-ink"
                     : "border-rule bg-surface text-muted hover:border-ink/35 hover:text-ink"
