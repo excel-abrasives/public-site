@@ -23,8 +23,8 @@ export function SectionHeading({
     <div
       className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}
     >
-      <div className="max-w-2xl">
-        <h2 className={`h2 display ${dark ? "text-chalk" : "text-ink"}`}>{title}</h2>
+      <div className="max-w-4xl">
+        <h2 className={`h2 display-logo ${dark ? "text-chalk" : "text-ink"}`}>{title}</h2>
         {body && (
           <p
             className={`lede mt-5 max-w-xl ${dark ? "text-chalk/80" : "text-muted"}`}

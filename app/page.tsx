@@ -214,7 +214,7 @@ export default async function HomePage() {
         <div className="shell w-full py-12 md:py-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <h2 className="h2 display max-w-[16ch] text-chalk">
+              <h2 className="h2 display-logo max-w-[16ch] text-chalk">
                 We do not sell abrasives off a shelf. We specify them.
               </h2>
               <p className="lede mt-6 max-w-md text-chalk/80">
@@ -292,7 +292,7 @@ export default async function HomePage() {
       <section id="industries" className="flex min-h-[100svh] items-center border-b border-rule bg-paper">
         <div className="shell w-full py-10 md:py-14">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <h2 className="h2 display max-w-[18ch] text-ink">
+            <h2 className="h2 display-logo max-w-[18ch] text-ink">
               Where the tolerance is decided.
             </h2>
             <div className="max-w-md">
@@ -351,7 +351,7 @@ export default async function HomePage() {
             </figure>
 
             <div className="lg:col-span-5">
-              <h2 className="h2 display max-w-[16ch] text-ink">
+              <h2 className="h2 display-logo max-w-[16ch] text-ink">
                 Specification, bond, batch — controlled in one plant.
               </h2>
               <p className="body-copy mt-5 max-w-lg">
@@ -401,7 +401,7 @@ export default async function HomePage() {
       <section className="flex min-h-[100svh] items-stretch border-b border-rule bg-paper">
         <div className="shell flex w-full flex-col justify-between py-10 md:py-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="h2 display max-w-4xl text-ink">
+            <h2 className="h2 display-logo max-w-4xl text-ink">
               Judged on the line, not in the brochure.
             </h2>
             <p className="max-w-sm text-[14px] leading-relaxed text-muted">

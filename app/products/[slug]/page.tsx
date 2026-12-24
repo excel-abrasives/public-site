@@ -325,7 +325,7 @@ async function ProductContent({
         <div className="shell py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <h2 className="h2 display text-ink">Overview</h2>
+              <h2 className="h2 display-logo text-ink">Overview</h2>
               <div className="prose-copy mt-5 max-w-[62ch] text-[16px] leading-[1.75] text-muted">
                 {product.intro.map((paragraph, index) => (
                   <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
@@ -386,7 +386,7 @@ async function ProductContent({
           <div className="shell py-14 md:py-20">
             <div className="flex flex-col gap-4 border-b border-rule pb-7 md:flex-row md:items-end md:justify-between">
               <div>
-                <h2 className="h2 display text-ink">Range and dimensions.</h2>
+                <h2 className="h2 display-logo text-ink">Range and dimensions.</h2>
                 <p className="mt-2 text-[13px] text-muted">
                   <span className="font-mono font-medium tabular">
                     {product.variants.length}
@@ -519,11 +519,13 @@ async function ProductContent({
       <section className="border-b border-rule bg-paper">
         <div className="shell py-14 md:py-20">
           <div className="flex items-end justify-between gap-6">
-            <h2 className="h2 display text-ink">Often specified together.</h2>
-            <Link href="/products" className="link-action hidden shrink-0 sm:inline-flex">
-              All families
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            <h2 className="h2 display-logo text-ink">Often specified together.</h2>
+            <span className="hidden shrink-0 sm:block">
+              <Link href="/products" className="link-action">
+                All families
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </span>
           </div>
 
           {!relatedResult.ok ? (

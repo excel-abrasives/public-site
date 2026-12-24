@@ -33,6 +33,7 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+
 const fallbackDescription =
   "Excel Abrasives manufactures diamond, CBN, bonded and coated abrasives in Faridabad, India. Single pass honing tools, grinding wheels, cutting discs and surface finishing products for manufacturers who work to tight tolerances.";
 

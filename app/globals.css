@@ -146,28 +146,42 @@
   font-synthesis-weight: none;
 }
 
+.display .scribble-mark {
+  font-style: italic;
+}
+
+/* Logo-style section headings: uppercase expanded Archivo (matches logo lockup). */
+.display-logo {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  font-synthesis-weight: none;
+}
+
 .h1 {
   font-size: clamp(2.5rem, 6vw, 6rem);
   line-height: 0.98;
 }
 
 .h2 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  font-stretch: normal;
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3vw, 2.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 .display-xl {
-  font-size: clamp(2.75rem, 8.2vw, 7.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.022em;
-}
-
-.display .scribble-mark {
-  font-style: italic;
+  font-size: clamp(2.2rem, 6.2vw, 5.9rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
 }
 
 .h3 {

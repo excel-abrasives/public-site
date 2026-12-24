@@ -143,7 +143,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
               <div className="flex items-end justify-between gap-6 border-b border-rule pb-5">
-                <h2 className="h2 display max-w-[16ch] text-ink">
+                <h2 className="h2 display-logo max-w-[16ch] text-ink">
                   Tell us about the application.
                 </h2>
                 <span className="hidden shrink-0 text-[12px] text-muted sm:block">
@@ -295,7 +295,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
         <div className="shell py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <h2 className="h2 display max-w-[16ch] text-ink">
+              <h2 className="h2 display-logo max-w-[16ch] text-ink">
                 Questions we answer most.
               </h2>
               <p className="body-copy mt-5 max-w-sm">

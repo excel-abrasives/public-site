@@ -58,8 +58,8 @@ export function IndustryBento({ items, variant = "page" }: Props) {
 
           <div className="relative flex h-full flex-col justify-end p-4 md:p-5">
             <h2
-              className={`display leading-none text-chalk ${
-                home ? "text-[clamp(1.15rem,1.7vw,1.55rem)]" : "text-[clamp(1.35rem,2vw,2rem)]"
+              className={`display-logo leading-none text-chalk ${
+                home ? "text-[clamp(0.98rem,1.4vw,1.28rem)]" : "text-[clamp(1.1rem,1.6vw,1.55rem)]"
               }`}
             >
               {industry.name}

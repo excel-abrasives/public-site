@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { getSite } from "@/lib/api";
@@ -22,8 +23,19 @@ export async function CtaBand({
   return (
     <section className="relative flex min-h-[100svh] items-stretch overflow-hidden bg-signal text-ink">
       <div className="shell flex w-full flex-col justify-between py-10 md:py-14">
-        <div className="flex flex-1 items-center">
-          <h2 className="display display-xl max-w-[20ch] text-ink">{title}</h2>
+        <div className="grid flex-1 grid-cols-1 gap-8 py-8 lg:grid-cols-12 lg:grid-rows-[1fr] lg:items-stretch lg:gap-12">
+          <h2 className="display-logo display-xl max-w-[14ch] text-ink lg:col-span-7 lg:self-center">
+            {title}
+          </h2>
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-card border border-ink/15 bg-ink lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[300px]">
+            <Image
+              src="/images/sections/diamond-tooling.jpg"
+              alt="Diamond and CBN tooling — cup wheels, profile wheels, cutters and core drills"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover object-center"
+            />
+          </div>
         </div>
 
         <div className="grid gap-6 border-t border-ink/20 pt-6 md:grid-cols-12 md:items-end md:gap-10">

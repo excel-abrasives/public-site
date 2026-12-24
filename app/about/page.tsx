@@ -75,7 +75,7 @@ export default async function AboutPage() {
         <div className="shell py-14 md:py-20">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <h2 className="h2 display max-w-[20ch] text-ink">
+              <h2 className="h2 display-logo max-w-[20ch] text-ink">
                 A manufacturer first. A supplier second.
               </h2>
 
@@ -156,7 +156,7 @@ export default async function AboutPage() {
         <div className="shell py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <h2 className="h2 display text-ink">Four capabilities, one plant.</h2>
+              <h2 className="h2 display-logo text-ink">Four capabilities, one plant.</h2>
               <p className="body-copy mt-5 max-w-sm">
                 Superabrasives, bonded abrasives, coated and non-woven products, and diamond
                 tooling — manufactured and finished together.
@@ -242,7 +242,7 @@ export default async function AboutPage() {
       <section className="on-dark border-b border-rule bg-ink text-chalk">
         <div className="shell py-14 md:py-20">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h2 className="h2 display max-w-[20ch] text-chalk">
+            <h2 className="h2 display-logo max-w-[20ch] text-chalk">
               Three rules we do not trade away.
             </h2>
             <p className="max-w-sm text-[14px] leading-relaxed text-chalk/80">
@@ -279,7 +279,7 @@ export default async function AboutPage() {
       <section className="border-b border-rule bg-surface-2">
         <div className="shell py-14 md:py-16">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="h2 display max-w-[24ch] text-ink">
+            <h2 className="h2 display-logo max-w-[24ch] text-ink">
               The lines of India&rsquo;s manufacturers.
             </h2>
             <p className="max-w-sm text-[14px] leading-relaxed text-muted">

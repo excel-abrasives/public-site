@@ -161,7 +161,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
             <div className="shell py-14 md:py-20">
               <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="lg:col-span-4">
-                  <h2 className="h2 display max-w-[18ch] text-ink">
+                  <h2 className="h2 display-logo max-w-[18ch] text-ink">
                     Three questions before the first sample.
                   </h2>
                   <p className="body-copy mt-5 max-w-sm">
