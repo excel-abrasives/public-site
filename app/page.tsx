@@ -40,23 +40,16 @@ export default async function HomePage() {
     <>
       {/* ---------------------------------------------------------------- Hero */}
       <section className="border-b border-rule bg-paper">
-        <div className="shell py-12 md:py-20">
+        <div className="shell py-14 md:py-20 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-x-16 lg:gap-y-0">
-            <div className="lg:col-span-5 xl:col-span-6">
-              <h1 className="h1 display max-w-[20ch] text-ink">
-                Abrasives specified for the{" "}
-                <span className="relative inline-block">
-                  work.
-                  <span className="absolute -bottom-1.5 left-0 h-[3px] w-full bg-signal rounded-sm" aria-hidden />
-                </span>
+            <div className="lg:col-span-5">
+              <h1 className="h1 display max-w-[13ch] text-balance text-ink">
+                Abrasives specified for the <span className="mark">work.</span>
               </h1>
-              <p className="lede mt-6 max-w-[62ch] text-muted">
-                {company ? company.tagline : "Precision abrasives, engineered to the application."}{" "}
-                Diamond, CBN, bonded and coated abrasives, specified around your
-                material, machine and finish target — made in one plant in
-                Faridabad, batch after batch.
+              <p className="lede mt-7 max-w-[30ch] text-muted">
+                {company ? company.tagline : "Precision abrasives, engineered to the application."}
               </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-3">
                 <Link href="/products" className="btn btn--signal">
                   Explore the range
                   <ArrowRight className="btn__arrow h-4 w-4" />
@@ -68,14 +61,14 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 xl:col-span-6">
-              <figure className="plate relative aspect-[4/3] w-full overflow-hidden rounded-chip border border-rule bg-surface-2 shadow-[0_24px_48px_-24px_rgba(18,35,46,0.12)]">
+            <div className="lg:col-span-7">
+              <figure className="plate plate--dark relative aspect-[4/3] w-full overflow-hidden rounded-chip">
                 <Image
-                  src="/images/sections/hero-sparks.jpg"
-                  alt="Grinding sparks at the Excel Abrasives plant, IMT Faridabad"
+                  src="/images/sections/diamond-tooling.jpg"
+                  alt="EXCEL diamond and CBN tooling — cup wheels, cutting blades and core drills"
                   fill
                   priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover object-center"
                 />
               </figure>
@@ -351,14 +344,14 @@ export default async function HomePage() {
               <div className="plate plate--photo relative aspect-[4/3] w-full">
                 <Image
                   src="/images/sections/quality.jpg"
-                  alt="Machined tool bodies and honing sleeves produced at the Excel Abrasives plant"
+                  alt="Bonded abrasive wheels and stones manufactured at the Excel Abrasives plant, Faridabad"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>
               <figcaption className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
-                <span>Tool bodies · machined in house</span>
+                <span>Bonded wheels · made in house</span>
                 <span>IMT Faridabad</span>
               </figcaption>
             </figure>
