@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import { ApiErrorState } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight } from "@/components/icons";
+import { IndustryBento } from "@/components/industry-bento";
 import { PageHero } from "@/components/page-hero";
 import { ScribbleMark } from "@/components/scribble-mark";
 import { getAllProducts, getIndustries } from "@/lib/api";
@@ -51,52 +51,19 @@ export default async function IndustriesPage() {
           {!industriesResult.ok ? (
             <ApiErrorState message={industriesResult.message} />
           ) : (
-            <ul className="grid gap-5">
-              {industries.map((industry) => (
-                <li
-                  key={industry.slug}
-                  id={industry.slug}
-                  className="scroll-mt-24 glass rounded-[24px] p-2"
-                >
-                  <div className="grid items-start gap-5 md:grid-cols-12 md:gap-8">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-rule/70 bg-surface-2 md:col-span-4 md:aspect-[4/3]">
-                      <Image
-                        src={industry.image}
-                        alt={industry.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="px-3 pb-4 pt-1 md:col-span-8 md:px-4 md:py-5">
-                      <h2 className="text-[clamp(1.3rem,2vw,1.75rem)] leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:108%]">
-                        {industry.name}
-                      </h2>
-                      <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-muted">
-                        {industry.description}
-                      </p>
-                      {industry.productSlugs.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {industry.productSlugs.map((slug) => {
-                            const product = productBySlug.get(slug);
-                            if (!product) return null;
-                            return (
-                              <Link
-                                key={slug}
-                                href={`/products/${slug}`}
-                                className="glass glass--strong inline-flex min-h-9 items-center rounded-full px-3.5 text-[11px] font-semibold tracking-[0.05em] text-ink uppercase transition-colors hover:border-link hover:text-link"
-                              >
-                                {product.name}
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <IndustryBento
+              variant="page"
+              items={industries.map((industry) => ({
+                slug: industry.slug,
+                name: industry.name,
+                description: industry.description,
+                image: industry.image,
+                products: industry.productSlugs.flatMap((slug) => {
+                  const product = productBySlug.get(slug);
+                  return product ? [{ slug: product.slug, name: product.name }] : [];
+                }),
+              }))}
+            />
           )}
 
           <div className="mt-8">

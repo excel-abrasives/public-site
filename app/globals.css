@@ -160,6 +160,12 @@
   font-stretch: normal;
 }
 
+.display-xl {
+  font-size: clamp(2.75rem, 8.2vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.022em;
+}
+
 .display .scribble-mark {
   font-style: italic;
 }
@@ -512,6 +518,29 @@
 .marquee-track {
   display: flex;
   width: max-content;
+}
+
+/* Bento tiles: under reduced motion keep the reveal content visible with no
+   transition/scale animation. */
+@media (prefers-reduced-motion: reduce) {
+  .bento-reveal {
+    max-height: none !important;
+    margin-top: 0.5rem !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .bento-tile,
+  .bento-tile img {
+    transition: none !important;
+  }
+
+  .bento-tile:hover img,
+  .bento-tile:focus-within img {
+    scale: 1 !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

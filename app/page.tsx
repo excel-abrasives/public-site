@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ApiErrorState } from "@/components/api-error";
 import { BrandMarquee } from "@/components/brand-marquee";
 import { CtaBand } from "@/components/cta-band";
+import { IndustryBento } from "@/components/industry-bento";
 import { CtaButton } from "@/components/cta-button";
 import { ArrowUpRight, Check, Phone, WhatsApp } from "@/components/icons";
 import { PartnerStrip } from "@/components/partner-strip";
@@ -310,56 +311,31 @@ export default async function HomePage() {
           {!industriesResult.ok ? (
             <ApiErrorState className="mt-8" message={industriesResult.message} />
           ) : (
-            <ul className="mt-8 grid gap-x-10 md:grid-cols-2">
-              {industries.map((industry) => (
-                <li key={industry.slug} className="group border-b border-rule">
-                  <div className="flex gap-4 py-3.5">
-                    <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-card border border-rule bg-surface-2">
-                      <Image
-                        src={industry.image}
-                        alt={industry.name}
-                        fill
-                        sizes="112px"
-                        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-[17px] leading-tight font-bold tracking-[-0.012em] text-ink [font-stretch:106%]">
-                        {industry.name}
-                      </h3>
-                      <p className="mt-1.5 max-w-xl text-[13px] leading-snug text-muted">
-                        {industry.description}
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {industry.productSlugs.map((slug) => {
-                          const product = productBySlug.get(slug);
-                          if (!product) return null;
-                          return (
-                            <Link
-                              key={slug}
-                              href={`/products/${slug}`}
-                              className="glass glass--flat inline-flex min-h-7 items-center rounded-full px-2.5 text-[10px] font-semibold tracking-[0.04em] text-ink uppercase transition-colors hover:border-link hover:text-link"
-                            >
-                              {product.name}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-7">
+              <IndustryBento
+                variant="home"
+                items={industries.map((industry) => ({
+                  slug: industry.slug,
+                  name: industry.name,
+                  description: industry.description,
+                  image: industry.image,
+                  products: industry.productSlugs.flatMap((slug) => {
+                    const product = productBySlug.get(slug);
+                    return product ? [{ slug: product.slug, name: product.name }] : [];
+                  }),
+                }))}
+              />
+            </div>
           )}
         </div>
       </section>
 
       {/* --------------------------------------------------------- Manufacturing */}
       <section className="flex min-h-[100svh] items-center border-b border-rule bg-surface">
-        <div className="shell w-full py-12 md:py-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-            <figure className="lg:col-span-6">
-              <div className="plate plate--photo relative aspect-[4/3] w-full">
+        <div className="shell w-full py-10 md:py-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <figure className="lg:col-span-7">
+              <div className="plate plate--photo relative aspect-[5/4] w-full">
                 <Image
                   src="/images/sections/quality.jpg"
                   alt="Bonded abrasive wheels and stones manufactured at the Excel Abrasives plant, Faridabad"
@@ -374,8 +350,8 @@ export default async function HomePage() {
               </figcaption>
             </figure>
 
-            <div className="lg:col-span-6">
-              <h2 className="h2 display max-w-[18ch] text-ink">
+            <div className="lg:col-span-5">
+              <h2 className="h2 display max-w-[16ch] text-ink">
                 Specification, bond, batch — controlled in one plant.
               </h2>
               <p className="body-copy mt-5 max-w-lg">
@@ -422,8 +398,8 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------------------------------------- Proof */}
-      <section className="flex min-h-[100svh] items-center border-b border-rule bg-paper">
-        <div className="shell w-full py-10 md:py-12">
+      <section className="flex min-h-[100svh] items-stretch border-b border-rule bg-paper">
+        <div className="shell flex w-full flex-col justify-between py-10 md:py-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="h2 display max-w-4xl text-ink">
               Judged on the line, not in the brochure.
@@ -434,7 +410,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="my-7 grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <figure className="flex flex-col border-t border-rule pt-6 lg:col-span-7">
               <span aria-hidden className="h-1.5 w-10 bg-signal" />
               <blockquote className="mt-6 text-[clamp(1.35rem,2.3vw,2rem)] leading-[1.32] font-bold tracking-[-0.022em] text-ink">
@@ -466,7 +442,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6 border-t border-rule pt-6">
+          <div className="border-t border-rule pt-6">
             <h3 className="h3 max-w-2xl text-ink">
               Specified into the lines of India&rsquo;s manufacturers.
             </h3>
