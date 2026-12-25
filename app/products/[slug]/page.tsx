@@ -257,16 +257,16 @@ async function ProductContent({
             </div>
 
             {product.facts.length > 0 && (
-              <dl className="enter enter-delay mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70">
-                {product.facts.map((fact, index) => (
-                  <div key={fact.label} className="flex items-baseline gap-2">
-                    {index > 0 && (
-                      <span aria-hidden className="text-chalk/30">
-                        &middot;
-                      </span>
-                    )}
-                    <dt>{fact.label}</dt>
-                    <dd className="font-semibold text-chalk tabular">{fact.value}</dd>
+              <dl className="enter enter-delay mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70 sm:gap-x-5">
+                {product.facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="inline-flex max-w-full items-baseline gap-2 whitespace-nowrap"
+                  >
+                    <dt className="shrink-0">{fact.label}</dt>
+                    <dd className="whitespace-normal font-semibold text-chalk tabular">
+                      {fact.value}
+                    </dd>
                   </div>
                 ))}
               </dl>

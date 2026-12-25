@@ -85,16 +85,16 @@ export function PageHero({
           )}
 
           {meta && meta.length > 0 && (
-            <dl className="enter enter-delay mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70">
-              {meta.map((item, index) => (
-                <div key={item.label} className="flex items-baseline gap-2">
-                  {index > 0 && (
-                    <span aria-hidden className="text-chalk/30">
-                      &middot;
-                    </span>
-                  )}
-                  <dt>{item.label}</dt>
-                  <dd className="font-semibold text-chalk tabular">{item.value}</dd>
+            <dl className="enter enter-delay mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70 sm:gap-x-5">
+              {meta.map((item) => (
+                <div
+                  key={item.label}
+                  className="inline-flex max-w-full items-baseline gap-2 whitespace-nowrap"
+                >
+                  <dt className="shrink-0">{item.label}</dt>
+                  <dd className="whitespace-normal font-semibold text-chalk tabular">
+                    {item.value}
+                  </dd>
                 </div>
               ))}
             </dl>

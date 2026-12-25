@@ -27,7 +27,7 @@ export async function CtaBand({
           <h2 className="display-logo display-xl max-w-[14ch] text-ink lg:col-span-7 lg:self-center">
             {title}
           </h2>
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-card border border-ink/15 bg-ink lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[300px]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-card border border-ink/15 bg-ink lg:col-span-5 lg:aspect-[5/4] lg:h-auto lg:min-h-[300px] lg:self-center">
             <Image
               src="/images/sections/diamond-tooling.jpg"
               alt="Diamond and CBN tooling — cup wheels, profile wheels, cutters and core drills"

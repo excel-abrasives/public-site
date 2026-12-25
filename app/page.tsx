@@ -78,9 +78,9 @@ export default async function HomePage() {
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <p className="enter enter-delay mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70">
+            <p className="enter enter-delay mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12px] leading-relaxed text-chalk/70 sm:gap-x-3">
               <span className="font-semibold text-chalk">Founded {founded}</span>
-              <span aria-hidden className="text-chalk/30">
+              <span aria-hidden className="hidden text-chalk/30 sm:inline">
                 &middot;
               </span>
               <span>
@@ -89,14 +89,14 @@ export default async function HomePage() {
                 </span>{" "}
                 product families
               </span>
-              <span aria-hidden className="text-chalk/30">
+              <span aria-hidden className="hidden text-chalk/30 sm:inline">
                 &middot;
               </span>
               <span>
                 <span className="font-semibold text-chalk tabular">{partnerLogos.length}</span> OEM
                 partners
               </span>
-              <span aria-hidden className="text-chalk/30">
+              <span aria-hidden className="hidden text-chalk/30 sm:inline">
                 &middot;
               </span>
               <span>
