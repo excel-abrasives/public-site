@@ -539,7 +539,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bento-reveal {
     max-height: none !important;
-    margin-top: 0.5rem !important;
     opacity: 1 !important;
     overflow: visible !important;
     transform: none !important;

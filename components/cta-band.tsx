@@ -1,10 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { getSite } from "@/lib/api";
 import { telHref } from "@/lib/site";
 
-import { ArrowRight, Phone, WhatsApp } from "./icons";
+import { CtaButton } from "./cta-button";
+import { Phone, WhatsApp } from "./icons";
 
 type Props = {
   title: string;
@@ -40,27 +40,33 @@ export async function CtaBand({
 
         <div className="grid gap-6 border-t border-ink/20 pt-6 md:grid-cols-12 md:items-end md:gap-10">
           <p className="max-w-xl text-[15px] leading-[1.7] text-ink/80 md:col-span-5">{body}</p>
-          <div className="flex flex-wrap items-center gap-3 md:col-span-7 md:justify-end">
-            <Link href={primary.href} className="btn btn--ink h-[52px] px-7 text-[13px]">
+          <div className="flex flex-col gap-3 md:col-span-7 md:items-end">
+            <CtaButton href={primary.href} size="lg" tone="ink">
               {primary.label}
-              <ArrowRight className="btn__arrow h-4 w-4" />
-            </Link>
-            {company?.phone && (
-              <a href={telHref(company.phone)} className="btn btn--outline h-[52px] px-7 text-[13px]">
-                <Phone className="h-4 w-4" />
-                {company.phone}
-              </a>
-            )}
-            {company?.whatsapp && (
-              <a
-                href={company.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] font-semibold tracking-[0.06em] text-ink/80 uppercase underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-current"
-              >
-                <WhatsApp className="h-3.5 w-3.5" />
-                Or send it on WhatsApp
-              </a>
+            </CtaButton>
+            {(company?.phone || company?.whatsapp) && (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                {company?.phone && (
+                  <a
+                    href={telHref(company.phone)}
+                    className="inline-flex min-h-11 items-center gap-2 py-1 text-[12px] font-semibold tracking-[0.06em] text-ink/75 uppercase underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {company.phone}
+                  </a>
+                )}
+                {company?.whatsapp && (
+                  <a
+                    href={company.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 py-1 text-[12px] font-semibold tracking-[0.06em] text-ink/75 uppercase underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                  >
+                    <WhatsApp className="h-3.5 w-3.5" />
+                    Or send it on WhatsApp
+                  </a>
+                )}
+              </div>
             )}
           </div>
         </div>
