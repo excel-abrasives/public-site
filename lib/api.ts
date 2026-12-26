@@ -191,7 +191,9 @@ async function requestJson<T>(path: string): Promise<ApiResult<T>> {
     // the catalogue error state with an empty runtime log.
     console.error(
       `[public-api] ${apiUrl(path)} failed:`,
-      error instanceof Error ? `${error.name}: ${error.message}` : error,
+      error,
+      "cause:",
+      error instanceof Error ? (error as Error & { cause?: unknown }).cause : undefined,
     );
     return {
       ok: false,
