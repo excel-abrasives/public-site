@@ -186,7 +186,13 @@ async function requestJson<T>(path: string): Promise<ApiResult<T>> {
     }
     const data = (await res.json()) as T;
     return { ok: true, data };
-  } catch {
+  } catch (error) {
+    // Never swallow the failure silently: without this the deployed app shows
+    // the catalogue error state with an empty runtime log.
+    console.error(
+      `[public-api] ${apiUrl(path)} failed:`,
+      error instanceof Error ? `${error.name}: ${error.message}` : error,
+    );
     return {
       ok: false,
       kind: "error",
