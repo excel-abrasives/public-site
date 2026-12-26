@@ -8,6 +8,7 @@ import { ArrowUpRight, Check } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { PartnerWall } from "@/components/partner-strip";
 import { ScribbleMark } from "@/components/scribble-mark";
+import { SectionHeading } from "@/components/section-heading";
 import { getAllProducts, getCategories, getSite } from "@/lib/api";
 import { address, founded, partnerLogos, testimonials, values } from "@/lib/site";
 
@@ -241,15 +242,11 @@ export default async function AboutPage() {
       {/* ------------------------------------------------------------- Values */}
       <section className="on-dark border-b border-rule bg-ink text-chalk">
         <div className="shell py-14 md:py-20">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h2 className="h2 display-logo max-w-[20ch] text-chalk">
-              Three rules we do not trade away.
-            </h2>
-            <p className="max-w-sm text-[14px] leading-relaxed text-chalk/80">
-              They sound obvious written down. Holding them is what makes a specification
-              repeatable in year fifteen of a customer relationship.
-            </p>
-          </div>
+          <SectionHeading
+            tone="dark"
+            title="Three rules we do not trade away."
+            body="They sound obvious written down. Holding them is what makes a specification repeatable in year fifteen of a customer relationship."
+          />
 
           <ol className="mt-10 grid gap-8 border-t border-chalk/15 pt-8 lg:grid-cols-3 lg:gap-12">
             {values.map((value) => (
@@ -278,15 +275,10 @@ export default async function AboutPage() {
       {/* ----------------------------------------------------------- Partners */}
       <section className="border-b border-rule bg-surface-2">
         <div className="shell py-14 md:py-16">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="h2 display-logo max-w-[24ch] text-ink">
-              The lines of India&rsquo;s manufacturers.
-            </h2>
-            <p className="max-w-sm text-[14px] leading-relaxed text-muted">
-              Automotive, bearings, defence, appliances, engineering and infrastructure — a
-              partner list built over more than two decades of repeat orders.
-            </p>
-          </div>
+          <SectionHeading
+            title="The lines of India’s manufacturers."
+            body="Automotive, bearings, defence, appliances, engineering and infrastructure — a partner list built over more than two decades of repeat orders."
+          />
 
           <div className="mt-9">
             <PartnerWall />

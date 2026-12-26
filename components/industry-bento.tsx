@@ -46,7 +46,7 @@ export function IndustryBento({ items, variant = "page" }: Props) {
           key={industry.slug}
           id={industry.slug}
           tabIndex={0}
-          className={`bento-tile group relative isolate flex min-h-[228px] flex-col scroll-mt-28 overflow-hidden rounded-card border border-white/20 bg-ink-2 text-chalk [--focus-ring:var(--color-signal)] transition-[border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white/45 focus-visible:border-white/45 focus-visible:outline-2 focus-visible:outline-offset-2 lg:min-h-0 ${
+          className={`bento-tile group relative isolate flex min-h-[228px] flex-col scroll-mt-28 overflow-hidden rounded-card border border-white/[0.08] bg-ink-2 text-chalk [--focus-ring:var(--color-signal)] transition-[border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white/20 focus-visible:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 lg:min-h-0 ${
             spans[index] ?? ""
           }`}
         >
