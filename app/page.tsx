@@ -214,7 +214,7 @@ export default async function HomePage() {
         <div className="shell w-full py-12 md:py-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <h2 className="h2 display-logo text-chalk">
+              <h2 className="h2 display-logo max-w-[16ch] text-chalk">
                 We do not sell abrasives off a shelf. We specify them.
               </h2>
               <p className="lede mt-6 max-w-md text-chalk/80">
@@ -291,11 +291,22 @@ export default async function HomePage() {
       {/* ----------------------------------------------------------- Industries */}
       <section id="industries" className="flex min-h-[100svh] items-center border-b border-rule bg-paper">
         <div className="shell w-full py-10 md:py-14">
-          <SectionHeading
-            title="Where the tolerance is decided."
-            body="The same abrasive behaves differently in a cylinder bore, a bearing race and a granite slab. These are the industries we have specified for, most of them for decades."
-            link={{ label: "Your industry not listed?", href: "/contact" }}
-          />
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <h2 className="h2 display-logo max-w-[18ch] text-ink">
+              Where the tolerance is decided.
+            </h2>
+            <div className="max-w-md">
+              <p className="text-[15px] leading-relaxed text-muted">
+                The same abrasive behaves differently in a cylinder bore, a bearing race and a
+                granite slab. These are the industries we have specified for, most of them
+                for decades.
+              </p>
+              <Link href="/contact" className="link-action mt-3">
+                Your industry not listed?
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
 
           {!industriesResult.ok ? (
             <ApiErrorState className="mt-8" message={industriesResult.message} />
@@ -340,7 +351,7 @@ export default async function HomePage() {
             </figure>
 
             <div className="lg:col-span-5">
-              <h2 className="h2 display-logo text-ink">
+              <h2 className="h2 display-logo max-w-[16ch] text-ink">
                 Specification, bond, batch — controlled in one plant.
               </h2>
               <p className="body-copy mt-5 max-w-lg">
@@ -389,10 +400,15 @@ export default async function HomePage() {
       {/* ------------------------------------------------------------- Proof */}
       <section className="flex min-h-[100svh] items-stretch border-b border-rule bg-paper">
         <div className="shell flex w-full flex-col justify-between py-10 md:py-12">
-          <SectionHeading
-            title="Judged on the line, not in the brochure."
-            body="Automotive, bearings, defence, appliances, engineering and infrastructure — a partner list built over more than two decades of repeat orders."
-          />
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 className="h2 display-logo max-w-4xl text-ink">
+              Judged on the line, not in the brochure.
+            </h2>
+            <p className="max-w-sm text-[14px] leading-relaxed text-muted">
+              Automotive, bearings, defence, appliances, engineering and infrastructure — a
+              partner list built over more than two decades of repeat orders.
+            </p>
+          </div>
 
           <div className="my-7 grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <figure className="flex flex-col border-t border-rule pt-6 lg:col-span-7">
