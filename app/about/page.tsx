@@ -284,7 +284,7 @@ export default async function AboutPage() {
             <PartnerWall />
           </div>
 
-          <p className="mt-8 max-w-2xl text-[13px] leading-relaxed text-muted">
+          <p className="mt-8 max-w-2xl text-[13px] leading-relaxed text-pretty text-muted">
             {company
               ? `${company.legalName} · ${company.address} · ${company.hours}`
               : address.full}
