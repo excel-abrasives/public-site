@@ -3,6 +3,10 @@
 // + `cacheTag`) with a 5-minute revalidate window. Results are plain, serializable
 // discriminated unions so callers can tell a 404 apart from an API outage.
 
+import dns from "node:dns";
+import http from "node:http";
+import https from "node:https";
+
 import { cacheLife, cacheTag } from "next/cache";
 
 export type ApiResult<T> =
@@ -168,23 +172,86 @@ function apiUrl(path: string): string {
   return `${base}${path}`;
 }
 
+// Hostinger's internal DNS resolves the API's custom domain to an internal IP
+// where :443 refuses connections (ECONNREFUSED). Setting API_HOST_IP pins the
+// TCP connection to the known public IP while keeping the URL hostname for
+// Host/SNI, so the same certificate validates.
+const API_HOST_IP = (process.env.API_HOST_IP || "").trim();
+const API_HOSTNAME = (() => {
+  try {
+    return new URL(apiUrl("/")).hostname;
+  } catch {
+    return "";
+  }
+})();
+
+function pinnedLookup(
+  hostname: string,
+  options: dns.LookupOptions,
+  callback: (err: NodeJS.ErrnoException | null, address: string | dns.LookupAddress[], family?: number) => void,
+): void {
+  if (API_HOST_IP && hostname === API_HOSTNAME) {
+    const family = API_HOST_IP.includes(":") ? 6 : 4;
+    if ("all" in options && options.all) {
+      callback(null, [{ address: API_HOST_IP, family }]);
+      return;
+    }
+    callback(null, API_HOST_IP, family);
+    return;
+  }
+  dns.lookup(hostname, options, callback as never);
+}
+
+type RawResponse = { status: number; text: string };
+
+function rawRequest(
+  url: URL,
+  options: { method?: string; headers?: Record<string, string>; body?: string; timeoutMs?: number },
+): Promise<RawResponse> {
+  const timeout = options.timeoutMs ?? FETCH_TIMEOUT_MS;
+  return new Promise((resolve, reject) => {
+    const lib = url.protocol === "https:" ? https : http;
+    const req = lib.request(
+      url,
+      {
+        method: options.method ?? "GET",
+        headers: options.headers,
+        timeout,
+        ...(API_HOST_IP ? { lookup: pinnedLookup as unknown as typeof dns.lookup } : {}),
+        ...(url.protocol === "https:" ? { servername: url.hostname } : {}),
+      },
+      (res) => {
+        let text = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => {
+          text += chunk;
+        });
+        res.on("end", () => resolve({ status: res.statusCode ?? 0, text }));
+      },
+    );
+    req.on("timeout", () => req.destroy(new Error(`request timed out after ${timeout}ms`)));
+    req.on("error", reject);
+    if (options.body !== undefined) req.write(options.body);
+    req.end();
+  });
+}
+
 async function requestJson<T>(path: string): Promise<ApiResult<T>> {
   try {
-    const res = await fetch(apiUrl(path), {
+    const res = await rawRequest(new URL(apiUrl(path)), {
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     if (res.status === 404) {
       return { ok: false, kind: "not-found", message: "Not found." };
     }
-    if (!res.ok) {
+    if (res.status < 200 || res.status > 299) {
       return {
         ok: false,
         kind: "error",
         message: `The catalogue service returned an error (${res.status}).`,
       };
     }
-    const data = (await res.json()) as T;
+    const data = JSON.parse(res.text) as T;
     return { ok: true, data };
   } catch (error) {
     // Never swallow the failure silently: without this the deployed app shows
@@ -318,15 +385,14 @@ export async function forwardEnquiry(
     };
     if (forwardedFor) headers["x-forwarded-for"] = forwardedFor;
 
-    const res = await fetch(apiUrl("/api/v1/public/enquiries"), {
+    const res = await rawRequest(new URL(apiUrl("/api/v1/public/enquiries")), {
       method: "POST",
       headers,
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10000),
-      cache: "no-store",
+      timeoutMs: 10000,
     });
 
-    const text = await res.text();
+    const text = res.text;
     let body: unknown;
     try {
       body = text ? JSON.parse(text) : {};
