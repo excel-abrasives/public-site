@@ -26,11 +26,11 @@ export function PartnerStrip() {
 
 export function PartnerWall() {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <ul className="flex flex-wrap justify-center gap-3">
       {partnerLogos.map((logo) => (
         <li
           key={logo.src}
-          className="glass glass--flat flex items-center justify-center rounded-card px-4 py-4"
+          className="glass glass--flat flex w-[calc(50%-0.375rem)] items-center justify-center rounded-card px-4 py-4 sm:w-[calc(33.333%-0.5rem)] lg:w-[calc(14.2857%-0.6429rem)]"
         >
           <Image
             src={logo.src}

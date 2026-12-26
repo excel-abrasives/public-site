@@ -21,9 +21,9 @@ export function SectionHeading({
   const dark = tone === "dark";
   return (
     <div
-      className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}
+      className={`flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between ${className}`}
     >
-      <div className="max-w-4xl">
+      <div className="max-w-6xl">
         <h2 className={`h2 display-logo ${dark ? "text-chalk" : "text-ink"}`}>{title}</h2>
         {body && (
           <p

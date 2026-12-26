@@ -384,8 +384,8 @@ async function ProductContent({
       {hasVariants && (
         <section className="border-b border-rule bg-surface-2">
           <div className="shell py-14 md:py-20">
-            <div className="flex flex-col gap-4 border-b border-rule pb-7 md:flex-row md:items-end md:justify-between">
-              <div>
+            <div className="grid gap-4 border-b border-rule pb-7 lg:grid-cols-12 lg:items-end lg:gap-8">
+              <div className="lg:col-span-7">
                 <h2 className="h2 display-logo text-ink">Range and dimensions.</h2>
                 <p className="mt-2 text-[13px] text-muted">
                   <span className="font-mono font-medium tabular">
@@ -394,7 +394,7 @@ async function ProductContent({
                   {product.variants.length === 1 ? "configuration" : "configurations"}
                 </p>
               </div>
-              <p className="max-w-sm text-[13px] leading-relaxed text-muted">
+              <p className="max-w-md text-[13px] leading-relaxed text-muted lg:col-span-5">
                 Tables show standard production sizes. Sizes outside these envelopes are built
                 to order.
               </p>

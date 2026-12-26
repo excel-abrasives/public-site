@@ -561,9 +561,7 @@
     animation: marquee-x var(--marquee-duration, 36s) linear infinite;
   }
 
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
+  /* Runs continuously — no pause on hover. */
 }
 
 /* ------------------------------------------------------------------ *
