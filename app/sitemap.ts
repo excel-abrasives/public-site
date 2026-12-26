@@ -2,14 +2,7 @@ import type { MetadataRoute } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { getAllProducts, getCategories, getSite } from "@/lib/api";
-
-function baseUrl(siteUrl?: string): string {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    siteUrl ||
-    "https://www.excelabrasive.com"
-  ).replace(/\/+$/, "");
-}
+import { siteBaseUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
@@ -23,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllProducts(),
   ]);
 
-  const base = baseUrl(site.ok ? site.data.company.url : undefined);
+  const base = siteBaseUrl(site.ok ? site.data.company.url : undefined);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, lastModified: now, changeFrequency: "monthly", priority: 1 },

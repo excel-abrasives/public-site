@@ -9,7 +9,7 @@ import { PageHero } from "@/components/page-hero";
 import { ProductFilters } from "@/components/product-filters";
 import { ScribbleMark } from "@/components/scribble-mark";
 import type { Category } from "@/lib/api";
-import { getAllProducts, getCategories, getProducts } from "@/lib/api";
+import { getAllProducts, getCategories, getProducts, firstApiError } from "@/lib/api";
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await getAllProducts();
@@ -124,15 +124,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
       {catalogueError ? (
         <section className="border-b border-rule bg-paper">
           <div className="shell py-14 md:py-20">
-            <ApiErrorState
-              message={
-                !categoriesResult.ok
-                  ? categoriesResult.message
-                  : productsResult.ok
-                    ? undefined
-                    : productsResult.message
-              }
-            />
+            <ApiErrorState message={firstApiError(categoriesResult, productsResult)} />
           </div>
         </section>
       ) : (

@@ -9,7 +9,7 @@ import { PageHero } from "@/components/page-hero";
 import { PartnerWall } from "@/components/partner-strip";
 import { ScribbleMark } from "@/components/scribble-mark";
 import { SectionHeading } from "@/components/section-heading";
-import { getAllProducts, getCategories, getSite } from "@/lib/api";
+import { firstApiError, getAllProducts, getCategories, getSite } from "@/lib/api";
 import { address, founded, partnerLogos, testimonials, values } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -201,16 +201,7 @@ export default async function AboutPage() {
               </ul>
 
               {catalogueError ? (
-                <ApiErrorState
-                  className="mt-8"
-                  message={
-                    !categoriesResult.ok
-                      ? categoriesResult.message
-                      : productsResult.ok
-                        ? undefined
-                        : productsResult.message
-                  }
-                />
+                <ApiErrorState className="mt-8" message={firstApiError(categoriesResult, productsResult)} />
               ) : (
                 <div className="mt-8 grid gap-x-8 gap-y-4 border-t border-rule pt-6 sm:grid-cols-3">
                   {categories.map((category) => (

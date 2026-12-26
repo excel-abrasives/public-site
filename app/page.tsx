@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ApiErrorState } from "@/components/api-error";
 import { BrandMarquee } from "@/components/brand-marquee";
 import { CtaBand } from "@/components/cta-band";
-import { IndustryBento } from "@/components/industry-bento";
+import { HeroBackdrop } from "@/components/hero-backdrop";
+import { IndustryBento, toBentoItems } from "@/components/industry-bento";
 import { CtaButton } from "@/components/cta-button";
 import { ArrowUpRight, Check, Phone, WhatsApp } from "@/components/icons";
 import { PartnerStrip } from "@/components/partner-strip";
@@ -38,29 +39,14 @@ export default async function HomePage() {
   const products = productsResult.ok ? productsResult.data : [];
   const industries = industriesResult.ok ? industriesResult.data : [];
   const catalogueError = !categoriesResult.ok || !productsResult.ok;
-  const productBySlug = new Map(products.map((product) => [product.slug, product]));
 
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/sections/hero-sparks.jpg"
-            alt="Bright sparks streaming from a grinding wheel in a dark workshop"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div aria-hidden className="absolute inset-0 bg-black/70" />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.05)_10%,rgba(0,0,0,0.78)_70%,rgba(0,0,0,0.95)_100%)]"
-          />
-          <div aria-hidden className="absolute inset-0 bg-linear-to-b from-black/85 via-black/10 to-black" />
-        </div>
-
+      <HeroBackdrop
+        image="/images/sections/hero-sparks.jpg"
+        imageAlt="Bright sparks streaming from a grinding wheel in a dark workshop"
+      >
         <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
           <div className="flex flex-1 flex-col items-center justify-center py-10 text-center md:py-14">
             <h1 className="h1 display enter text-balance text-chalk">
@@ -127,7 +113,7 @@ export default async function HomePage() {
             </div>
           )}
         </div>
-      </section>
+      </HeroBackdrop>
 
       {/* --------------------------------------------------------------- Range */}
       <section className="flex min-h-[100svh] items-center border-b border-rule bg-surface">
@@ -301,19 +287,7 @@ export default async function HomePage() {
             <ApiErrorState className="mt-8" message={industriesResult.message} />
           ) : (
             <div className="mt-7">
-              <IndustryBento
-                variant="home"
-                items={industries.map((industry) => ({
-                  slug: industry.slug,
-                  name: industry.name,
-                  description: industry.description,
-                  image: industry.image,
-                  products: industry.productSlugs.flatMap((slug) => {
-                    const product = productBySlug.get(slug);
-                    return product ? [{ slug: product.slug, name: product.name }] : [];
-                  }),
-                }))}
-              />
+              <IndustryBento variant="home" items={toBentoItems(industries, products)} />
             </div>
           )}
         </div>

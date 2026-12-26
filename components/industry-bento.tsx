@@ -1,13 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export type BentoIndustry = {
+import type { Industry, ProductCard } from "@/lib/api";
+
+type BentoIndustry = {
   slug: string;
   name: string;
   description: string;
   image: string;
   products: { slug: string; name: string }[];
 };
+
+export function toBentoItems(
+  industries: Industry[],
+  products: ProductCard[],
+): BentoIndustry[] {
+  const productBySlug = new Map(products.map((product) => [product.slug, product]));
+  return industries.map((industry) => ({
+    slug: industry.slug,
+    name: industry.name,
+    description: industry.description,
+    image: industry.image,
+    products: industry.productSlugs.flatMap((slug) => {
+      const product = productBySlug.get(slug);
+      return product ? [{ slug: product.slug, name: product.name }] : [];
+    }),
+  }));
+}
 
 type Props = {
   items: BentoIndustry[];

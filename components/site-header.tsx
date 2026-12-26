@@ -321,6 +321,10 @@ export function SiteHeader({ company, categories, products }: Props) {
   }, [mobile]);
 
   const productsActive = pathname.startsWith("/products");
+  const productGroups = categories.map((category) => ({
+    category,
+    items: products.filter((product) => product.category.slug === category.slug),
+  }));
   // No fill: blur only. Tone tracks the backdrop (dark hero/band → chalk,
   // light section → ink) so contrast holds at every scroll position.
   const darkTone = overDark;
@@ -500,10 +504,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                   <>
                     <div className="grid grid-cols-12 gap-10 px-6 py-7">
                       <div className="col-span-8 grid grid-cols-3 gap-8">
-                        {categories.map((category) => {
-                          const items = products.filter(
-                            (product) => product.category.slug === category.slug,
-                          );
+                        {productGroups.map(({ category, items }) => {
                           return (
                             <div key={category.id}>
                               <Link
@@ -642,10 +643,7 @@ export function SiteHeader({ company, categories, products }: Props) {
                     </p>
                   ) : (
                     <div className="space-y-4">
-                      {categories.map((category) => {
-                        const items = products.filter(
-                          (product) => product.category.slug === category.slug,
-                        );
+                      {productGroups.map(({ category, items }) => {
                         if (items.length === 0) return null;
                         return (
                           <div key={category.id}>

@@ -109,11 +109,3 @@ export function WhatsApp({ className, ...props }: IconProps) {
     </svg>
   );
 }
-
-export function Spark({ className, ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor" {...props}>
-      <path d="M12 0c.7 6.6 4.7 10.7 12 12-7.3 1.3-11.3 5.4-12 12-.7-6.6-4.7-10.7-12-12 7.3-1.3 11.3-5.4 12-12Z" />
-    </svg>
-  );
-}

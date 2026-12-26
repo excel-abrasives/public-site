@@ -8,7 +8,7 @@ import { RefreshOnFocus } from "@/components/refresh-on-focus";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCategories, getAllProducts, getSite } from "@/lib/api";
-import { address, founded, shortName } from "@/lib/site";
+import { address, founded, shortName, siteBaseUrl } from "@/lib/site";
 
 import "./globals.css";
 
@@ -36,14 +36,6 @@ const instrumentSerif = Instrument_Serif({
 
 const fallbackDescription =
   "Excel Abrasives manufactures diamond, CBN, bonded and coated abrasives in Faridabad, India. Single pass honing tools, grinding wheels, cutting discs and surface finishing products for manufacturers who work to tight tolerances.";
-
-function siteBaseUrl(siteUrl?: string): string {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    siteUrl ||
-    "https://www.excelabrasive.com"
-  ).replace(/\/+$/, "");
-}
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();

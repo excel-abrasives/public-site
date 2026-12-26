@@ -1,30 +1,11 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 
+import { json, jsonError as error } from "@/lib/json-response";
+
 const ALLOWED_TAG = /^(site|catalogue|products|industries|pages|product:[a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const MAX_TAGS = 10;
 const ALLOWED_KEYS = new Set(["tags"]);
-
-function json(
-  status: number,
-  body: unknown,
-): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-  });
-}
-
-function error(
-  status: number,
-  code: string,
-  message: string,
-  details?: Record<string, string>,
-): Response {
-  return json(status, {
-    error: { code, message, ...(details ? { details } : {}) },
-  });
-}
 
 function secretMatches(provided: string | null, expected: string): boolean {
   if (provided === null) return false;

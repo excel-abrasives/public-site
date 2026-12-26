@@ -7,7 +7,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, Phone, WhatsApp } from "@/components
 import { PageHero } from "@/components/page-hero";
 import { ScribbleMark } from "@/components/scribble-mark";
 import type { ProductCard, SiteCompany } from "@/lib/api";
-import { getAllProducts, getSite } from "@/lib/api";
+import { firstApiError, getAllProducts, getSite } from "@/lib/api";
 import { address, mailtoHref, shortName, telHref } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -59,9 +59,8 @@ async function EnquiryPanel({
   const params = await searchParams;
   const slug = typeof params.product === "string" ? params.product.trim() : "";
   const matched = slug ? products.find((product) => product.slug === slug) : undefined;
-  const options = products.map(({ id, slug: productSlug, name }) => ({
+  const options = products.map(({ id, name }) => ({
     id,
-    slug: productSlug,
     name,
   }));
 
@@ -84,6 +83,9 @@ export default async function ContactPage(props: PageProps<"/contact">) {
   // the static mapQuery is only a fallback for when the public API is down.
   const mapQuery =
     company?.mapQuery?.trim() || company?.address?.trim() || address.mapQuery;
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    mapQuery,
+  )}`;
 
   return (
     <>
@@ -167,13 +169,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                 ) : (
                   <ApiErrorState
                     title="The enquiry service is taking a moment."
-                    message={
-                      !site.ok
-                        ? site.message
-                        : productsResult.ok
-                          ? undefined
-                          : productsResult.message
-                    }
+                    message={firstApiError(site, productsResult)}
                   />
                 )}
               </div>
@@ -197,9 +193,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                         {company?.address ?? address.full}
                       </p>
                       <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          mapQuery,
-                        )}`}
+                        href={mapsHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-1.5 inline-flex min-h-8 items-center gap-1.5 text-[12px] font-semibold tracking-[0.06em] text-link uppercase underline underline-offset-4 transition-colors hover:text-link-deep"
@@ -259,9 +253,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
                     Find the plant
                   </span>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                      mapQuery,
-                    )}`}
+                    href={mapsHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="absolute right-3 bottom-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-[11px] font-semibold tracking-[0.06em] text-chalk uppercase transition-colors hover:bg-ink-2 hover:text-signal"

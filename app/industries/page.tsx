@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ApiErrorState } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight } from "@/components/icons";
-import { IndustryBento } from "@/components/industry-bento";
+import { IndustryBento, toBentoItems } from "@/components/industry-bento";
 import { PageHero } from "@/components/page-hero";
 import { ScribbleMark } from "@/components/scribble-mark";
 import { getAllProducts, getIndustries } from "@/lib/api";
@@ -23,7 +23,6 @@ export default async function IndustriesPage() {
   ]);
   const industries = industriesResult.ok ? industriesResult.data : [];
   const products = productsResult.ok ? productsResult.data : [];
-  const productBySlug = new Map(products.map((product) => [product.slug, product]));
 
   return (
     <>
@@ -51,19 +50,7 @@ export default async function IndustriesPage() {
           {!industriesResult.ok ? (
             <ApiErrorState message={industriesResult.message} />
           ) : (
-            <IndustryBento
-              variant="page"
-              items={industries.map((industry) => ({
-                slug: industry.slug,
-                name: industry.name,
-                description: industry.description,
-                image: industry.image,
-                products: industry.productSlugs.flatMap((slug) => {
-                  const product = productBySlug.get(slug);
-                  return product ? [{ slug: product.slug, name: product.name }] : [];
-                }),
-              }))}
-            />
+            <IndustryBento variant="page" items={toBentoItems(industries, products)} />
           )}
 
           <div className="mt-8">

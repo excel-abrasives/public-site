@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Local visual-QA harness (Playwright screenshots), not part of the app:
-    "scripts/**",
   ]),
 ]);
 

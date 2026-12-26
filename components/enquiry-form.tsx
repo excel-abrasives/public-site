@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { SiteCompany } from "@/lib/api";
-import { mailtoHref } from "@/lib/site";
+import { EMAIL_PATTERN, mailtoHref } from "@/lib/site";
 
 import { ArrowUpRight, Check, ChevronDown, Mail, WhatsApp } from "./icons";
 
@@ -11,7 +11,6 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 type ProductOption = {
   id: string;
-  slug: string;
   name: string;
 };
 
@@ -31,8 +30,6 @@ type Fields = {
   quantity: string;
   message: string;
 };
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type TurnstileApi = {
   render: (
@@ -215,7 +212,7 @@ export function EnquiryForm({
     if (!fields.phone.trim()) {
       next.phone = "We need a phone number to reach you.";
     }
-    if (fields.email.trim() && !emailPattern.test(fields.email.trim())) {
+    if (fields.email.trim() && !EMAIL_PATTERN.test(fields.email.trim())) {
       next.email = "That email address looks incomplete.";
     }
     if (!fields.message.trim()) {

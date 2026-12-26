@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { ApiErrorState, ApiLoading } from "@/components/api-error";
 import { CtaBand } from "@/components/cta-band";
 import { CtaButton } from "@/components/cta-button";
+import { HeroBackdrop } from "@/components/hero-backdrop";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import { ProductCard } from "@/components/product-card";
 import { SpecTable } from "@/components/spec-table";
@@ -15,11 +15,10 @@ import {
   getAllProducts,
   getProduct,
   getProducts,
-  getRedirect,
   getSite,
+  redirectIfMoved,
 } from "@/lib/api";
-import { address, shortName } from "@/lib/site";
-import { safeRedirectTarget } from "@/lib/redirect";
+import { address, shortName, siteBaseUrl } from "@/lib/site";
 
 export const ensureStatic = "navigation";
 
@@ -77,14 +76,7 @@ async function ProductContent({
 
   if (!result.ok) {
     if (result.kind === "not-found") {
-      const redirectResult = await getRedirect(`/products/${slug}`);
-      const target = redirectResult.ok
-        ? safeRedirectTarget(redirectResult.data.toPath, "http://localhost")
-        : null;
-      if (target) {
-        redirect(`${target.pathname}${target.search}${target.hash}`);
-      }
-      notFound();
+      await redirectIfMoved(`/products/${slug}`);
     }
 
     return (
@@ -118,11 +110,7 @@ async function ProductContent({
     : [];
   const category = product.category;
   const hasVariants = product.variants.length > 0;
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    company?.url ||
-    "https://www.excelabrasive.com"
-  ).replace(/\/+$/, "");
+  const baseUrl = siteBaseUrl(company?.url);
   const absoluteUrl = (url: string) =>
     url.startsWith("http") ? url : `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
   const description = product.seoDescription || product.summary || product.tagline;
@@ -175,24 +163,12 @@ async function ProductContent({
       />
 
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="on-dark relative isolate -mt-[72px] flex min-h-[100svh] flex-col overflow-hidden bg-black text-chalk md:-mt-[76px]">
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/sections/diamond-tooling.jpg"
-            alt="Diamond and CBN tooling — cup wheels, profile wheels, cutters and core drills on a dark surface"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div aria-hidden className="absolute inset-0 bg-black/75" />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.05)_10%,rgba(0,0,0,0.82)_70%,rgba(0,0,0,0.96)_100%)]"
-          />
-          <div aria-hidden className="absolute inset-0 bg-linear-to-b from-black/85 via-black/10 to-black" />
-        </div>
-
+      <HeroBackdrop
+        image="/images/sections/diamond-tooling.jpg"
+        imageAlt="Diamond and CBN tooling — cup wheels, profile wheels, cutters and core drills on a dark surface"
+        scrimClassName="absolute inset-0 bg-black/75"
+        vignetteClassName="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.05)_10%,rgba(0,0,0,0.82)_70%,rgba(0,0,0,0.96)_100%)]"
+      >
         <div className="shell flex flex-1 flex-col pt-[72px] md:pt-[76px]">
           <div className="flex flex-1 flex-col items-center justify-center py-6 text-center md:py-8">
             <nav aria-label="Breadcrumb" className="enter">
@@ -301,7 +277,7 @@ async function ProductContent({
             </div>
           </div>
         </div>
-      </section>
+      </HeroBackdrop>
 
       {/* ---------------------------------------------------------- Highlights */}
       {product.highlights.length > 0 && (

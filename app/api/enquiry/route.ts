@@ -1,5 +1,7 @@
 import type { EnquiryPayload } from "@/lib/api";
 import { forwardEnquiry } from "@/lib/api";
+import { EMAIL_PATTERN } from "@/lib/site";
+import { jsonError } from "@/lib/json-response";
 
 const ALLOWED_KEYS = new Set([
   "name",
@@ -13,23 +15,6 @@ const ALLOWED_KEYS = new Set([
   "website",
   "quantity",
 ]);
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function jsonError(
-  status: number,
-  code: string,
-  message: string,
-  details?: Record<string, string>,
-): Response {
-  return new Response(
-    JSON.stringify({ error: { code, message, ...(details ? { details } : {}) } }),
-    {
-      status,
-      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-    },
-  );
-}
 
 export async function POST(request: Request): Promise<Response> {
   const contentLength = request.headers.get("content-length");

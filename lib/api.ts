@@ -8,11 +8,21 @@ import http from "node:http";
 import https from "node:https";
 
 import { cacheLife, cacheTag } from "next/cache";
+import { notFound, redirect } from "next/navigation";
 
-export type ApiResult<T> =
+import { safeRedirectTarget } from "@/lib/redirect";
+
+type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; kind: "not-found"; message: string }
   | { ok: false; kind: "error"; message: string };
+
+export function firstApiError(...results: ApiResult<unknown>[]): string | undefined {
+  for (const result of results) {
+    if (!result.ok) return result.message;
+  }
+  return undefined;
+}
 
 export type SiteCompany = {
   name: string;
@@ -32,7 +42,7 @@ export type SiteCompany = {
   url: string;
 };
 
-export type SiteInfo = {
+type SiteInfo = {
   company: SiteCompany;
   socials: Record<string, unknown>;
   analytics: Record<string, unknown>;
@@ -57,7 +67,7 @@ export type Industry = {
   productSlugs: string[];
 };
 
-export type ProductCategoryRef = {
+type ProductCategoryRef = {
   slug: string;
   name: string;
   short: string;
@@ -75,7 +85,7 @@ export type ProductCard = {
   sortIndex: number;
 };
 
-export type SpecRow = {
+type SpecRow = {
   label: string;
   value: string;
   sortIndex: number;
@@ -95,7 +105,7 @@ export type SpecTableData = {
   sortIndex: number;
 };
 
-export type ProductVariant = {
+type ProductVariant = {
   id: string;
   variantKey: string;
   name: string;
@@ -109,7 +119,7 @@ export type ProductVariant = {
   specTables: SpecTableData[];
 };
 
-export type ProductDetail = {
+type ProductDetail = {
   id: string;
   slug: string;
   name: string;
@@ -148,7 +158,7 @@ export type PageContent = {
   updatedAt: string;
 };
 
-export type RedirectEntry = {
+type RedirectEntry = {
   toPath: string;
   statusCode: number;
 };
@@ -368,7 +378,18 @@ export async function getRedirect(path: string): Promise<ApiResult<RedirectEntry
   );
 }
 
-export type EnquiryForwardResult =
+// Shared by dynamic routes when the API reports not-found: honour a backend
+// redirect row for the old path, otherwise render the 404.
+export async function redirectIfMoved(path: string): Promise<never> {
+  const redirectResult = await getRedirect(path);
+  const target = redirectResult.ok
+    ? safeRedirectTarget(redirectResult.data.toPath, "http://localhost")
+    : null;
+  if (target) redirect(`${target.pathname}${target.search}${target.hash}`);
+  notFound();
+}
+
+type EnquiryForwardResult =
   | { ok: true; status: number; body: unknown }
   | { ok: false; status: 502; body: { error: { code: "UPSTREAM_ERROR"; message: string } } };
 

@@ -1,11 +1,20 @@
 export const shortName = "Excel Abrasives";
 export const founded = 1997;
 
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function siteBaseUrl(siteUrl?: string): string {
+  return (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    siteUrl ||
+    "https://www.excelabrasive.com"
+  ).replace(/\/+$/, "");
+}
+
 // Structured address parts + map query are UI-only constants (the API serves
 // the authoritative display address through /public/site).
 export const address = {
   line1: "Plot No. 794, Sector-69",
-  line2: "IMT Faridabad 121004",
   region: "Haryana, India",
   full: "Plot No. 794, Sector-69, IMT Faridabad 121004, Haryana, India",
   mapQuery: "Plot No. 794, Sector 69, IMT Faridabad, Haryana 121004, India",
