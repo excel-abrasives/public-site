@@ -483,27 +483,35 @@ export function EnquiryForm({
       )}
 
       <div className="mt-6 flex flex-col gap-4 border-t border-rule pt-6 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-[46ch] text-[12px] leading-relaxed text-muted">
-          {company?.email ? (
-            <>
-              Enquiries go to{" "}
+        {(company?.email || company?.whatsapp) && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="text-[12px] text-muted">Prefer not to use forms?</span>
+            {company?.email && (
               <a
                 href={mailtoHref(company.email)}
-                className="font-medium text-ink underline decoration-rule underline-offset-2 transition-colors hover:text-link"
+                className="inline-flex min-h-9 items-center gap-2 text-[13px] font-medium text-link transition-colors hover:text-link-deep"
               >
+                <Mail className="h-3.5 w-3.5" />
                 {company.email}
               </a>
-              .
-            </>
-          ) : (
-            "Your enquiry goes to our sales desk only."
-          )}{" "}
-          We reply within one working day.
-        </p>
+            )}
+            {company?.whatsapp && (
+              <a
+                href={company.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center gap-2 text-[13px] font-medium text-link transition-colors hover:text-link-deep"
+              >
+                <WhatsApp className="h-3.5 w-3.5" />
+                {company.phone}
+              </a>
+            )}
+          </div>
+        )}
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="btn btn--signal w-full md:w-auto md:min-w-[176px]"
+          className="btn btn--signal w-full md:ml-auto md:w-auto md:min-w-[176px]"
         >
           {status === "submitting" ? (
             <>
@@ -521,32 +529,6 @@ export function EnquiryForm({
           )}
         </button>
       </div>
-
-      {(company?.email || company?.whatsapp) && (
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5">
-          <span className="text-[12px] text-muted">Prefer not to use forms?</span>
-          {company?.email && (
-            <a
-              href={mailtoHref(company.email)}
-              className="inline-flex min-h-9 items-center gap-2 text-[13px] font-medium text-link transition-colors hover:text-link-deep"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              {company.email}
-            </a>
-          )}
-          {company?.whatsapp && (
-            <a
-              href={company.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-9 items-center gap-2 text-[13px] font-medium text-link transition-colors hover:text-link-deep"
-            >
-              <WhatsApp className="h-3.5 w-3.5" />
-              {company.phone}
-            </a>
-          )}
-        </div>
-      )}
     </form>
   );
 }
