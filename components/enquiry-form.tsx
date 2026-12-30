@@ -74,7 +74,6 @@ export function EnquiryForm({
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [successId, setSuccessId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState("");
   const panel = useRef<HTMLDivElement>(null);
 
@@ -254,7 +253,6 @@ export function EnquiryForm({
         | null;
 
       if (res.ok) {
-        setSuccessId(typeof data?.id === "string" ? data.id : null);
         setStatus("success");
         requestAnimationFrame(() =>
           panel.current?.scrollIntoView({ behavior: "smooth", block: "center" }),
@@ -290,17 +288,7 @@ export function EnquiryForm({
           Thank you, {fields.name.split(" ")[0] || "there"}. Your enquiry has been sent.
         </h3>
         <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
-          {successId ? (
-            <>
-              Reference{" "}
-              <span className="font-mono text-[14px] font-medium text-ink tabular">
-                {successId}
-              </span>
-              .{" "}
-            </>
-          ) : (
-            "We have received your details. "
-          )}
+          We have received your details.{" "}
           Our sales desk will review it and reply within one working day.
         </p>
 
@@ -332,7 +320,6 @@ export function EnquiryForm({
             setStatus("idle");
             setFields(emptyFields(initialProductId));
             setWebsite("");
-            setSuccessId(null);
             setSubmitError("");
             resetTurnstile();
           }}
